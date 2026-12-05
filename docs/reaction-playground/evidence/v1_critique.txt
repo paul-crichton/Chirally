@@ -1,0 +1,130 @@
+Review of "Reaction Playground for Chirally": concrete fixes, most important first
+
+1. **Section 1 contradicts itself about what reacts on its own.** It says "None of it [15–25 kcal/mol chemistry] will happen on its own". Section 2c then shows GFN2-xTB doing exactly that: thiolate + acrylate reacted 7/7 in ALPB, where the real apparent ΔG‡ is about 19–22. Bare OH⁻ added to the ester in ALPB in 2/3 runs, against a real ΔG‡ of 18.8. The "what does happen on its own" list also puts the thiolate Michael addition beside truly barrierless chemistry.
+   - Fix: separate the two failure modes. In reality these reactions are rare events. In GFN2-xTB some of them happen instantly but falsely, because of low barriers and delocalisation error.
+   - The false-positive case is the bigger risk for a formulator. Add it to section 1, to Risk 2, and to the section 5.6 disclaimers: "a reaction that happens here instantly may be slow or absent in reality."
+   - Take the thiol-Michael off the barrierless list, or footnote it as "gas phase only / GFN2 artefact in water."
+   - BH₃ + NH₃ is chemsim's test, not "our own runs". Reword that attribution.
+
+2. **Phase 1 cannot ship as specified on occjs.** The evidence says occjs has open-shell "out of scope for v1", no documented smearing, and is gas phase only. Three items in Phase 1 depend on those features:
+   - **CH₃• + CH₃• preset.** The singlet run used restricted GFN2 with Fermi smearing. The triplet comparison needs open-shell support.
+   - **Multiplicity chip.** It cannot change anything in occjs.
+   - **Anion presets (thiolate, Cl⁻ + CH₃Br).** At the default electronic temperature, the gas-phase anion complex failed SCF 4–6/30 times, and the steered SN2 crashed. Both were rescued only by 3000 K smearing.
+
+   The evidence also conflicts on radicals: occjs exposes a `numUnpairedElectrons` setter and xtb-wasm says "radicals work", but OCC's README says open-shell is out of scope. Fixes:
+   - Add Phase 0 go/no-go tests in occjs: (a) SCF convergence over 1 ps of each Phase 1 preset at default settings; (b) whether `numUnpairedElectrons` > 0 gives a correct UHF energy and gradient (compare with tblite uhf); (c) loading in Firefox and Safari.
+   - Move the radical presets and the multiplicity chip to Phase 2 (server).
+   - Mark the Phase 1 presets "gas phase".
+
+3. **Make occjs vs axtb-WASM a Phase 0 decision, not a Phase 5 upgrade.** chemsim already runs axtb-WASM MD in a browser. It is single-threaded WASI, so it carries no shared-memory risk in Firefox or Safari. axtb has finite electronic temperature, an SCF retry ladder and ALPB. Phase 0(b) ("run chemsim's speed-check page") already measures axtb-WASM speed.
+   - Fix: decide in Phase 0 from measured speed, browser coverage and SCF robustness.
+   - State the costs of axtb honestly: Rust toolchain plus six WASI shims, a crate first published 7 Nov 2026, and chemsim pins 0.1.2. Use 0.2.x if you want g-xTB.
+   - Note that ALPB inside browser MD has not been demonstrated.
+
+4. **The strong thermostat conflicts with the collision launcher.** A Bussi or Langevin thermostat with a 50 fs time constant will damp a launched 10 kcal/mol relative velocity within roughly 100 fs (estimate). That is before the molecules meet: a thermal 5 Å approach takes 0.6–1.4 ps, which is 44–104 s of screen time at 13.5 fs/s in the browser at 24 atoms. Fixes:
+   - In Collide mode, run NVE or a weak thermostat until the first close contact (or a bond-order change), then switch the strong thermostat on.
+   - Launch in the centre-of-mass frame with zero total momentum, and remove CoM drift.
+   - Start the molecules about 3.5–4 Å apart; the thiolate runs started at 4 Å.
+   - Pre-relax each fragment with xTB, not only UFF. Leftover UFF strain otherwise heats the system at t = 0.
+
+5. **Arrow steering invites confirmation bias, and the example given is wrong.** "OH⁻ + ester in gas gave proton transfer instead of addition" came from an unsteered run. Arrow restraints pulling O toward C=O would force the addition. Fixes:
+   - Restrain only the bonds that form, by default. Pushing bonds apart is opt-in, because it can force homolysis or ionisation artefacts.
+   - Ramp weakly and release early.
+   - Record and show how much of the bond formation was forced (work done, restraint energy at release).
+   - Label outcomes "spontaneous", "assisted" or "forced". A "match" under strong restraint is not evidence that the mechanism is right.
+   - Replace the example with a real steered case, or say it was unsteered.
+
+6. **The "refine" and "live upgrade" engine rows in section 5.1 are wrong.**
+   - **AIMNet2 does not cost "10–40x" more.** It measured 13–55 ms, about the same as xTB. Only OrbMol is 10–40x slower.
+   - **AIMNet2-NSE barriers are not better.** Its GMTKN55 barrier WTMAD-2 is 16.58 vs 13.92 for GFN2. The 1.85 kcal/mol MAD could not be verified.
+   - **AIMNet2-rxn can refine almost none of the presets.** It covers neutral H/C/N/O only, so it excludes thiolate (S, charged), OH⁻, Cl⁻ and radicals. Say so plainly; of the doc's examples it fits only the Diels–Alder.
+   - **The realistic refiners are g-xTB and the OMol25 models** (OrbMol Apache-2.0; UMA gated). Give a cost estimate: OrbMol NEB at about 247 ms per gradient × ~10 images × 100–300 iterations ≈ 4–12 min for 24 atoms (estimate).
+   - **g-xTB should not be the "live server upgrade".** At stretched bonds it has several SCF solutions, and a warm-started run can follow a wrong one by up to 0.30 Eh (about 190 kcal/mol). Its closed-shell homolysis overshoots worse than GFN2 (ethane 180 vs its own limit of 97.6, against GFN2's 145 vs 132.5). It is 2.5–4.7x slower than GFN2 in axtb. Make it opt-in for MD and primary for NEB refinement.
+
+7. **The accuracy numbers compare unlike quantities.**
+   - **Hydrogenation:** "~18–19 kcal/mol too exothermic" compares GFN2 ΔE with experimental ΔH and ignores zero-point energy. For C₂H₄ + H₂, ΔZPE is about +9 kcal/mol (my estimate from standard tabulated ZPEs), so the electronic reference is about −41 to −42. The GFN2 error is then about 10 kcal/mol, not 18–19. The evidence's "a few kcal/mol" ZPE estimate is too small for H₂ additions.
+   - **Diels–Alder barrier:** 6.5 (a relaxed synchronous-scan ΔE‡) is compared with an Arrhenius Ea of 27.5. Compare with ΔH‡ ≈ 25.8 or an electronic reference instead. The synchronous scan is also an upper bound on GFN2's own barrier, so GFN2 may be even lower. The conclusion stands; fix the wording.
+   - **Reaction energy:** −67 vs −40 has the same ZPE issue (smaller). Label it "textbook ΔH, not ZPE-corrected".
+
+8. **The speed table mixes conditions, and the axtb claim does not follow from it.**
+   - The table puts clean-run tblite (10.2 / 28.0 ms) beside contended axtb (6.5 / 20.9). Against clean tblite, axtb is only 1.3–1.6x faster.
+   - "axtb about 2–3x faster than tblite" holds only within the contended run (1.9–3.3x: 6.5 vs 12.2, 20.9 vs 67, 43.5 vs 145). Use one run per comparison, or show both tblite rows.
+   - Flag the noisy rows: PM6 is 3.9 ms at 6 atoms but 2.8 at 16; ANI-1xnr is 32.2 at 24 but 25.4 at 48.
+   - The evidence conflicts on Sparrow: 48 atoms PM6 90 / DFTB3 71 ms vs 49 atoms PM6 36 / DFTB3 29 ms. Re-measure before using Sparrow numbers to rule options out.
+   - The occjs loop used 20 random 0.005-bohr displacements. The tblite loop was real 600 K MD. They are not like-for-like, and reactive steps near bond breaking need more SCF cycles. Treat the browser numbers as optimistic for reactive events.
+
+9. **The headline numbers are native but read as browser numbers.**
+   - Section 1's "2–30 ms per step" and "10–500 fs per second" are native tblite/axtb. The default engine (occjs) measured 13–88 ms for 16–48 atoms, which is 6–38 fs/s.
+   - The waiting times assume 150 fs/s, the 13-atom native rate. In the browser at 24 atoms they are about 11x longer.
+   - State the engine and size beside each figure, and add a browser column to the Eyring wait table.
+
+10. **Other overclaims to tone down.**
+   - "OMol25 models run 10–40x slower than GFN2" generalises from OrbMol. UMA is untested, and one expert says UMA costs about the same as g-xTB on CPU.
+   - "ALPB adds little cost" holds only near 50 atoms (29 vs 30 ms). At 15–30 atoms it costs 1.6–1.8x (1.8→3.2 ms, 7.8→12.9 ms).
+   - "Relax never explodes" ignores SCF failures and hard pulls.
+   - "Every cheap method tested overshoots" homolysis leaves out ANI-1xnr (105.6 kcal/mol plateau).
+   - ANI-2x: say "rises to 174 kcal/mol by 2.3 Å (283 at 6 Å)".
+
+11. **The SN2 caveat is imprecise.** "Gas-phase SN2 has a submerged barrier" fits Cl⁻ + CH₃Br roughly, but not Cl⁻ + CH₃Cl, which is also in the table. There the overall barrier is +2.7 to +3.1 kcal/mol above reactants, and GFN2 gives about +0.5, too low. Give both numbers. Also state that the Eyring waits assume an already-formed encounter complex with a transmission coefficient of 1. The ΔG‡ values from bimolecular k use a 1 M standard state.
+
+12. **The COOP/COEP reasoning in Risk 3 is partly wrong.**
+   - The clash with `public/sw.js` arises only if you use the coi-serviceworker shim. You self-host behind Caddy/nginx, so the headers can be set there with no clash.
+   - PubChem sends `Access-Control-Allow-Origin: *`, so adding `crossorigin="anonymous"` to the two `<img>` tags in `src/app/panels/pubchem.ts` (lines 105 and 139) would fix the thumbnails. The CORP header on a 200 response is still unverified.
+   - Keep the recommendation, but base it on the small thread gain (1.2–1.3x) and on Firefox/Safari risk.
+
+13. **The client/server architecture contradicts itself.** Section 5.3 says the simulation core is shared by both engines. Section 5.2 has the server streaming NanoVer-style frames, which means the server runs the MD.
+   - Fix: v1 RemoteEngine is an energy+gradient RPC (positions in, energy/gradient/bond orders out), with the SCF warm-start kept server-side. The TypeScript integrator, restraints, thermostat and bond perception are then written once.
+   - A LAN round trip of about 1 ms (estimate) is small next to the step cost. Over a WAN it would not be; tie this to Risk 12.
+   - State the capacity: 4 vCPU at 1 thread per session gives about 4 concurrent sessions, so queue or refuse beyond that.
+
+14. **Use a dedicated worker for the engine.** The doc says "in the existing 3D worker". `src/workers/chem3d.worker.ts` serves UFF requests with per-request timeouts and fallbacks (`src/app/panels/viewer3d.ts`). A 25 MB WASM initialisation and about 100 MB of RAM in that worker would stall or time out UFF jobs. Spawn the engine worker lazily and separately.
+
+15. **Units and terms will confuse a formulating chemist.**
+   - Pick one unit, kcal/mol/Å. 0.5 eV/Å = 11.5 kcal/mol/Å. 3 eV/Å² = 69 kcal/mol/Å². The Diels–Alder 30–100 kcal/mol/Å² = 1.3–4.3 eV/Å².
+   - Always say "electronic temperature (smearing)" vs "temperature". Section 2c's "300 K" and section 2b's "3000 K" are different things.
+   - Add a short glossary: SCF, Fermi smearing, ALPB, WTMAD-2, NEB/IDPP, Wiberg/Mayer bond order, multiplicity/uhf.
+   - Fix the 2c table, where notes such as "Products very hot" sit in the "Steered" column.
+
+16. **The cosmetic framing of the thiolate preset needs correcting.**
+   - Skin-surface pH 5.5 is not where haptenation happens; that is the viable epidermis at about pH 7, and DPRA (OECD TG 442C) runs at pH 7.5. Keep the pKa arithmetic but drop or reframe the 0.16% figure.
+   - The 19–22 kcal/mol reference comes from GSH + acrylamides, which are less reactive than acrylates. For an acrylate it is an upper bound, and it includes thiol ionisation.
+   - Add an explicit disclaimer: "not a skin-sensitisation or stability prediction; not a substitute for OECD 442C or other validated tests."
+
+17. **The roadmap is too optimistic to ship step by step.**
+   - **Phase 1 is too large for 1–2 weeks.** The research's 1–2-week MVP covered integrator, wall, temperature slider, pull spring and bonds. Split it:
+     - 1a: engine worker, Relax mode, live bonds, one preset, licences page (estimate 1–1.5 weeks).
+     - 1b: Collide mode, launcher, energy plot, honesty strip, remaining presets.
+   - **Acceptance tests:** give each phase one, e.g. "preset X reacts within N s on the Proxmox client in Chrome/Firefox/Safari with 0 SCF failures."
+   - **Inconsistencies:**
+     - "Push together" is needed for the Phase 1 SN2 preset but is scheduled in Phase 5.
+     - Section 5.3 puts the mediator in Relax mode (Phase 1), but it is scheduled in Phase 5.
+   - **Phase 3 hides work:** reassigning formal charges from fractional bond orders needs xyz2mol-style perception with a total-charge constraint.
+   - **Phase 4 hides work:** you need a 3D product with the same atom order, aligned to the reactant (Kabsch plus permutation of equivalent H atoms), before IDPP will work.
+   - Give a labelled total (estimate about 7–12 weeks).
+
+18. **NEB is not automatically "the honest way".** A GFN2 NEB still gives a Diels–Alder barrier of about 6.5 vs about 26. Saponification is multistep (addition, elimination, proton transfer). Implicit-solvent NEB gives potential energy, not free energy. Browser NEB is gas phase only. Fixes:
+   - Show barrier numbers only after g-xTB or OMol25 refinement, labelled with the level of theory.
+   - Otherwise show the pathway shape only.
+
+19. **Smearing biases outcomes, not only displayed energies.** Fractional occupations at 3000 K change forces and can ease bond breaking. The steered SN2 and the spring-pull runs depended on it.
+   - Use the lowest electronic temperature that converges, via the retry ladder.
+   - Show the electronic temperature in the bias label, and keep it off for radical-spin comparisons where possible.
+
+20. **Missing options and techniques; add a line each.**
+   - @peterspackman/mlip.js plus uPET (browser WASM/WebGPU, BSD-3): no charge or spin input and not validated for reactions, but the only browser MLIP.
+   - Metadynamics along a chosen collective variable, as another bias.
+   - XL-BOMD (extended-Lagrangian BOMD) to cut SCF cycles per step and reduce energy drift. Warm starts with loose thresholds drift, and that will show in the total-energy plot.
+   - DPA4_rxn26: unimolecular neutral singlet H/C/N/O only, so not for collisions.
+   - mopac7-wasm: no gradients, so not for MD.
+
+21. **Licence and "unverified" labels.**
+   - occjs: ship only the browser entry (the npm package unpacks to about 70 MB including the CLI). Include notices for third-party libraries compiled into the WASM; check OCC's dependency list.
+   - axtb 0.2.x: verify the g-xTB NOTICE text before shipping.
+   - Mark as unchecked: MACE-OMol25's licence; Avogadro's licence (BSD-3, not re-verified); ChemTube3D/webORA content terms (if anything beyond UI ideas is reused); FlowER and React-OT code licences.
+   - Mark as "to verify": the Proxmox claims (new-VM default x86-64-v2-AES, LXC seeing the host CPU). The verifier could not re-check them.
+   - Chirally is MIT (package.json `"license": "MIT"`), but the repo has no LICENSE file. Add one before shipping LGPL notices next to it.
+
+22. **Minor.**
+   - Running occjs inside Node's V8 is not the same as running it in a Chrome worker. Firefox (SpiderMonkey) and Safari (JavaScriptCore) are unmeasured, which Phase 0 covers.
+   - SCINE Heron does continuous optimisation, not collision dynamics. Qualify "have done the same on the desktop".
+   - The NanoVer protocol conflict: the browser-lens verifier says both the docs and the wheel source show MessagePack over WebSocket. Restate it that way, keeping the gRPC report as the dissenting docs read.

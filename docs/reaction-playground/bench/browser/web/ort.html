@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><title>ort</title>
+<script type="module">
+import * as ort from '/node_modules/onnxruntime-web/dist/ort.all.min.mjs';
+const q = new URLSearchParams(location.search);
+const threads = +(q.get('threads') ?? 1), ep = q.get('ep') ?? 'wasm';
+ort.env.wasm.numThreads = threads;
+ort.env.wasm.wasmPaths = '/node_modules/onnxruntime-web/dist/';
+const med = (a) => { const s = [...a].sort((x, y) => x - y); return s[s.length >> 1]; };
+window.runOrt = async (model, sys) => {
+  const t0 = performance.now();
+  const sess = await ort.InferenceSession.create(`/mlip_onnx/${model}.onnx`, { executionProviders: [ep] });
+  const load = performance.now() - t0;
+  const raw = await (await fetch(`/onnx_feeds/${model}__${sys}.json`)).json();
+  const feeds = {};
+  for (const [k, [dt, data, shape]] of Object.entries(raw)) feeds[k] = new ort.Tensor(dt, dt === 'float32' ? Float32Array.from(data) : dt === 'int32' ? Int32Array.from(data) : BigInt64Array.from(data.map(BigInt)), shape);
+  const o = await sess.run(feeds);
+  for (let k = 0; k < 5; k++) await sess.run(feeds);
+  const ts = [];
+  for (let k = 0; k < 30; k++) { const t = performance.now(); await sess.run(feeds); ts.push(performance.now() - t); }
+  return { model, sys, ep, threads, coi: self.crossOriginIsolated, median_ms: +med(ts).toFixed(3), min_ms: +Math.min(...ts).toFixed(3), load_ms: +load.toFixed(0), energy_raw: Number(o.energy.data[0]) };
+};
+window.READY = true;
+</script>

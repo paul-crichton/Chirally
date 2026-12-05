@@ -1,0 +1,70 @@
+{
+ "ethane_CC_stretch": {
+  "note": "rigid CH3 pulled along C-C axis; experimental ethane C-C BDE is ~90 kcal/mol (a Morse/reactive potential would plateau there)",
+  "scan": [
+   {
+    "r": 1.519,
+    "dE_kcal": 0
+   },
+   {
+    "r": 1.8,
+    "dE_kcal": 28.2
+   },
+   {
+    "r": 2,
+    "dE_kcal": 82.2
+   },
+   {
+    "r": 2.5,
+    "dE_kcal": 339.8
+   },
+   {
+    "r": 3,
+    "dE_kcal": 772.2
+   },
+   {
+    "r": 4,
+    "dE_kcal": 2161.7
+   },
+   {
+    "r": 5,
+    "dE_kcal": 4250.7
+   }
+  ]
+ },
+ "collisions": [
+  {
+   "label": "gap6A_30kcal",
+   "startGap_A": 6,
+   "collisionEnergy_kcal": 30,
+   "intermolecular_nonbonded_pairs_in_list": 60,
+   "min_intermolecular_CC_A": 3.158,
+   "max_UFF_energy_kcal": 12.6,
+   "bonds_before": 14,
+   "bonds_after": 14,
+   "simulated_fs": 1000
+  },
+  {
+   "label": "gap6A_100kcal",
+   "startGap_A": 6,
+   "collisionEnergy_kcal": 100,
+   "intermolecular_nonbonded_pairs_in_list": 60,
+   "min_intermolecular_CC_A": 2.719,
+   "max_UFF_energy_kcal": 47,
+   "bonds_before": 14,
+   "bonds_after": 14,
+   "simulated_fs": 1000
+  },
+  {
+   "label": "gap14A_30kcal",
+   "startGap_A": 14,
+   "collisionEnergy_kcal": 30,
+   "intermolecular_nonbonded_pairs_in_list": 6,
+   "min_intermolecular_CC_A": 1.481,
+   "max_UFF_energy_kcal": 13.7,
+   "bonds_before": 14,
+   "bonds_after": 14,
+   "simulated_fs": 2000
+  }
+ ]
+}

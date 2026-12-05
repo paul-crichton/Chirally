@@ -1,0 +1,3032 @@
+<title>Chirally Reaction Playground</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: sticky contents rail beside a single reading column; the replay figure opens the page. */
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --sunken: #eef1f6;
+  --ink: #18202c;
+  --muted: #586374;
+  --line: #dce1e9;
+  --accent: #2856c2;
+  --accent-ink: #ffffff;
+  --spont: #0d7f73;
+  --shot: #a8680f;
+  --forced: #6a43c2;
+  --warn-bg: #fff6e6;
+  --decision-bg: #eaf0fc;
+  --atom-c: #4d5563;
+  --atom-h: #f4f6f9;
+  --atom-o: #d9443a;
+  --atom-s: #d9a521;
+  --atom-cl: #2f9e52;
+  --atom-stroke: rgba(20, 28, 40, .55);
+  --stage: #fbfcfe;
+  --neg: #e0413b;
+  --pos: #2f6cf0;
+  --partial: #c77a12;
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --step--1: .8125rem;
+  --step-0: 1rem;
+  --step-1: 1.1875rem;
+  --step-2: 1.5rem;
+  --step-3: 2.125rem;
+  --radius: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e131b; --surface: #151c27; --sunken: #111823; --ink: #e5e9f0; --muted: #9aa5b6; --line: #273243;
+    --accent: #86a8ff; --accent-ink: #0e131b; --spont: #3cc2b1; --shot: #e3a74b; --forced: #ab8ef5;
+    --warn-bg: #2a2214; --decision-bg: #17233a;
+    --atom-c: #8b94a3; --atom-h: #e9edf3; --atom-o: #ff6a5e; --atom-s: #f0c24a; --atom-cl: #4cc274;
+    --atom-stroke: rgba(0, 0, 0, .6); --stage: #0b1017;
+    --neg: #ff5a52; --pos: #5b8dff; --partial: #f0a43a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e131b; --surface: #151c27; --sunken: #111823; --ink: #e5e9f0; --muted: #9aa5b6; --line: #273243;
+  --accent: #86a8ff; --accent-ink: #0e131b; --spont: #3cc2b1; --shot: #e3a74b; --forced: #ab8ef5;
+  --warn-bg: #2a2214; --decision-bg: #17233a;
+  --atom-c: #8b94a3; --atom-h: #e9edf3; --atom-o: #ff6a5e; --atom-s: #f0c24a; --atom-cl: #4cc274;
+  --atom-stroke: rgba(0, 0, 0, .6); --stage: #0b1017;
+  --neg: #ff5a52; --pos: #5b8dff; --partial: #f0a43a;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px;
+}
+
+.wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* Header */
+.masthead { padding-block: 2.5rem 1.5rem; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: var(--step--1); color: var(--muted);
+  letter-spacing: .04em; text-transform: uppercase; margin: 0 0 .75rem;
+}
+.masthead h1 {
+  font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.05; letter-spacing: -.02em; margin: 0 0 1rem; text-wrap: balance;
+}
+.lede { font-size: var(--step-1); max-width: 62ch; margin: 0 0 1.25rem; color: var(--ink); }
+.facts { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.facts li {
+  font-size: var(--step--1); border: 1px solid var(--line); background: var(--surface);
+  border-radius: 999px; padding: .3rem .75rem; color: var(--muted);
+}
+.facts b { color: var(--ink); font-weight: 600; }
+
+/* Replay figure */
+.replay {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 0; overflow: hidden;
+  margin-bottom: 2.5rem;
+}
+.stage-col { display: flex; flex-direction: column; min-width: 0; border-right: 1px solid var(--line); }
+.stage { position: relative; background: var(--stage); }
+.stage canvas { display: block; width: 100%; touch-action: none; cursor: grab; }
+.stage canvas:active { cursor: grabbing; }
+.hud {
+  position: absolute; left: .75rem; top: .6rem; font-family: var(--font-mono); font-size: var(--step--1);
+  color: var(--muted); pointer-events: none; font-variant-numeric: tabular-nums; line-height: 1.45;
+}
+.hud strong { color: var(--ink); font-weight: 500; }
+.hint {
+  position: absolute; right: .75rem; bottom: .5rem; font-size: .75rem; color: var(--muted); pointer-events: none;
+}
+.zoom { position: absolute; right: .6rem; top: .6rem; display: flex; gap: 4px; }
+.zoom button {
+  font: 600 .8125rem/1 var(--font-body); color: var(--ink); background: var(--surface); border: 1px solid var(--line);
+  border-radius: 6px; min-width: 30px; height: 30px; padding: 0 .5rem; cursor: pointer;
+}
+.zoom button:hover { border-color: var(--accent); }
+.spark { display: block; width: 100%; height: 56px; border-top: 1px solid var(--line); background: var(--surface); }
+.controls {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .6rem .9rem; padding: .7rem .9rem;
+  border-top: 1px solid var(--line);
+}
+.btn {
+  font: 600 var(--step--1)/1 var(--font-body); background: var(--accent); color: var(--accent-ink);
+  border: 0; border-radius: 6px; padding: .55rem .9rem; cursor: pointer; min-width: 4.8rem;
+}
+.controls input[type="range"] { flex: 1 1 160px; min-width: 120px; accent-color: var(--accent); }
+.controls label { font-size: var(--step--1); color: var(--muted); display: flex; align-items: center; gap: .4rem; }
+.controls select {
+  font: inherit; font-size: var(--step--1); color: var(--ink); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 6px; padding: .3rem .4rem;
+}
+.options {
+  display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; padding: .1rem .9rem .6rem; font-size: var(--step--1); color: var(--muted);
+}
+.options label { display: flex; align-items: center; gap: .35rem; cursor: pointer; }
+.options input { accent-color: var(--accent); margin: 0; }
+.legend {
+  list-style: none; margin: 0; padding: .6rem .9rem .8rem; border-top: 1px solid var(--line);
+  display: flex; flex-wrap: wrap; gap: .35rem 1rem; font-size: .75rem; color: var(--muted);
+}
+.legend li { display: flex; align-items: center; gap: .4rem; }
+.legend svg { width: 26px; height: 12px; flex: none; overflow: visible; }
+.legend svg[viewBox="0 0 16 16"] { width: 14px; height: 14px; }
+.lg-bond { stroke: var(--atom-c); stroke-width: 2.4; stroke-linecap: round; }
+.lg-dash { stroke-dasharray: 3 3; }
+.lg-partial { stroke: var(--partial); stroke-width: 2.4; stroke-dasharray: 4 3; stroke-linecap: round; }
+.lg-neg { fill: var(--neg); opacity: .55; }
+.lg-pos { fill: var(--pos); opacity: .55; }
+.lg-dot { fill: var(--ink); }
+.picker { display: flex; flex-direction: column; min-width: 0; }
+.picker h2 {
+  font-family: var(--font-display); font-size: var(--step-1); margin: 0; padding: 1rem 1rem .25rem;
+}
+.picker .sub { margin: 0; padding: 0 1rem .75rem; font-size: var(--step--1); color: var(--muted); }
+.traj-list { list-style: none; margin: 0; padding: 0 .5rem; display: flex; flex-direction: column; gap: 2px; }
+.traj-list button {
+  width: 100%; text-align: left; font: inherit; color: var(--ink); background: transparent; border: 0;
+  border-radius: 8px; padding: .5rem .6rem; cursor: pointer; display: flex; justify-content: space-between;
+  gap: .5rem; align-items: center;
+}
+.traj-list button:hover { background: var(--sunken); }
+.traj-list button[aria-pressed="true"] { background: var(--decision-bg); }
+.traj-list .name { font-size: .9375rem; font-weight: 500; min-width: 0; }
+.pill {
+  flex: none; font: 500 .6875rem/1 var(--font-mono); letter-spacing: .03em; text-transform: uppercase;
+  border-radius: 999px; padding: .3rem .5rem; border: 1px solid currentColor; white-space: nowrap;
+}
+.pill.spontaneous { color: var(--spont); }
+.pill.high-energy-shot { color: var(--shot); }
+.pill.forced { color: var(--forced); }
+.traj-detail { padding: .9rem 1rem 1.1rem; border-top: 1px solid var(--line); margin-top: .75rem; }
+.traj-detail .cond { font-family: var(--font-mono); font-size: .75rem; color: var(--muted); margin: 0 0 .5rem; }
+.traj-detail p { margin: 0; font-size: .9375rem; }
+.traj-foot { margin-top: auto; padding: .75rem 1rem 1rem; font-size: .75rem; color: var(--muted); border-top: 1px solid var(--line); }
+
+/* Document */
+.doc-grid { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 3rem; align-items: start; padding-bottom: 4rem; }
+.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 1rem); max-height: calc(100vh - 2rem); overflow: auto; font-size: var(--step--1); }
+.toc-title { font: 600 .75rem/1 var(--font-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 .75rem; }
+.toc-list, .toc-sub { list-style: none; margin: 0; padding: 0; }
+.toc-list > li { margin: 0 0 .35rem; }
+.toc-sub { padding-left: .75rem; margin: .25rem 0 .5rem; border-left: 1px solid var(--line); }
+.toc-sub li { margin: .15rem 0; }
+.toc a { color: var(--muted); text-decoration: none; display: block; padding: .1rem 0; line-height: 1.35; }
+.toc a:hover { color: var(--accent); }
+.toc-mobile { display: none; margin: 0 0 1.5rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: .6rem .9rem; }
+.toc-mobile summary { font-weight: 600; cursor: pointer; }
+.toc-mobile .toc-list { margin-top: .75rem; }
+.toc-mobile a { color: var(--muted); text-decoration: none; font-size: .9375rem; }
+
+.doc { min-width: 0; }
+.doc > * { max-width: 72ch; }
+.doc > .table-wrap, .doc > pre, .doc > blockquote { max-width: none; }
+.doc h2 {
+  font-family: var(--font-display); font-size: var(--step-3); line-height: 1.15; letter-spacing: -.015em;
+  margin: 3.25rem 0 1rem; padding-top: 1.25rem; border-top: 1px solid var(--line); text-wrap: balance;
+  scroll-margin-top: 1rem;
+}
+.doc > h2:first-child { margin-top: 0; border-top: 0; padding-top: 0; }
+.doc h3 {
+  font-family: var(--font-display); font-size: var(--step-2); line-height: 1.2; margin: 2.25rem 0 .75rem;
+  text-wrap: balance; scroll-margin-top: 1rem;
+}
+.doc p { margin: 0 0 1rem; }
+.doc ul, .doc ol { margin: 0 0 1rem; padding-left: 1.35rem; }
+.doc li { margin: .25rem 0; }
+.doc li > ul, .doc li > ol { margin: .25rem 0 .4rem; }
+.doc strong { font-weight: 600; }
+.doc hr { border: 0; height: 0; margin: 0; }
+.doc code {
+  font-family: var(--font-mono); font-size: .86em; background: var(--sunken); border: 1px solid var(--line);
+  border-radius: 4px; padding: .05em .3em; overflow-wrap: anywhere;
+}
+.doc pre {
+  background: var(--sunken); border: 1px solid var(--line); border-radius: 8px; padding: .9rem 1rem;
+  overflow-x: auto; font-size: .8125rem; line-height: 1.5; margin: 0 0 1.25rem;
+}
+.doc pre code { background: none; border: 0; padding: 0; font-size: inherit; overflow-wrap: normal; }
+
+.table-wrap { overflow-x: auto; margin: 0 0 1.5rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.doc table { border-collapse: collapse; width: 100%; font-size: .875rem; line-height: 1.45; font-variant-numeric: tabular-nums; }
+.doc th, .doc td { text-align: left; vertical-align: top; padding: .55rem .7rem; border-bottom: 1px solid var(--line); }
+.doc th { font-weight: 600; background: var(--sunken); white-space: nowrap; }
+.doc td { min-width: 7rem; }
+.doc td:first-child { min-width: 9rem; }
+.doc tr:last-child td { border-bottom: 0; }
+
+.doc blockquote { margin: 0 0 1.75rem; padding: 1.1rem 1.25rem .4rem; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); }
+.doc blockquote.decision { background: var(--decision-bg); border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
+.doc blockquote.decision::before {
+  content: "Recommendation"; display: block; font: 600 .75rem/1 var(--font-mono); text-transform: uppercase;
+  letter-spacing: .06em; color: var(--accent); margin-bottom: .75rem;
+}
+.doc blockquote.box::before {
+  content: "Checklist"; display: block; font: 600 .75rem/1 var(--font-mono); text-transform: uppercase;
+  letter-spacing: .06em; color: var(--muted); margin-bottom: .75rem;
+}
+.doc blockquote ul { padding-left: 1.2rem; }
+
+.colophon { border-top: 1px solid var(--line); padding-block: 1.5rem 3rem; font-size: var(--step--1); color: var(--muted); }
+
+@media (max-width: 1080px) {
+  .doc-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .toc { display: none; }
+  .toc-mobile { display: block; }
+}
+@media (max-width: 860px) {
+  .replay { grid-template-columns: minmax(0, 1fr); }
+  .stage-col { border-right: 0; border-bottom: 1px solid var(--line); }
+  .doc h2 { font-size: 1.75rem; }
+}
+</style>
+
+<header class="wrap masthead">
+  <p class="eyebrow">Chirally · decision document v2 · 27 Nov 2026</p>
+  <h1>Reaction Playground</h1>
+  <p class="lede">Can Chirally let you draw molecules, collide them and watch the reaction happen in real time? Yes, with the semi-empirical quantum method GFN2-xTB. This page covers what the benchmarks measured, where the simulation misleads, and a build plan that starts on your M4 MacBook.</p>
+  <ul class="facts">
+    <li><b>Engine</b> GFN2-xTB via tblite</li>
+    <li><b>First host</b> M4 MacBook, localhost</li>
+    <li><b>Live speed</b> ~160–470 fs/s at 7–16 atoms (measured, server)</li>
+    <li><b>Phases 0–5</b> ~7.5–11.5 weeks (estimate)</li>
+  </ul>
+</header>
+
+<section class="wrap" aria-labelledby="replay-title">
+  <div class="replay">
+    <div class="stage-col">
+      <div class="stage">
+        <canvas id="stage" aria-label="3D replay of the selected trajectory" role="img"></canvas>
+        <div class="hud" id="hud" aria-live="off"></div>
+        <div class="hint">Drag to rotate</div>
+        <div class="zoom" role="group" aria-label="Zoom">
+          <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+          <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+          <button type="button" id="zoom-fit" aria-label="Fit to view">Fit</button>
+        </div>
+      </div>
+      <canvas class="spark" id="spark" aria-hidden="true"></canvas>
+      <div class="controls">
+        <button class="btn" id="play" type="button">Pause</button>
+        <input id="scrub" type="range" min="0" max="1000" value="0" step="1" aria-label="Simulated time">
+        <label for="speed">Playback
+          <select id="speed">
+            <option value="live" selected>Live speed on the M4 (estimate)</option>
+            <option value="100">100 fs per second</option>
+            <option value="25">25 fs per second</option>
+          </select>
+        </label>
+      </div>
+      <div class="options">
+        <label><input type="checkbox" id="opt-cloud" checked> Charge clouds</label>
+        <label><input type="checkbox" id="opt-frag" checked> Molecule charges</label>
+        <label><input type="checkbox" id="opt-qnum"> Atom charges</label>
+      </div>
+      <ul class="legend" aria-label="Legend">
+        <li><svg viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="3" x2="28" y2="3" class="lg-bond"/><line x1="2" y1="9" x2="28" y2="9" class="lg-bond"/></svg>Double bond</li>
+        <li><svg viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="3" x2="28" y2="3" class="lg-bond"/><line x1="2" y1="9" x2="28" y2="9" class="lg-bond lg-dash"/></svg>Delocalised (≈1.5)</li>
+        <li><svg viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" class="lg-partial"/></svg>Bond forming or breaking</li>
+        <li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" class="lg-neg"/></svg>Negative</li>
+        <li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" class="lg-pos"/></svg>Positive</li>
+        <li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.5" class="lg-dot"/></svg>Unpaired electron</li>
+      </ul>
+    </div>
+    <div class="picker">
+      <h2 id="replay-title">Replay the benchmark collisions</h2>
+      <p class="sub">Real GFN2-xTB trajectories from the test runs, one frame per 10 fs. Each is labelled with how it happened.</p>
+      <ul class="traj-list" id="traj-list"></ul>
+      <div class="traj-detail" id="traj-detail">
+        <p class="cond">Loading trajectories…</p>
+      </div>
+      <p class="traj-foot">Bonds and charges are recomputed with GFN2-xTB for every frame: Wiberg bond orders and Mulliken partial charges. A bond order between 0.3 and 0.75 is drawn dashed. Charge clouds follow the electrostatic-map convention (red negative, blue positive). The energy strip shows potential energy relative to the start in kcal/mol; the dashed line is the steering spring's energy.</p>
+    </div>
+  </div>
+</section>
+
+<div class="wrap doc-grid">
+  <nav class="toc" aria-label="Contents">
+    <p class="toc-title">Contents</p>
+    <ol class="toc-list">
+<li><a href="#decision-recommended-default">Decision (recommended default)</a>
+</li>
+<li><a href="#open-questions-each-answer-changes-a-concrete-choice">Open questions (each answer changes a concrete choice)</a>
+</li>
+<li><a href="#what-this-can-and-cannot-tell-you-about-a-formulation">What this can and cannot tell you about a formulation</a>
+</li>
+<li><a href="#terms-used-in-this-document">Terms used in this document</a>
+</li>
+<li><a href="#1-short-answer">1. Short answer</a>
+<ol class="toc-sub">
+<li><a href="#two-ways-the-simulation-can-mislead-you">Two ways the simulation can mislead you</a></li>
+</ol></li>
+<li><a href="#2-what-the-measurements-showed">2. What the measurements showed</a>
+<ol class="toc-sub">
+<li><a href="#2a-speed">2a. Speed</a></li>
+<li><a href="#2b-robustness-the-scf-is-what-breaks-and-the-fix-matters">2b. Robustness: the SCF is what breaks, and the fix matters</a></li>
+<li><a href="#2c-collision-tests-what-reacted-on-its-own-and-what-needed-help">2c. Collision tests: what reacted on its own and what needed help</a></li>
+<li><a href="#2d-accuracy-gfn2-xtb-energies-are-qualitative-some-ml-potentials-do-better-on-one-test">2d. Accuracy: GFN2-xTB energies are qualitative; some ML potentials do better on one test</a></li>
+<li><a href="#2e-bonds-breaking-and-radicals-need-explicit-spin">2e. Bonds breaking and radicals need explicit spin</a></li>
+<li><a href="#2f-chirallys-own-uff-in-the-browser-dedicated-browser-benchmark">2f. Chirally&#x27;s own UFF in the browser (dedicated browser benchmark)</a></li>
+</ol></li>
+<li><a href="#3-options-compared">3. Options compared</a>
+</li>
+<li><a href="#4-prior-art-worth-borrowing-from">4. Prior art worth borrowing from</a>
+</li>
+<li><a href="#5-recommended-design-the-reaction-playground">5. Recommended design: the &quot;Reaction Playground&quot;</a>
+<ol class="toc-sub">
+<li><a href="#51-engines">5.1 Engines</a></li>
+<li><a href="#52-architecture">5.2 Architecture</a></li>
+<li><a href="#53-simulation-core">5.3 Simulation core</a></li>
+<li><a href="#54-how-the-user-interacts">5.4 How the user interacts</a></li>
+<li><a href="#55-live-bond-detection-mapped-back-to-2d">5.5 Live bond detection mapped back to 2D</a></li>
+<li><a href="#56-what-to-show-honestly">5.6 What to show honestly</a></li>
+<li><a href="#57-cosmetic-preset-experiments">5.7 Cosmetic preset &quot;experiments&quot;</a></li>
+</ol></li>
+<li><a href="#6-your-hardware-where-each-part-runs">6. Your hardware: where each part runs</a>
+<ol class="toc-sub">
+<li><a href="#60-how-to-run-the-benchmark">6.0 How to run the benchmark</a></li>
+<li><a href="#61-how-the-machines-compare-per-thread-estimates">6.1 How the machines compare per thread (estimates)</a></li>
+<li><a href="#62-expected-gfn2-xtb-speeds-md-1-thread-ms-per-step-estimates">6.2 Expected GFN2-xTB speeds (MD, 1 thread, ms per step; estimates)</a></li>
+<li><a href="#63-capacity-memory-thermals">6.3 Capacity, memory, thermals</a></li>
+<li><a href="#64-is-the-i5-the-proxmox-box">6.4 Is the i5 the Proxmox box?</a></li>
+<li><a href="#65-the-i5-software-stack">6.5 The i5 software stack</a></li>
+<li><a href="#66-deployment-layout">6.6 Deployment layout</a></li>
+<li><a href="#67-security-for-the-engine-endpoint">6.7 Security for the engine endpoint</a></li>
+</ol></li>
+<li><a href="#7-phased-roadmap">7. Phased roadmap</a>
+</li>
+<li><a href="#8-risks-and-open-questions">8. Risks and open questions</a>
+</li>
+<li><a href="#appendix-a-what-changed-since-version-1-and-how-the-conflicts-were-resolved">Appendix A. What changed since version 1, and how the conflicts were resolved</a>
+</li>
+<li><a href="#appendix-b-measurement-scripts-data-and-provenance-this-container">Appendix B. Measurement scripts, data and provenance (this container)</a>
+</li>
+</ol>
+  </nav>
+  <main class="doc" id="doc">
+    <details class="toc-mobile">
+      <summary>Contents</summary>
+      <ol class="toc-list">
+<li><a href="#decision-recommended-default">Decision (recommended default)</a>
+</li>
+<li><a href="#open-questions-each-answer-changes-a-concrete-choice">Open questions (each answer changes a concrete choice)</a>
+</li>
+<li><a href="#what-this-can-and-cannot-tell-you-about-a-formulation">What this can and cannot tell you about a formulation</a>
+</li>
+<li><a href="#terms-used-in-this-document">Terms used in this document</a>
+</li>
+<li><a href="#1-short-answer">1. Short answer</a>
+<ol class="toc-sub">
+<li><a href="#two-ways-the-simulation-can-mislead-you">Two ways the simulation can mislead you</a></li>
+</ol></li>
+<li><a href="#2-what-the-measurements-showed">2. What the measurements showed</a>
+<ol class="toc-sub">
+<li><a href="#2a-speed">2a. Speed</a></li>
+<li><a href="#2b-robustness-the-scf-is-what-breaks-and-the-fix-matters">2b. Robustness: the SCF is what breaks, and the fix matters</a></li>
+<li><a href="#2c-collision-tests-what-reacted-on-its-own-and-what-needed-help">2c. Collision tests: what reacted on its own and what needed help</a></li>
+<li><a href="#2d-accuracy-gfn2-xtb-energies-are-qualitative-some-ml-potentials-do-better-on-one-test">2d. Accuracy: GFN2-xTB energies are qualitative; some ML potentials do better on one test</a></li>
+<li><a href="#2e-bonds-breaking-and-radicals-need-explicit-spin">2e. Bonds breaking and radicals need explicit spin</a></li>
+<li><a href="#2f-chirallys-own-uff-in-the-browser-dedicated-browser-benchmark">2f. Chirally&#x27;s own UFF in the browser (dedicated browser benchmark)</a></li>
+</ol></li>
+<li><a href="#3-options-compared">3. Options compared</a>
+</li>
+<li><a href="#4-prior-art-worth-borrowing-from">4. Prior art worth borrowing from</a>
+</li>
+<li><a href="#5-recommended-design-the-reaction-playground">5. Recommended design: the &quot;Reaction Playground&quot;</a>
+<ol class="toc-sub">
+<li><a href="#51-engines">5.1 Engines</a></li>
+<li><a href="#52-architecture">5.2 Architecture</a></li>
+<li><a href="#53-simulation-core">5.3 Simulation core</a></li>
+<li><a href="#54-how-the-user-interacts">5.4 How the user interacts</a></li>
+<li><a href="#55-live-bond-detection-mapped-back-to-2d">5.5 Live bond detection mapped back to 2D</a></li>
+<li><a href="#56-what-to-show-honestly">5.6 What to show honestly</a></li>
+<li><a href="#57-cosmetic-preset-experiments">5.7 Cosmetic preset &quot;experiments&quot;</a></li>
+</ol></li>
+<li><a href="#6-your-hardware-where-each-part-runs">6. Your hardware: where each part runs</a>
+<ol class="toc-sub">
+<li><a href="#60-how-to-run-the-benchmark">6.0 How to run the benchmark</a></li>
+<li><a href="#61-how-the-machines-compare-per-thread-estimates">6.1 How the machines compare per thread (estimates)</a></li>
+<li><a href="#62-expected-gfn2-xtb-speeds-md-1-thread-ms-per-step-estimates">6.2 Expected GFN2-xTB speeds (MD, 1 thread, ms per step; estimates)</a></li>
+<li><a href="#63-capacity-memory-thermals">6.3 Capacity, memory, thermals</a></li>
+<li><a href="#64-is-the-i5-the-proxmox-box">6.4 Is the i5 the Proxmox box?</a></li>
+<li><a href="#65-the-i5-software-stack">6.5 The i5 software stack</a></li>
+<li><a href="#66-deployment-layout">6.6 Deployment layout</a></li>
+<li><a href="#67-security-for-the-engine-endpoint">6.7 Security for the engine endpoint</a></li>
+</ol></li>
+<li><a href="#7-phased-roadmap">7. Phased roadmap</a>
+</li>
+<li><a href="#8-risks-and-open-questions">8. Risks and open questions</a>
+</li>
+<li><a href="#appendix-a-what-changed-since-version-1-and-how-the-conflicts-were-resolved">Appendix A. What changed since version 1, and how the conflicts were resolved</a>
+</li>
+<li><a href="#appendix-b-measurement-scripts-data-and-provenance-this-container">Appendix B. Measurement scripts, data and provenance (this container)</a>
+</li>
+</ol>
+    </details>
+<h2 id="decision-recommended-default">Decision (recommended default)</h2>
+<blockquote class="decision">
+<ul>
+<li><strong>Build first:</strong>
+<ol>
+<li>Fix the UFF pair-list bug as its own small PR.</li>
+<li>Write the TypeScript simulation core (integrator, launcher, restraints, bond perception) behind an <code>Engine</code> interface, with a <strong>RemoteEngine</strong> first.</li>
+</ol>
+</li>
+<li><strong>Engine:</strong> a small Python service on <code>tblite.interface</code>. It runs GFN2-xTB with wavefunction reuse, one electronic temperature per trajectory, ALPB implicit water and explicit spin.</li>
+<li><strong>Where it runs:</strong> first on the <strong>M4 MacBook at localhost</strong>, which is the fastest machine you own and needs no network. Then the same service runs on the <strong>i5</strong> for always-on and shared use.</li>
+<li><strong>Browser engine (occjs or axtb compiled to WASM):</strong> later (Phase 6), and only if you need offline use or users without a server.</li>
+<li><strong>Why:</strong>
+<ul>
+<li>All 58 dedicated chemistry trajectories ran on tblite.</li>
+<li>tblite has the electronic-temperature control, spin and implicit water that half the presets need. occjs lacks these or they are unconfirmed.</li>
+<li>No browser engine has run in Safari.</li>
+<li>The M4 is estimated at roughly 1.5–2.5x the i5 per session with the stock wheels.</li>
+</ul>
+</li>
+<li><strong>What would flip it:</strong>
+<ul>
+<li>If other people must use the Playground without a server, or you need it offline, move the browser engine up and pick occjs or axtb-WASM from Safari tests.</li>
+<li>If the hosted page cannot reach a localhost engine (a Phase 0 test), the Mac engine becomes a development tool, and the i5 becomes your daily engine sooner.</li>
+</ul>
+</li>
+<li><strong>Always labelled:</strong> engine, medium, electronic temperature and bias. GFN2-xTB is qualitative. Barrier numbers appear only after refinement with a better method.</li>
+</ul>
+</blockquote>
+<h2 id="open-questions-each-answer-changes-a-concrete-choice">Open questions (each answer changes a concrete choice)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>What it changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MacBook <strong>Air or Pro</strong>, and which <strong>macOS version</strong>? (<code>sysctl hw.model</code>, <code>sw_vers</code>)</td>
+<td>Air: fine for one session, but it throttles under long multi-session load. The tblite wheel needs macOS 15+. WebGPU in Safari needs a recent macOS (section 6.3)</td>
+</tr>
+<tr>
+<td>Is the i5 <strong>the Proxmox host</strong>? Bare metal, LXC or VM?</td>
+<td>Deployment layout (6.4) and CPU-type settings</td>
+</tr>
+<tr>
+<td><strong>LAN-only or public</strong>? Will <strong>anyone besides you</strong> use it?</td>
+<td>Security work (6.7). With other users and no server for them, the browser engine moves up</td>
+</tr>
+<tr>
+<td>Do you need it <strong>offline</strong> (the Mac away from home)?</td>
+<td>The Mac-local engine covers this; otherwise the browser engine moves up</td>
+</tr>
+<tr>
+<td><strong>Commercial use</strong>, or a strictly MIT bundle?</td>
+<td>MACE-OFF is excluded even server-side if the use is commercial; LGPL compliance for shipped WASM (risk 19)</td>
+</tr>
+<tr>
+<td>Which <strong>reaction classes</strong> matter most (ester hydrolysis, Michael additions, autoxidation, antioxidants, transesterification...)?</td>
+<td>Presets and the validation set</td>
+</tr>
+<tr>
+<td><strong>Full-time or part-time</strong> development?</td>
+<td>Calendar time (section 7)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="what-this-can-and-cannot-tell-you-about-a-formulation">What this can and cannot tell you about a formulation</h2>
+<p><strong>It can show you:</strong></p>
+<ul>
+<li>how molecules approach, which atoms meet, and whether your drawn arrows are geometrically sensible;</li>
+<li>mechanism <em>shapes</em> as GFN2-xTB sees them (concerted or stepwise, which bond forms first);</li>
+<li>qualitative solvent and charge effects (OH⁻ + CH₃Cl reacts in the gas phase and not in implicit water);</li>
+<li>spin selection (a radical adds to O₂ on the doublet surface, not the quartet).</li>
+</ul>
+<p><strong>It cannot tell you:</strong></p>
+<ul>
+<li>rates, half-lives, shelf life, or which of two pathways wins in a real formulation;</li>
+<li>skin-sensitisation potency, safety or stability;</li>
+<li>antioxidant ranking (GFN2-xTB makes peroxyl H-abstraction barrierless; section 5.7);</li>
+<li>pH effects, concentrations, emulsions, or months-long behaviour.</li>
+</ul>
+<p><strong>The main trap:</strong> a reaction that happens here instantly may be slow, or absent, in reality (section 1).</p>
+<hr />
+<h2 id="terms-used-in-this-document">Terms used in this document</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning in plain words</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SCF / SCC</strong></td>
+<td>The iterative loop a quantum method runs at every step to settle the electrons. If it &quot;fails to converge&quot;, that step gives no usable forces.</td>
+</tr>
+<tr>
+<td><strong>Electronic temperature (Tel, Fermi smearing)</strong></td>
+<td>A numerical setting that spreads electrons over orbitals near the HOMO–LUMO gap so the SCF converges more easily. It is <strong>not</strong> the temperature of the molecules. &quot;Temperature&quot; alone always means atomic motion.</td>
+</tr>
+<tr>
+<td><strong>ALPB / GBSA / CPCM</strong></td>
+<td>Implicit water in xTB: water treated as a continuum, not as molecules.</td>
+</tr>
+<tr>
+<td><strong>Wavefunction reuse (warm start)</strong></td>
+<td>Starting each step's SCF from the previous step's converged electrons. Faster and more robust.</td>
+</tr>
+<tr>
+<td><strong>Collision energy (COM)</strong></td>
+<td>The relative kinetic energy of the two molecules in their centre-of-mass frame. All dedicated-benchmark energies use this frame. &quot;Lab&quot; energies are not converted.</td>
+</tr>
+<tr>
+<td><strong>Impact parameter (b)</strong></td>
+<td>How far off-centre a shot is: the miss distance between the two molecules' centres if they flew straight. 0 means head-on.</td>
+</tr>
+<tr>
+<td><strong>Steered / restraint</strong></td>
+<td>A spring pulling chosen atoms together. &quot;k&quot; is the spring stiffness in kcal/mol/Å².</td>
+</tr>
+<tr>
+<td><strong>WBO</strong></td>
+<td>Wiberg bond order, computed from the electrons (about 1 for a single bond, 2 for a double). Used to draw bonds live.</td>
+</tr>
+<tr>
+<td><strong>Multiplicity / uhf</strong></td>
+<td>Spin state: singlet, doublet, triplet, quartet. &quot;uhf&quot; is the number of unpaired electrons given to xTB.</td>
+</tr>
+<tr>
+<td><strong>NVE / thermostat</strong></td>
+<td>NVE: no heat bath, so total energy is conserved. A thermostat (Bussi, Langevin) adds or removes heat.</td>
+</tr>
+<tr>
+<td><strong>Eyring equation / transmission coefficient</strong></td>
+<td>The formula that turns a free-energy barrier into a rate. The transmission coefficient is the fraction of barrier crossings that do not recross; it is taken as 1 here.</td>
+</tr>
+<tr>
+<td><strong>Ion–dipole complex / submerged barrier</strong></td>
+<td>In the gas phase an ion first sticks to a neutral molecule in a well. A &quot;submerged&quot; barrier lies below the energy of the separated reactants.</td>
+</tr>
+<tr>
+<td><strong>NEB / IDPP</strong></td>
+<td>Methods that find the minimum-energy path between a known reactant and a known product, and that build a starting guess for that path.</td>
+</tr>
+<tr>
+<td><strong>Metadynamics / AFIR / nanoreactor</strong></td>
+<td>Ways to bias a simulation so rare reactions happen: adding energy where the system has been, pushing fragments together, or squeezing them in a heated sphere.</td>
+</tr>
+<tr>
+<td><strong>XL-BOMD</strong></td>
+<td>A dynamics scheme that propagates the electrons along with the atoms so each step needs fewer SCF iterations.</td>
+</tr>
+<tr>
+<td><strong>Mediator surrogate</strong></td>
+<td>SCINE's trick: a cheap stand-in surface drives the display at 60 Hz while the quantum method catches up.</td>
+</tr>
+<tr>
+<td><strong>Kabsch alignment / xyz2mol</strong></td>
+<td>Kabsch: best rotation to overlay two structures. xyz2mol: turns 3D coordinates (plus total charge) into a bond graph with formal charges.</td>
+</tr>
+<tr>
+<td><strong>Verlet list and skin</strong></td>
+<td>A neighbour list that includes pairs a little beyond the cutoff (the &quot;skin&quot;) and is rebuilt only when atoms have moved far enough.</td>
+</tr>
+<tr>
+<td><strong>GMTKN55 / WTMAD-2</strong></td>
+<td>A large benchmark of chemical energies and its error score in kcal/mol (lower is better).</td>
+</tr>
+<tr>
+<td><strong>MLIP / ONNX / onnxruntime-web</strong></td>
+<td>Machine-learned interatomic potential. ONNX is a portable model format; onnxruntime-web runs it in a browser.</td>
+</tr>
+<tr>
+<td><strong>WASM / WASI / pthreads</strong></td>
+<td>WebAssembly runs compiled code in the browser. WASI is a system interface for it. A pthreads build uses several threads and needs shared memory.</td>
+</tr>
+<tr>
+<td><strong>SharedArrayBuffer / COOP/COEP / crossOriginIsolated</strong></td>
+<td>Shared memory between browser threads is available only on pages served with two security headers (COOP and COEP). <code>crossOriginIsolated</code> reports whether the page has them.</td>
+</tr>
+<tr>
+<td><strong>WebSocket / RPC / msgpack</strong></td>
+<td>A WebSocket is a two-way browser connection (<code>wss://</code> when encrypted). RPC: a request and its reply. msgpack: a compact binary message format.</td>
+</tr>
+<tr>
+<td><strong>BLAS (reference, OpenBLAS, MKL)</strong></td>
+<td>The linear-algebra library under tblite. &quot;Reference&quot; BLAS is unoptimised; OpenBLAS and MKL are fast.</td>
+</tr>
+<tr>
+<td><strong>P-core / E-core</strong></td>
+<td>Intel and Apple chips have fast performance cores and slower efficiency cores.</td>
+</tr>
+<tr>
+<td><strong>LXC / cpuset / QoS</strong></td>
+<td>LXC: a lightweight Linux container (Proxmox offers it). cpuset: the list of CPUs a process may use. QoS: macOS's priority class, which decides P-core or E-core.</td>
+</tr>
+<tr>
+<td><strong>ZPE</strong></td>
+<td>Zero-point vibrational energy. Experimental ΔH includes it; a raw computed ΔE does not.</td>
+</tr>
+<tr>
+<td><strong>Units</strong></td>
+<td>Energies in kcal/mol; forces in kcal/mol/Å; stiffness in kcal/mol/Å² (1 eV/Å² = 23.06 kcal/mol/Å²).</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="1-short-answer">1. Short answer</h2>
+<p><strong>Yes, it can be built, and versions of it already exist.</strong></p>
+<p>The engine to use is <strong>GFN2-xTB</strong>, a semi-empirical tight-binding quantum method. It is far cheaper than the DFT that ORCA runs, and it needs no bond list, so bonds form and break wherever the electrons put them.</p>
+<p>Existing tools:</p>
+<ul>
+<li><a href="https://github.com/neoden/chemsim" target="_blank" rel="noopener">neoden/chemsim</a> already lets you push two molecules together in a browser and watch GFN2-xTB dynamics live.</li>
+<li><a href="https://www.osti.gov/pages/servlets/purl/1873512" target="_blank" rel="noopener">InteraChem</a> and Narupa/<a href="https://arxiv.org/abs/2606.30678" target="_blank" rel="noopener">NanoVer</a> run live reactive dynamics on the desktop.</li>
+<li><a href="https://arxiv.org/abs/2406.09541" target="_blank" rel="noopener">SCINE Heron</a> re-optimises the structure continuously while you pull atoms. That is interactive, but it is not collision dynamics.</li>
+</ul>
+<p><strong>What a step costs (measured, 1 CPU thread, reference container):</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Engine</th>
+<th>What was timed</th>
+<th>7 atoms</th>
+<th>16 atoms</th>
+<th>~32 atoms</th>
+<th>~59 atoms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Server (dedicated)</td>
+<td>tblite, direct API, PyPI wheel (reference BLAS)</td>
+<td>MD ms/step</td>
+<td>1.06</td>
+<td>3.07</td>
+<td>18.9</td>
+<td>68.6</td>
+</tr>
+<tr>
+<td>Server (dedicated)</td>
+<td>tblite with MKL</td>
+<td>MD ms/step</td>
+<td>1.06</td>
+<td>2.54</td>
+<td>12.3</td>
+<td>34.7</td>
+</tr>
+<tr>
+<td>Browser (side experiment, Node V8)</td>
+<td>occjs WASM</td>
+<td>ms per gradient, small random displacements, warm SCF (optimistic)</td>
+<td>5.5 (6 at.)</td>
+<td>13.0</td>
+<td>37.1 (24 at.)</td>
+<td>87.8 (48 at.)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>What &quot;real time&quot; honestly means.</strong> Reactive dynamics needs a 0.5 fs time step, because hydrogens vibrate every ~11 fs. Simulated time per second of screen time = (1000 / ms per step) × 0.5 fs.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Cost per step</th>
+<th>Simulated time per second</th>
+<th>Where measured</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.06 ms</td>
+<td>473 fs</td>
+<td>server, 7 atoms</td>
+</tr>
+<tr>
+<td>2.5–3.1 ms</td>
+<td>160–200 fs</td>
+<td>server, 16 atoms</td>
+</tr>
+<tr>
+<td>13 ms</td>
+<td>38 fs</td>
+<td>browser, 16 atoms</td>
+</tr>
+<tr>
+<td>35 ms</td>
+<td>14 fs</td>
+<td>server with MKL, 59 atoms; browser, 24 atoms</td>
+</tr>
+<tr>
+<td>88 ms</td>
+<td>5.7 fs</td>
+<td>browser, 48 atoms</td>
+</tr>
+</tbody>
+</table></div>
+<p>So you see about <strong>6–40 fs of chemistry per second in the browser</strong> and <strong>up to ~500 fs/s on a server</strong> for small systems. That is enough to watch bonds vibrate, form and break. It is about a trillion times too slow to wait for an ordinary reaction.</p>
+<h3 id="two-ways-the-simulation-can-mislead-you">Two ways the simulation can mislead you</h3>
+<p><strong>1. False negatives: real reactions are rare events.</strong> The Eyring equation gives the average wait at 298 K. It assumes the molecules are already in contact and a transmission coefficient of 1 (<a href="https://en.wikipedia.org/wiki/Eyring_equation" target="_blank" rel="noopener">Eyring</a>; computed).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Barrier ΔG‡ (kcal/mol)</th>
+<th>Molecular wait</th>
+<th>Screen wait, server (~150 fs/s, 13–16 atoms)</th>
+<th>Screen wait, browser (13.5 fs/s, 24 atoms)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>4.7 ps</td>
+<td>31 s</td>
+<td>6 min</td>
+</tr>
+<tr>
+<td>5</td>
+<td>0.74 ns</td>
+<td>1.4 hours</td>
+<td>15 hours</td>
+</tr>
+<tr>
+<td>10</td>
+<td>3.4 µs</td>
+<td>266 days</td>
+<td>8 years</td>
+</tr>
+<tr>
+<td>15</td>
+<td>16 ms</td>
+<td>~3,400 years</td>
+<td>~37,000 years</td>
+</tr>
+<tr>
+<td>20</td>
+<td>74 s</td>
+<td>~16 million years</td>
+<td>~170 million years</td>
+</tr>
+</tbody>
+</table></div>
+<p>Most cosmetic chemistry in water sits at about 15–25 kcal/mol. Reference values from bimolecular rate constants (1 M standard state):</p>
+<ul>
+<li>ester hydrolysis by OH⁻: ΔG‡ ≈ 18.8 (k_OH of methyl acetate);</li>
+<li>linoleate peroxyl H-abstraction: ≈ 15.6 (k_p = 62 M⁻¹s⁻¹ measured at 37 °C);</li>
+<li>glutathione + acrylamides: ≈ 19–22, including thiol ionisation. Acrylates react faster, so this is an upper bound for them.</li>
+</ul>
+<p><strong>None of these happens by chance in the few picoseconds a playground can show.</strong> The clean barrier-limited example measured: Diels–Alder at 300 K did not react (0/3 dedicated runs; never in the research heating runs).</p>
+<p>Some &quot;no reaction&quot; results have other causes. These are not barrier-limited:</p>
+<ul>
+<li><strong>Cl⁻ + CH₃Br, 0/16 head-on shots.</strong> Its gas-phase barrier is near or below the reactants. The failures reflect trapping and poor energy transfer: few shots, perfectly collinear, a vibrationally cold CH₃Br, lab-frame energies.</li>
+<li><strong>OH⁻ + methyl acetate, 0/8 tetrahedral intermediate.</strong> That intermediate is a GFN2 minimum, but a competing channel (α-deprotonation) won in 6/8 gas-phase runs.</li>
+<li><strong>Thiolate + acrylate from 6 Å at 3 kcal/mol, 0/4.</strong> The cause is not established (section 2c).</li>
+</ul>
+<p><strong>2. False positives: GFN2-xTB makes some reactions happen instantly that are slow or absent in reality.</strong> Its barriers are often too low. Causes include delocalisation error (<a href="https://wires.onlinelibrary.wiley.com/doi/full/10.1002/wcms.1636" target="_blank" rel="noopener">review</a>) and missing desolvation in implicit water. This is the canonical list; later sections refer back to it.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Case</th>
+<th>What GFN2-xTB did</th>
+<th>Reality</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Thiolate + methyl acrylate, placed in contact</strong> (S 3.5–4 Å over Cβ)</td>
+<td>7/7 research runs formed S–Cβ within 0.2 ps, including in ALPB water. Scan: 1.5 kcal/mol bump in gas, 0.1 in ALPB</td>
+<td>GSH + acrylamides ≈ 19–22, including ionisation. The intrinsic barrier for a ready-made thiolate + acrylate is probably lower, perhaps ~14–17 (estimate; replace with an acrylate-specific value). The gap is smaller than 19–22 suggests, but still large</td>
+</tr>
+<tr>
+<td><strong>HOO• + 1,4-pentadiene</strong> (bis-allylic H)</td>
+<td>1/3 dedicated runs abstracted on their own; the scan has no barrier</td>
+<td>Linoleate peroxyl: ≈ 15.6 at 37 °C (15.0 if the same k applied at 25 °C). HOO• itself is more reactive: k ≈ 1.2×10³ M⁻¹s⁻¹ with linoleic acid (Bielski; from memory), ≈ 13.3</td>
+</tr>
+<tr>
+<td><strong>Bare OH⁻ + methyl acetate in ALPB</strong></td>
+<td>Added to the carbonyl in 2/3 research runs (not re-tested by the dedicated benchmark)</td>
+<td>≈ 18.8</td>
+</tr>
+<tr>
+<td><strong>Diels–Alder barrier</strong></td>
+<td>5.2–6.5 kcal/mol</td>
+<td>ΔH‡ ≈ 25.8</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>For a formulator this is the bigger risk:</strong> <em>a reaction that happens here instantly may be slow, or absent, in a real formulation.</em></p>
+<p><strong>What reacts on its own and is also fast in reality</strong> (barrierless or nearly so), with conditions:</p>
+<ul>
+<li><strong>Radical–radical recombination on the singlet surface.</strong> Dedicated runs: CH₃• + CH₃• from 6 Å, 4/4 by bond order with uhf = 0; the triplet gave 0/3 bonds. Only ~1/4 of real radical-pair encounters are singlet (spin statistics; estimate).</li>
+<li><strong>Radical + O₂ on the doublet surface.</strong> Research runs: C–O formed within 0.6 ps (n = 1 per setting; the spin-polarised doublet ended ambiguous); the quartet separated. Only ~1/3 of real encounters are on the doublet surface (estimate).</li>
+<li><strong>Gas-phase proton transfer to a strong base.</strong> OH⁻ took a proton from methyl acetate's acetyl CH₃ in 6/8 dedicated runs. <strong>Gas phase only</strong>: in water, hydroxide does not deprotonate an ester α-CH (pKa ~25; from memory). This is not saponification behaviour.</li>
+<li><strong>Lewis acid–base adducts such as BH₃ + NH₃</strong> (chemsim's test suite, not our runs).</li>
+</ul>
+<p><strong>How existing tools handle rare events.</strong> They bias the simulation: a user-pulled spring, a heated shrinking sphere (the <a href="https://www.osti.gov/servlets/purl/1293892" target="_blank" rel="noopener">ab initio nanoreactor</a>), an artificial push between fragments (<a href="https://eprints.lib.hokudai.ac.jp/repo/huscap/all/67240/Maeda_ChemRec_MS_6427.pdf" target="_blank" rel="noopener">AFIR</a>), metadynamics, or a computed path (NEB/IRC) played back.</p>
+<p>Chirally has something none of them have: <strong>an arrow-pushing engine that already knows which bonds should form and break.</strong> Those arrows are the steering instructions a biased simulation needs. Every steered result must be labelled as steered (section 5.4).</p>
+<hr />
+<h2 id="2-what-the-measurements-showed">2. What the measurements showed</h2>
+<p><strong>Test machine.</strong> A shared 4-vCPU KVM Intel Xeon labelled &quot;@ 2.10 GHz&quot; (family 6 model 207, 260 MB L3, Emerald Rapids-class), AVX-512, no GPU. Its effective single-core clock measured 3.2–3.45 GHz, so it is faster per thread than the label suggests (section 6).</p>
+<p><strong>Sources, in order of preference:</strong></p>
+<ol>
+<li>The <strong>dedicated benchmarks</strong> (<code>rt-bench/xtb</code>, <code>rt-bench/mlip</code>, <code>rt-bench/browser</code>). Clean timings, with at most 0.09 cores of other load, and multi-seed collision tests. Wall times inside the reaction runs were taken with 4 concurrent processes, so those are not clean timings.</li>
+<li>The <strong>research side experiments</strong>. These include a &quot;clean&quot; occjs-vs-tblite run (a verifier repeated it within ~20%) and a &quot;contended&quot; cross-engine run taken while another job held the CPU. Treat the contended numbers as upper bounds.</li>
+</ol>
+<h3 id="2a-speed">2a. Speed</h3>
+<p><strong>GFN2-xTB native (dedicated benchmark).</strong> tblite 0.8.0 via <code>tblite.interface</code>, wavefunction reuse. MD is NVE at dt 0.5 fs, 1000 steps.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>System (atoms, charge)</th>
+<th>Gradient ms, ref. BLAS 1 thr</th>
+<th>ref. BLAS 4 thr</th>
+<th>MKL 1 thr</th>
+<th>MKL 4 thr</th>
+<th>MD ms/step (fs/s), ref. BLAS 1 thr</th>
+<th>MD, MKL 1 thr</th>
+<th>MD, MKL 4 thr</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>methanol (6, 0)</td>
+<td>0.43</td>
+<td>1.04</td>
+<td>0.46</td>
+<td>0.75</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>[OH⁻···CH₃Cl] (7, −1)</td>
+<td>1.43</td>
+<td>1.68</td>
+<td>1.06</td>
+<td>1.66</td>
+<td>1.06 (473)</td>
+<td>1.06 (473)</td>
+<td>1.71 (292)</td>
+</tr>
+<tr>
+<td>methyl acetate + OH⁻ (13, −1)</td>
+<td>2.55</td>
+<td>2.50</td>
+<td>2.47</td>
+<td>2.41</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>s-cis-butadiene + ethylene (16, 0)</td>
+<td>3.11</td>
+<td>3.83</td>
+<td>2.47</td>
+<td>2.54</td>
+<td>3.07 (163)</td>
+<td>2.54 (196)</td>
+<td>2.82 (177)</td>
+</tr>
+<tr>
+<td>MeS⁻ + methyl acrylate + 5 H₂O (32, −1)</td>
+<td>26.1</td>
+<td>24.0</td>
+<td>17.3</td>
+<td>11.5</td>
+<td>18.9 (26)</td>
+<td>12.3 (41)</td>
+<td>10.7 (47)</td>
+</tr>
+<tr>
+<td>same + 14 H₂O (59, −1)</td>
+<td>94.4</td>
+<td>95.2</td>
+<td>42.7</td>
+<td>30.9</td>
+<td>68.6 (7.3)</td>
+<td>34.7 (14.4)</td>
+<td>21.9 (22.8)</td>
+</tr>
+<tr>
+<td>same + 28 H₂O (101, −1)</td>
+<td>260.4</td>
+<td>232.1</td>
+<td>104.3</td>
+<td>58.4</td>
+<td>not run</td>
+<td>not run</td>
+<td>~8.6 fs/s (extrapolated; estimate)</td>
+</tr>
+</tbody>
+</table></div>
+<p>What this table means:</p>
+<ul>
+<li><strong>The PyPI Linux wheel is slow at 30+ atoms.</strong> It bundles unoptimised reference BLAS/LAPACK 3.8.0, and every native number in version 1 used it. With MKL preloaded (energies identical to 10⁻⁸ eV), 1-thread gradients are 1.5x faster at 32 atoms, 2.2x at 59 and 2.5x at 101. With MKL on 4 threads the gains are 2.3x, 3.1x and 4.5x. Below ~13 atoms MD gains nothing, though the 7-atom single gradient was 1.35x faster (1.43 → 1.06 ms).
+<ul>
+<li><strong>For a server</strong>, use conda-forge tblite (OpenBLAS by default, MKL selectable), a source build, or preload MKL (<code>scripts/with_mkl.sh</code>).</li>
+<li><strong>The Linux wheel needs the system <code>libgomp1</code></strong> on slim Docker images. Confirmed from the wheel: <code>_libtblite</code> needs <code>libgomp.so.1</code>, and <code>tblite.libs/</code> holds only BLAS, LAPACK, gfortran and quadmath.</li>
+<li><strong>The macOS arm64 wheel differs</strong>: it bundles optimised OpenBLAS (section 6).</li>
+</ul>
+</li>
+<li><strong>Call tblite directly and reuse the wavefunction.</strong> Passing the previous result as the next guess speeds single points by 1.03–1.97x and MD by 1.17–1.86x (reference BLAS). It also gave 0 SCC failures. Fresh guesses failed 1/35 times (GFN2, 32 atoms) and up to 11/35 (GFN1, 101 atoms).
+<ul>
+<li>The ASE calculator's overhead measured 0.04–0.54 ms per call at small sizes. At 32–101 atoms ASE was slightly <em>faster</em> than the direct call (21.8 vs 26.1, 93.1 vs 94.4, 251 vs 260 ms). Version 1's 2.4 ms &quot;6-atom&quot; figure is not comparable with the 1.06 ms here: it was a different system (Cl⁻ + CH₃Br in 600 K MD).</li>
+</ul>
+</li>
+<li><strong>Threads depend on BLAS and size.</strong>
+<ul>
+<li>Reference BLAS: 4 threads give at most 1.12x and are slower below ~16 atoms.</li>
+<li>MKL: 1.4–1.8x per gradient at 32–101 atoms, slower at 7–16.</li>
+<li>Four concurrent single-thread processes barely slowed each other (16-atom steps 3.04–3.62 ms vs 3.07 alone). The research's 100x slowdown came from oversubscription with default threads.</li>
+<li><strong>Pin 1 thread per session below ~30 atoms.</strong></li>
+</ul>
+</li>
+<li><strong>Cost differs between systems of similar size, for reasons not separated.</strong> Under the same 4-process load: the 17-atom anion pair MeS⁻ + methyl acrylate took 6.3–9.0 ms/step; the 16-atom neutral Diels–Alder pair 3.0–3.6; the 16-atom radical pair HOO• + pentadiene 4.1–4.9. The anion pair also contains S (with d functions in GFN2), so charge, element and basis size are confounded. Set the atom cap from the in-app micro-benchmark (5.2), not from a charge rule.</li>
+<li><strong>Solvent cost depends on the system.</strong>
+<ul>
+<li>Research, neutral water-grid systems: ALPB cost 1.6–1.8x at 15–30 atoms.</li>
+<li>Dedicated benchmark, ionic systems: ALPB was <em>cheaper</em> than gas phase because the SCC converges faster (0.81x at 7 atoms, 0.69x at 59). GBSA costs the same.</li>
+<li>ddX-CPCM costs 6–34x gas phase, so it is unusable live.</li>
+</ul>
+</li>
+<li><strong>GFN1 has no advantage.</strong> In MD it is 1.36–1.60x slower than GFN2 with reference BLAS and 1.23–1.65x with MKL (1 thread). Only at 7 atoms with MKL on 4 threads was GFN1 faster.</li>
+<li><strong>Energy drift is small when the SCC behaves.</strong> Drift was ≤3.1 meV per 500 fs in clean MD, and ≤12.5 meV (0.29 kcal/mol) in 1–2 ps reactive runs without failures. The only large drifts (+0.11 to +0.66 eV) came from SCF fallbacks (2b).</li>
+</ul>
+<p><strong>Cross-engine comparison (research side experiments, ms per energy+gradient, 1 thread).</strong> Kept because the dedicated benchmark did not measure these engines.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Engine</th>
+<th>Run</th>
+<th>6 atoms</th>
+<th>16 atoms</th>
+<th>24 atoms</th>
+<th>48 atoms</th>
+<th>83–99 atoms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>GFN2-xTB, occjs WASM</strong> (browser engine, timed in Node 22's V8)</td>
+<td>clean</td>
+<td>5.5</td>
+<td>13.0</td>
+<td>37.1</td>
+<td>87.8</td>
+<td>490 (99)</td>
+</tr>
+<tr>
+<td>GFN2-xTB, tblite via ASE, reference BLAS</td>
+<td>clean</td>
+<td>2.4</td>
+<td>4.2</td>
+<td>10.2</td>
+<td>28.0</td>
+<td>164 (99)</td>
+</tr>
+<tr>
+<td>GFN2-xTB, tblite via ASE, reference BLAS</td>
+<td>contended</td>
+<td>2.0</td>
+<td>3.7</td>
+<td>12.2</td>
+<td>67</td>
+<td>145 (83)</td>
+</tr>
+<tr>
+<td>GFN2-xTB, axtb native (Rust)</td>
+<td>contended</td>
+<td>1.0</td>
+<td>2.0</td>
+<td>6.5</td>
+<td>20.9</td>
+<td>43.5 (83)</td>
+</tr>
+<tr>
+<td>g-xTB 2.0.1, axtb native</td>
+<td>contended</td>
+<td>2.3</td>
+<td>6.2</td>
+<td>22.0</td>
+<td>56</td>
+<td>130 (83)</td>
+</tr>
+<tr>
+<td>PM6 / DFTB3, SCINE Sparrow ⚠</td>
+<td>contended</td>
+<td>3.9 / 0.7</td>
+<td>2.8 / 1.6</td>
+<td>13.8 / 9.0</td>
+<td>90 / 71</td>
+<td>168 / 163 (83)</td>
+</tr>
+<tr>
+<td>OrbMol (OMol25-class ML)</td>
+<td>contended</td>
+<td>57</td>
+<td>117</td>
+<td>247</td>
+<td>491</td>
+<td>985 (83)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Notes:</p>
+<ul>
+<li>⚠ Sparrow numbers conflict with a separate measurement (PM6 36 / DFTB3 29 ms at 49 atoms). Re-measure before using them to rule an option in or out.</li>
+<li><strong>axtb vs tblite.</strong>
+<ul>
+<li>Within the contended run, axtb was 1.9–3.3x faster.</li>
+<li>Against clean ASE tblite it was 2.1–2.4x faster at 6–16 atoms and 1.3–1.6x at 24–48. The 48-atom molecules differ between the two runs (16 waters vs 2 caffeines).</li>
+<li>Against tblite with the direct API and MKL, the gap is unmeasured and probably smaller (estimate).</li>
+</ul>
+</li>
+<li><strong>g-xTB costs 2.3–3.4x axtb-GFN2</strong>, but about the same as tblite-GFN2 with the reference-BLAS wheel (0.8–1.8x, contended).</li>
+<li><strong>Browser vs server.</strong>
+<ul>
+<li>occjs is 2.3–3.6x slower than clean ASE tblite in the original data, and 3.2–4.0x in the verifier's rerun.</li>
+<li>At 16 atoms it is 4–5x slower than direct-API tblite (13.0 vs 2.5–3.1 ms).</li>
+<li>The occjs loop used small random displacements with a warm SCF, which is optimistic for reactive steps.</li>
+</ul>
+</li>
+<li><strong>Node vs browser.</strong> The browser benchmark measured how Node timings carry over to headless Chromium 158.
+<ul>
+<li>Pure JS is identical.</li>
+<li>onnxruntime-web WASM medians were 1.1–1.8x Node's, with more noise: ANI-1xnr 1.41/1.46, ANI-2x 1.40/1.44, AIMNet2 1.81/1.12, MACE-OFF23 1.12/0.95 at 16/101 atoms.</li>
+<li>occjs in Chrome is probably 1.0–1.5x its Node figures (estimate).</li>
+<li><strong>Safari and Firefox were never measured for any engine.</strong></li>
+</ul>
+</li>
+<li>The ML timings in version 1 (ANI 18–32 ms, AIMNet2 17–47 ms) came from the contended run. ANI used torchani's default 8-network ensemble; the AIMNet2 ensemble size there is not established, and contention alone probably explains most of the gap. The clean numbers are in section 3.</li>
+</ul>
+<h3 id="2b-robustness-the-scf-is-what-breaks-and-the-fix-matters">2b. Robustness: the SCF is what breaks, and the fix matters</h3>
+<p><strong>SCC failure census, all 58 dedicated trajectories</strong> (dt 0.5 fs, max 250 iterations; first-try failures per run):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>System, medium, electronic temperature</th>
+<th>Runs</th>
+<th>First-try failures</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OH⁻ + CH₃Cl, gas, Tel 300 K setting</td>
+<td>4</td>
+<td>58 / 214 / 1 / 47 (~2% of steps)</td>
+<td>Each failure fell back to an EEQ guess, then Tel 1000 K, then 3000 K. Mean 15.1 ms/step (1.5–38.5); drift up to +0.66 eV (15 kcal/mol)</td>
+</tr>
+<tr>
+<td>OH⁻ + methyl acetate, gas, Tel 300 K setting</td>
+<td>4</td>
+<td>30 / 12 / 15 / 40 (~0.6%)</td>
+<td>4.8–9.0 ms/step</td>
+</tr>
+<tr>
+<td>Same two systems, gas, Tel 1000 K</td>
+<td>8</td>
+<td><strong>0</strong></td>
+<td>1.4–2.8 ms/step; drift ≤ 8.7 meV</td>
+</tr>
+<tr>
+<td>OH⁻ + CH₃Cl, ALPB, Tel 300 K</td>
+<td>4</td>
+<td><strong>0</strong></td>
+<td>1.18 ms/step MD (1.09 ms per gradient)</td>
+</tr>
+<tr>
+<td>Thiolate (gas 3 and 15 kcal/mol, steered gas, steered ALPB), Tel 300 K</td>
+<td>13</td>
+<td><strong>0</strong></td>
+<td>The research's 7 thiolate runs also had 0</td>
+</tr>
+<tr>
+<td>Diels–Alder / methyl radicals / HOO• doublet, Tel 300 K</td>
+<td>12 / 7 / 6</td>
+<td><strong>0</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Lessons:</strong></p>
+<ul>
+<li><strong>SCF trouble is specific to small, hard gas-phase anions such as OH⁻, not to anions in general.</strong> The thiolate preset needs no smearing. Research side experiments agree on a different system: ethyl acetate + OH⁻ failed 4–6/30 steps at Tel 300 K and 0/30 at 3000 K or in ALPB.</li>
+<li><strong>Do not switch electronic temperature step by step.</strong> Version 1's ladder (300 → 1000 → 3000 K for a failing step, then back) is exactly what the benchmark ran. Each switch changes the potential-energy surface, so total energy was not conserved: up to 15 kcal/mol of heat was injected.</li>
+<li><strong>Electronic temperature may change the chemistry, but the evidence is thin.</strong> Gas-phase OH⁻ + CH₃Cl, 6 Å backside, 3 kcal/mol:
+<ul>
+<li>Only one run stayed at 300 K throughout (1 failure, −15 meV drift), and it gave SN2. The other three &quot;300 K&quot; runs switched temperature on failure, so they are mixed-temperature runs; all four ended as CH₃OH + Cl⁻.</li>
+<li>Four clean 1000 K runs gave 1 SN2 and 3 proton transfers (H₂O···CH₂Cl⁻).</li>
+<li>So: 1 clean 300 K run (SN2) vs 4 clean 1000 K runs (1 SN2, 3 proton transfer). Never compare outcomes across electronic temperatures, and always show the value.</li>
+</ul>
+</li>
+<li><strong>The 1000 K proton-transfer channel is probably wrong.</strong> In the gas phase, moving a proton from CH₃Cl to OH⁻ should be endothermic (ΔH_acid of H₂O ≈ 390 vs CH₃Cl ≈ 396 kcal/mol; from memory, unverified). AIMNet2 wB97M-D3 took the same channel (2/4); AIMNet2-2025 gave SN2 in 4/4.</li>
+<li><strong>Gas-phase anions leak charge, and the leak does not fade with distance.</strong>
+<ul>
+<li>At 6 Å, OH⁻ kept only −0.87 e next to CH₃Cl, and the thiolate −0.72 e next to the acrylate.</li>
+<li>Separated thiolates still carried only −0.64 to −0.68 e at 12–23 Å (last frames of the 0/4 runs). The research measured ~0.25 e moved at 6–20 Å.</li>
+<li>This is a self-interaction artefact. In ALPB the charge stays at −1.00.</li>
+<li>(The −0.15 to −0.44 e on the oxygen fragment at the moment Cl⁻ leaves is product charge transfer after C–O formed, not leakage.)</li>
+</ul>
+</li>
+<li><strong>Research side experiments:</strong> smearing shifted the OH⁻ complex energy by 9.5 kcal/mol (caffeine only 0.04), and the steered Cl⁻ + CH₃Br SN2 completed only at Tel 3000 K.</li>
+</ul>
+<p><strong>Rule adopted:</strong></p>
+<ul>
+<li><strong>One electronic temperature per trajectory</strong>, kept and shown:
+<ul>
+<li>300 K for neutral closed-shell molecules, explicit-spin radicals and anything in ALPB;</li>
+<li>1000 K for gas-phase hard anions, labelled because it may favour a different channel.</li>
+</ul>
+</li>
+<li>If a run still fails, restart it at the higher value and log that in the bias label.</li>
+<li><strong>Prefer ALPB for any ion pair</strong> (no charge leakage, 0 failures, same or lower cost).</li>
+<li><strong>Gas-phase anion runs carry a permanent &quot;charge leaks between fragments&quot; badge</strong>, since the leak is always present.</li>
+</ul>
+<h3 id="2c-collision-tests-what-reacted-on-its-own-and-what-needed-help">2c. Collision tests: what reacted on its own and what needed help</h3>
+<p>Collision energies are COM relative energies unless marked &quot;lab&quot;. For scale: the mean thermal relative energy at 298 K is ~0.9 kcal/mol, about 4% of collisions exceed 3 kcal/mol, and only ~8×10⁻⁷ exceed 10 (computed from (1+x)e⁻ˣ). Dedicated runs add Maxwell–Boltzmann 300 K internal motion and run NVE at dt 0.5 fs. &quot;n&quot; is the number of seeds, so these are illustrations, not statistics.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Test (cosmetic relevance)</th>
+<th>Source and setup</th>
+<th>Result</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CH₃S⁻ + methyl acrylate</strong> (thiol–acrylate sensitisation; cysteine-reactivity proxy as in <a href="https://www.oecd.org/en/publications/2023/07/test-no-442c-in-chemico-skin-sensitisation_g1g507cd.html" target="_blank" rel="noopener">OECD TG 442C</a>)</td>
+<td>Research: S 4.0 Å over Cβ along the plane normal (90°), aimed through the centres, ~0.9 kcal/mol; gas (n=1), ALPB (n=3), ALPB + 3 H₂O (n=3)</td>
+<td><strong>7/7</strong> formed S–Cβ (WBO &gt; 0.5) at 150–205 fs</td>
+<td>GFN2 scan at Tel 1000 K, nearly barrierless once in contact. Gas: complex −16.1, 1.5 bump, adduct −30.8. ALPB: −2.0, 0.1 bump, adduct −19.7. <strong>False positive</strong> (section 1)</td>
+</tr>
+<tr>
+<td>same</td>
+<td>Dedicated: S 6.0 Å, 109° to the C=C, aimed atom-to-atom (COM b = 2.37 Å), 3 kcal/mol, gas, n=4</td>
+<td><strong>0/4</strong>; closest S···Cβ 3.42–5.09 Å; all four ended separated (11.9–23.1 Å)</td>
+<td><strong>Cause not established.</strong> The rigid approach is repulsive (+4 kcal/mol from 6 to 3.2 Å), more than the shot energy. The setup differs from the 7/7 runs in four ways at once: start distance (outside vs inside the −16.1 well), angle, impact parameter and energy. Untested control: b = 0 at 3 kcal/mol from 6 Å. AIMNet2 also gave 0/4</td>
+</tr>
+<tr>
+<td>same</td>
+<td>Dedicated: same geometry, 15 kcal/mol, n=3</td>
+<td><strong>3/3</strong> formed S–Cβ at 195–235 fs, still hot and loose at 1 ps (S–C 2.0–2.2 Å)</td>
+<td>A high-energy shot (~3×10⁻¹⁰ of thermal collisions exceed 15 kcal/mol)</td>
+</tr>
+<tr>
+<td>same</td>
+<td>Dedicated, steered (S···Cβ 3.5 → 1.85 Å over 500 fs, k = 161 kcal/mol/Å²)</td>
+<td><strong>3/3</strong> during the pull. After release: gas 1 retro-Michael, 2 loose; ALPB 2 proper enolates, 1 at 2.03 Å</td>
+<td>The gas-phase adduct is marginal, so bond display will flicker in gas and hold in ALPB</td>
+</tr>
+<tr>
+<td><strong>HOO• + 1,4-pentadiene</strong> (lipid autoxidation propagation)</td>
+<td>Dedicated: O 5.0 Å from the bis-allylic H, 3 kcal/mol, uhf=1, n=3; and steered</td>
+<td><strong>1/3 spontaneous</strong> (O–H WBO &gt; 0.5 at 390 fs; HOOH and pentadienyl separate). Steered 3/3, kept</td>
+<td>Scan has no barrier (−6.0 complex → −32.7). <strong>False positive</strong> (section 1)</td>
+</tr>
+<tr>
+<td><strong>CH₃• + CH₃•</strong> (radical termination)</td>
+<td>Dedicated: 6.0 Å face to face, 1 kcal/mol, uhf=0 (n=4) vs uhf=2 (n=3)</td>
+<td>Singlet <strong>4/4</strong> bonded by WBO (the hot bond oscillates 1.19–1.8 Å); triplet <strong>0/3</strong></td>
+<td>Correct for each spin state. Version 1's &quot;bond in 20 fs&quot; (research, from 4 Å) was a bond-order artefact: the restricted smeared singlet shows WBO 0.33 at 4.0 Å and 0.98 at 3.42 Å, before any bond exists</td>
+</tr>
+<tr>
+<td><strong>CH₃• + O₂</strong> (first step of autoxidation)</td>
+<td>Research: C···O 3.5 Å, slow approach (0.005 Å/fs), 0.6 ps, n=1 per setting</td>
+<td>Doublet: C–O formed (final 1.52 Å); spin-polarised doublet ambiguous (C–O 1.61 Å, O–O 1.20 Å). Quartet: separated</td>
+<td>Version 1's &quot;10–30 fs&quot; was a bond-order threshold crossing, not a bond: the approach cannot close 2 Å that fast</td>
+</tr>
+<tr>
+<td><strong>OH⁻ + methyl acetate</strong> (saponification proxy)</td>
+<td>Research: gas from 4 Å (n=1); ALPB bare OH⁻ (n=3); ALPB + 3 H₂O (n=3)</td>
+<td>Gas: proton taken from acetyl CH₃ at 130 fs. ALPB bare: addition 2/3 (false positive). ALPB + 3 H₂O: 0/3</td>
+<td>Implicit water under-penalises hydroxide desolvation</td>
+</tr>
+<tr>
+<td>same</td>
+<td>Dedicated: gas, 6.0 Å at the Bürgi–Dunitz angle, 3 kcal/mol, Tel 300 and 1000 K, n=4+4</td>
+<td><strong>0/8</strong> tetrahedral intermediate; <strong>6/8</strong> α-deprotonation (enolate + H₂O) at 210–374 fs</td>
+<td>The tetrahedral intermediate is a GFN2 minimum but loses to deprotonation in the gas phase. Full saponification needs steering</td>
+</tr>
+<tr>
+<td><strong>OH⁻ + CH₃Cl</strong> SN2 (new)</td>
+<td>Dedicated: O 6.0 Å backside, b = 0, 3 kcal/mol, n=4 per condition</td>
+<td>Gas, Tel 300 K setting: 4/4 SN2, but only 1 run stayed at 300 K (2b). Gas, Tel 1000 K: 1/4 SN2, 3/4 proton transfer (probably the wrong channel). <strong>ALPB: 0/4</strong></td>
+<td>Relaxed scans at Tel 1000 K on discontinuous paths: gas, submerged barrier ~+1.4 above the −14.2 complex; ALPB ~+7.3 (approximate). No reaction in water on a ps timescale is expected, so the ALPB run is a good &quot;solvent matters&quot; preset</td>
+</tr>
+<tr>
+<td><strong>Cl⁻ + CH₃Br</strong>, head-on SN2</td>
+<td>Research: 0/12 shots at 5–50 kcal/mol (lab) and 0/4 at 0.5–30 (lab; COM ≈ 73%)</td>
+<td>0/16. Spring pull (69 kcal/mol/Å², Tel 3000 K): reacts in ~100–150 fs. Constant pull 11.5 kcal/mol/Å at 300 K: inversion at 366 fs</td>
+<td>Not barrier-limited (section 1): few, perfectly collinear shots with a vibrationally cold CH₃Br; gas barrier near or below the reactants (not re-checked for this pair)</td>
+</tr>
+<tr>
+<td><strong>Cl⁻ + CH₃Cl</strong></td>
+<td>Research</td>
+<td>Rattled at 3.1–5.3 Å for 1.5 ps; no substitution</td>
+<td>Real overall barrier +2.7 to +3.1 above reactants (<a href="https://arxiv.org/abs/physics/0011029" target="_blank" rel="noopener">W1/W2</a>); GFN2 scan about +0.5 (too low)</td>
+</tr>
+<tr>
+<td><strong>Butadiene + ethylene</strong> (Diels–Alder)</td>
+<td>Research: 3.7 Å start, no directed velocity, n=1 per condition: 300 K, heated, 800–1600 K in a 4 Å sphere</td>
+<td>Never reacted</td>
+<td>Thermal runs only</td>
+</tr>
+<tr>
+<td>same</td>
+<td>Dedicated: s-cis, face-on, planes 5.5 Å apart, b = 0, n=3 per energy</td>
+<td>1 kcal/mol: <strong>0/3</strong>. 30 kcal/mol: <strong>1/3</strong>; 2 bounced at C···C 2.27–2.43 Å, the transition-state region. 60 kcal/mol: <strong>3/3</strong>, concerted</td>
+<td>Translational energy couples poorly into the two forming C–C bonds: even 6x GFN2's own +5.2 barrier mostly bounced. These are <strong>high-energy shots, not spontaneous</strong> reactions</td>
+</tr>
+<tr>
+<td>same, steered</td>
+<td>Research: k 30–100, cyclohexene at 0.66–1.19 ps. Dedicated: both bonds 3.60 → 1.55 Å over 500 fs, k = 161</td>
+<td>3/3 at 412–436 fs (distance criterion), stable after release</td>
+<td>Peak potential along the pull +11–18 kcal/mol, and 10–24 on re-runs: <strong>a pulled-MD peak is not a barrier</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>What the two thiolate results mean.</strong> GFN2 adds near-barrierlessly once S sits over Cβ at 3.5–4 Å. From 6 Å, a 3 kcal/mol shot with an off-centre atom-to-atom aim missed 4/4, and a 15 kcal/mol shot connected 3/3. Whether aim, start distance or energy caused the misses is a <strong>hypothesis to test</strong> (Phase 0: b = 0, 3 kcal/mol, 6 Å, 4 seeds; about a minute on the Mac, estimate). The launcher design in 5.4 does not depend on the answer, but its default does.</p>
+<p><strong>Time to the first bond event</strong> (simulated time, WBO &gt; 0.5 held 25 fs unless marked):</p>
+<ul>
+<li>methyl radicals from 6 Å: 230–255 fs;</li>
+<li>thiolate from 4 Å: 150–205 fs; from 6 Å at 15 kcal/mol: 195–235 fs;</li>
+<li>Diels–Alder at 60 kcal/mol: 75–85 fs by WBO, 115–130 fs by distance (both C–C &lt; 1.65 Å); at 30 kcal/mol: 105 fs by WBO, 143–153 fs by distance;</li>
+<li>HOO• abstraction: 390 fs (1/3);</li>
+<li>gas-phase OH⁻ + CH₃Cl SN2: 235–1365 fs;</li>
+<li>500 fs steered pulls: 340–395 fs by WBO (400–483 fs by distance).</li>
+</ul>
+<p>In the browser at 16 atoms (~38 fs/s) most of these take <strong>2–13 s of screen time</strong>, and the slow SN2 up to ~36 s (estimate).</p>
+<p><strong>Conclusion: a playground needs steering and a well-designed launcher as core features, not add-ons.</strong></p>
+<h3 id="2d-accuracy-gfn2-xtb-energies-are-qualitative-some-ml-potentials-do-better-on-one-test">2d. Accuracy: GFN2-xTB energies are qualitative; some ML potentials do better on one test</h3>
+<p><strong>GFN2-xTB vs reference:</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>GFN2-xTB</th>
+<th>Reference</th>
+<th>Comparison</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Diels–Alder barrier (relaxed synchronous scan, electronic ΔE‡)</td>
+<td>Dedicated: +5.2 vs separated reactants (+6.7 vs the −1.5 complex). Research: 6.5</td>
+<td>ΔH‡ ≈ 25.8 (Arrhenius Ea 27.5; <a href="https://www2.chem.wisc.edu/~nbo7/DIELS.HTM" target="_blank" rel="noopener">source</a>)</td>
+<td>~19–21 kcal/mol too low. A synchronous scan is an upper bound on GFN2's own barrier</td>
+</tr>
+<tr>
+<td>Diels–Alder reaction energy</td>
+<td>Dedicated: −65.5. Research: −67.4</td>
+<td>Textbook ΔH ≈ −39.5 to −40 (not ZPE-corrected; electronic ≈ −42 to −45, estimate)</td>
+<td>~20–25 too exothermic</td>
+</tr>
+<tr>
+<td>Ethylene + H₂</td>
+<td>−51.7</td>
+<td>ΔH −32.6; with ΔZPE ≈ +9 (estimate), electronic ≈ −41 to −42</td>
+<td>~10 too exothermic (estimate)</td>
+</tr>
+<tr>
+<td>Cyclohexene + H₂</td>
+<td>−45.6</td>
+<td>ΔH −28.3, similar ZPE correction</td>
+<td>~8–9 too exothermic (estimate)</td>
+</tr>
+<tr>
+<td>Ethane C–C bond energy (electronic Dₑ)</td>
+<td>132.0 restricted; 114 spin-polarised</td>
+<td>D₂₉₈ 90.1 (Blanksby &amp; Ellison; from memory); electronic Dₑ ≈ 96–98 (estimate)</td>
+<td>overbound by ~35 (restricted) / ~17 (spin-polarised)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Published GFN2 barrier errors: GMTKN55 barrier WTMAD-2 13.9 (<a href="https://benchmarks.rowansci.com/methods/gfn2-xtb" target="_blank" rel="noopener">Rowan</a>); mGSM barrier MAD 8.2 kcal/mol (<a href="https://wires.onlinelibrary.wiley.com/doi/full/10.1002/wcms.1493" target="_blank" rel="noopener">review</a>).</p>
+<p><strong>Diels–Alder across engines (dedicated mlip benchmark, identical scan protocol and seeds; kcal/mol):</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Barrier vs separated</th>
+<th>Reaction energy</th>
+<th>Head-on shot 30 / 60 kcal/mol</th>
+<th>Steered pull: peak / final vs start</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GFN2-xTB</td>
+<td>5.2</td>
+<td>−65.5</td>
+<td>1/3 / 3/3</td>
+<td>11–18 / −37 to −47</td>
+</tr>
+<tr>
+<td><strong>Egret-1t</strong></td>
+<td><strong>24.4</strong></td>
+<td>−42.7</td>
+<td>not run / 1/2 + 1 blow-up</td>
+<td>35–42 / −1 to −20</td>
+</tr>
+<tr>
+<td>AIMNet2-NSE</td>
+<td>20.6</td>
+<td>−41.7</td>
+<td>not run</td>
+<td>not run</td>
+</tr>
+<tr>
+<td>AIMNet2-rxn</td>
+<td>18.2</td>
+<td>−42.0</td>
+<td>0/3 / 2/3</td>
+<td>22–32 / −14 to −23</td>
+</tr>
+<tr>
+<td>AIMNet2 wB97M-D3</td>
+<td>15.6</td>
+<td>−44.9</td>
+<td>0/3 / 2/3</td>
+<td>24–36 / −12 to −18</td>
+</tr>
+<tr>
+<td>AIMNet2-2025</td>
+<td>11.8</td>
+<td>−41.2</td>
+<td>not run</td>
+<td>not run</td>
+</tr>
+<tr>
+<td>ANI-1xnr</td>
+<td>32.2</td>
+<td>−16.2</td>
+<td>0/3 / 0/3</td>
+<td>36–42 / −3 to −5</td>
+</tr>
+<tr>
+<td>MACE-OFF23-small</td>
+<td>34.5</td>
+<td>−42.3</td>
+<td>0/3 / 1/3</td>
+<td>40–49 / −7 to +13</td>
+</tr>
+<tr>
+<td>ANI-2x</td>
+<td>43.9</td>
+<td>−52.6</td>
+<td>0/3 / 0/3</td>
+<td>46–55 / −5 to +13</td>
+</tr>
+<tr>
+<td>MACE-OFF24-medium</td>
+<td>53.6</td>
+<td>−42.5</td>
+<td>0/3 / 0/3</td>
+<td>54–60 / +12 to +27</td>
+</tr>
+</tbody>
+</table></div>
+<p>Reading:</p>
+<ul>
+<li><strong>Reaction energy.</strong> Every ML potential except ANI-1xnr (−16.2, far too weak) and ANI-2x (−52.6, 8–13 too exothermic) lands within a few kcal/mol of experiment. GFN2 is ~20–25 too exothermic. The references are enthalpies, so these comparisons are approximate.</li>
+<li><strong>Barrier.</strong> Egret-1t comes closest. The AIMNet2 family is 5–14 too low; ANI and MACE are 6–28 too high.</li>
+<li><strong>Scope.</strong> One reaction on one synchronous path: an illustration, not a benchmark.</li>
+<li><strong>Steering readout.</strong> The &quot;work done&quot; shown for the same drawn arrows will differ 2–5x between engines.</li>
+</ul>
+<p><strong>Other ionic tests with ML potentials (dedicated, gas phase):</strong></p>
+<ul>
+<li><strong>OH⁻ + CH₃Cl.</strong> AIMNet2 wB97M-D3: 0/4 SN2, 2/4 proton transfer. AIMNet2-2025: 4/4 SN2 (C–O at 1071–1738 fs, very hot product).</li>
+<li><strong>Thiolate + acrylate.</strong>
+<ul>
+<li>AIMNet2 wB97M-D3: 0/4 at 3 kcal/mol; 1/3 at 15 kcal/mol, not kept; steered 3/3 and stable.</li>
+<li>AIMNet2-2025: 1/4 transient; 2/3 at 15, not kept; steered 3/3, not kept.</li>
+</ul>
+</li>
+</ul>
+<p><strong>GFN2-xTB numbers are qualitatively useful, not reliable enough to show as fact.</strong></p>
+<h3 id="2e-bonds-breaking-and-radicals-need-explicit-spin">2e. Bonds breaking and radicals need explicit spin</h3>
+<ul>
+<li><strong>Ethane stretched to 6 Å (research, rigid-fragment scan).</strong>
+<ul>
+<li>Closed-shell GFN2 reached 145 vs its own radical limit of 132.5. The 12.5 gap is about the size of two CH₃ relaxations, which a rigid scan omits. At Tel 3000 K, GFN2 gives 130.1, below the limit.</li>
+<li>g-xTB overshot clearly: 180 vs 97.6.</li>
+<li>AIMNet2 variants reached 212–215. Only AIMNet2-NSE has a computed own limit (98.5).</li>
+<li>ANI-1xnr plateaued at 105.6. ANI-2x rose to 174 by 2.3 Å and reached 283 at 6 Å, with a non-monotonic curve.</li>
+<li>Spin-polarised GFN2 brings its limit to 114.8.</li>
+</ul>
+</li>
+<li><strong>CH₃• + CH₃• with ML potentials</strong> (dedicated, 6 Å, 2 ps, n=4):
+<ul>
+<li>ANI-1xnr bonded 2/4, with no spin input.</li>
+<li>AIMNet2-NSE: singlet 2/4, triplet 0/4. But its singlet pair sits a spurious +90 kcal/mol above two doublets at 10 Å, so it bonds for the wrong reason.</li>
+<li>AIMNet2 and AIMNet2-rxn overbind by ~2x.</li>
+<li>ANI-2x and MACE: 0/4. Egret-1t blew up 2/2.</li>
+<li><strong>No tested ML potential replaces spin-polarised GFN2 for radical presets.</strong></li>
+</ul>
+</li>
+</ul>
+<h3 id="2f-chirallys-own-uff-in-the-browser-dedicated-browser-benchmark">2f. Chirally's own UFF in the browser (dedicated browser benchmark)</h3>
+<ul>
+<li><strong>Speed.</strong> 0.36 / 2.97 / 8.1 / 25 / 61 µs per energy+gradient at 7 / 16 / 32 / 59 / 101 atoms in Node, and the same in headless Chromium. That leaves room for hundreds to thousands of MD steps per frame.</li>
+<li><strong>The L-BFGS &quot;play button&quot;.</strong> It converged at 7 and 16 atoms (9 ms and 54 ms). It hit its 2000-iteration cap without converging on the packed 32–101-atom solvated clusters.</li>
+<li><strong>UFF cannot react.</strong> Bonds are fixed and harmonic: stretching ethane's C–C to 3 Å costs +772 kcal/mol, and the bond never dissociates.</li>
+<li><strong>Confirmed bug: the non-bonded pair list is frozen at construction.</strong>
+<ul>
+<li>Where: <code>src/chem/3d/uff.ts</code> lines 242–272 keep only pairs within the 12 Å cutoff (line 243) at the starting coordinates. <code>energy()</code> (lines 411–433) never revisits that list. There is also no force cap (line 416).</li>
+<li>Effect: butadiene + ethylene started 14 Å apart at 30 kcal/mol had 6 intermolecular pairs, and the carbons <strong>passed through each other</strong> (closest C–C 1.48 Å). Started 6 Å apart (60 pairs), they bounced.</li>
+<li>Related: <code>embed.ts</code> line 64 lays separate molecules in a row 3.5 Å apart, so most intermolecular pairs fall outside the cutoff (608 instead of ~4,900 for the 101-atom cluster).</li>
+<li>Today's minimisation-only use mostly hides this, but any UFF dynamics (spectators, IM-UFF sketch, fallback collide) would show it.</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2 id="3-options-compared">3. Options compared</h2>
+<p>ML speeds below are clean dedicated-benchmark numbers: one ensemble member, 1 thread, ms per energy+forces. ONNX timings exclude building the neighbour list. &quot;wasm&quot; timings are onnxruntime-web under Node unless marked Chromium.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Reactive?</th>
+<th>Speed (measured, 1 thread)</th>
+<th>Runs in browser?</th>
+<th>Licence</th>
+<th>Accuracy for barriers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>GFN2-xTB</strong> (tblite, axtb; occjs in browser)</td>
+<td><strong>Yes.</strong> Charge, unpaired electrons, optional spin polarisation, ALPB/GBSA (native, axtb), H–Rn</td>
+<td>16 atoms: tblite MD 2.5–3.1 ms; occjs 13 ms. 59 atoms: tblite MD 35–69 ms</td>
+<td><strong>Yes, two routes.</strong> occjs: gas phase only; no documented smearing; open-shell &quot;out of scope for v1&quot; per OCC's README despite a <code>numUnpairedElectrons</code> setter. axtb compiled to WASM, as in chemsim: single-threaded; electronic temperature, retry ladder, ALPB</td>
+<td>tblite/axtb LGPL-3.0+. occjs GPL-3.0+ <strong>or</strong> LGPL-3.0+ (choose LGPL). xtb-wasm GPL (avoid)</td>
+<td>Qualitative. Barrier WTMAD-2 13.9; Diels–Alder 5.2–6.5 vs ΔH‡ ≈ 25.8</td>
+</tr>
+<tr>
+<td>GFN1-xTB</td>
+<td>Yes</td>
+<td>1.23–1.65x GFN2 in MD</td>
+<td>No</td>
+<td>LGPL</td>
+<td>No advantage</td>
+</tr>
+<tr>
+<td><strong>g-xTB 2.0.1</strong> (axtb)</td>
+<td>Yes; charge, spin, Z = 1–103</td>
+<td>16 atoms 6.2 ms (contended): 2.3–3.4x axtb-GFN2, about tblite-GFN2 with the reference-BLAS wheel</td>
+<td>Not yet (possible via axtb 0.2.x WASM; unproven)</td>
+<td>LGPL-3.0+ with the g-xTB authors' permission (verify NOTICE)</td>
+<td>Better in general (GMTKN55 WTMAD-2 9.3 vs 25.0 in the <a href="https://chemrxiv.org/doi/10.26434/chemrxiv-2025-bjxvt" target="_blank" rel="noopener">preprint</a>). <strong>Several SCF solutions at stretched bonds</strong>: jumps up to 0.30 Eh (~190 kcal/mol). Homolysis overshoot worse than GFN2</td>
+</tr>
+<tr>
+<td>DFTB3 / PM6 (Sparrow, MOPAC)</td>
+<td>Yes</td>
+<td>16 atoms 1.6 / 2.8 ms (noisy)</td>
+<td>Only mopac7-wasm (no gradients, so not for MD)</td>
+<td>Sparrow BSD-3; MOPAC Apache-2.0; 3ob parameters reportedly CC BY-SA (unverified)</td>
+<td>DFTB3 6 kcal/mol MAE on enzyme models; PM6 barrier MAE ~11–12</td>
+</tr>
+<tr>
+<td>ReaxFF</td>
+<td>Only within its fitted chemistry</td>
+<td>No real ReaxFF run. A TS cost proxy suggests ~0.2–0.4 ms at 16 atoms and 3–8 ms at 101 (estimate)</td>
+<td>lammps.js (not executed)</td>
+<td>LAMMPS GPL-2.0</td>
+<td>Poor transfer; unreliable for ionic or solution organic chemistry</td>
+</tr>
+<tr>
+<td><strong>ANI-1xnr</strong> (ML)</td>
+<td>Neutral C/H/N/O only; no charge or spin; 5.2 Å cutoff</td>
+<td>PyTorch 2.9 (16) / 4.5 (59). ONNX native 1.6 / 5.2</td>
+<td><strong>Yes, measured</strong>: wasm 3.6 / 11.5 / 20.4 ms at 16 / 59 / 101 atoms (Chromium 5.1 / – / 29.8)</td>
+<td>Code MIT (torchani 2.15.1); <strong>weights: check the model card</strong> (Hugging Face roitberg-group). Our ONNX graph is a re-implementation: keep the MIT notices</td>
+<td>Diels–Alder barrier 32.2, ΔE −16.2 (badly wrong); 0/3 collisions even at 60 kcal/mol. Fastest, but chemically weak</td>
+</tr>
+<tr>
+<td>ANI-2x (ML)</td>
+<td>Neutral H/C/N/O/F/S/Cl</td>
+<td>PyTorch 3.5 / 5.0. ONNX 2.0 / 8.0</td>
+<td><strong>Yes</strong>: wasm 7.7 / 22.2 / 40.0 (Chromium 10.7 / – / 57.7)</td>
+<td>MIT (same notes as ANI-1xnr)</td>
+<td>Diels–Alder 43.9, ΔE −52.6; homolysis curve unusable</td>
+</tr>
+<tr>
+<td><strong>AIMNet2 wB97M-D3</strong> (ML)</td>
+<td>Closed-shell with total charge; long-range Coulomb + D3; 14 elements, no Na/K; no solvent</td>
+<td>PyTorch 16.0 / 32.3. ONNX 10.9 / 34–43</td>
+<td><strong>Yes, measured</strong>: wasm 18.7 / 54.4 / 137.7; Chromium 33.9 at 16 and 154.6 at 101. <strong>Must run on 1 thread</strong>: forces vary between runs with more threads</td>
+<td>MIT</td>
+<td>Diels–Alder 15.6, ΔE −44.9. Ionic gas-phase runs unreliable: OH⁻ + CH₃Cl took the probably-wrong proton-transfer channel (0/4 SN2); thiolate collisions 0/4 and 1/3 (not kept). Radicals overbound</td>
+</tr>
+<tr>
+<td>AIMNet2-rxn / -NSE / -2025</td>
+<td>rxn: neutral H/C/N/O. NSE: charge and spin, no Na/K. 2025: charge, B97-3c level</td>
+<td>PyTorch 14.2 / 40.6 (rxn), 15.6 / 34.6 (NSE)</td>
+<td>Not exported (probably exportable; estimate)</td>
+<td>MIT (AIMNet2-2025 weights licence not checked)</td>
+<td>DA 18.2 / 20.6 / 11.8. 2025: gas SN2 4/4. <strong>NSE broad barrier WTMAD-2 16.58, worse than GFN2's 13.92</strong>; one good reaction does not overturn that</td>
+</tr>
+<tr>
+<td><strong>Egret-1t</strong> (ML)</td>
+<td>Neutral closed-shell; no charge input</td>
+<td>422 ms at 16 atoms (129 ms on 4 threads); 1.95 s at 59</td>
+<td>No. Egret-1S exports to ONNX only for exactly 16 atoms and 206 edges, and its chemistry was never tested: not usable</td>
+<td>MIT per Rowan's listing (check the egret-public LICENSE); not on PyPI</td>
+<td><strong>Best Diels–Alder barrier tested (24.4)</strong>. <strong>Unsafe in MD</strong>: blew up in 3/4 high-energy runs</td>
+</tr>
+<tr>
+<td>OrbMol / UMA (OMol25)</td>
+<td>Partly; charge and spin</td>
+<td>OrbMol 117 ms at 16 atoms (contended). UMA untested (gated)</td>
+<td>No</td>
+<td>OrbMol Apache-2.0; UMA gated</td>
+<td>Barrier WTMAD-2 UMA-S 2.77, OrbMol 3.16; errors grow away from the path</td>
+</tr>
+<tr>
+<td>MACE-OFF23/24</td>
+<td>No: neutral, near equilibrium</td>
+<td>23-small 49 / 138; 24-medium 133 / 486</td>
+<td>23-small via ONNX: wasm 97 / 340 / 728</td>
+<td><strong>ASL, non-commercial</strong>: cannot ship in an MIT bundle, and <strong>if your formulation work is commercial, even self-hosted server use is excluded</strong></td>
+<td>DA 34.5 / 53.6. Not a reaction engine (confirmed)</td>
+</tr>
+<tr>
+<td>mlip.js + uPET</td>
+<td>Not validated; no charge or spin</td>
+<td>Not run (blocked)</td>
+<td>Documentation says yes</td>
+<td>BSD-3</td>
+<td>Unknown</td>
+</tr>
+<tr>
+<td>sci-form-wasm 2.2.0 (new)</td>
+<td>Docs claim GFN0/1/2-xTB, PM3, ANI-2x, ReaxFF and MD; type definitions take no charge or spin</td>
+<td>Not run</td>
+<td>Claimed</td>
+<td>MIT, single author, published 26 Nov 2026</td>
+<td>Unvalidated; check against tblite before any use</td>
+</tr>
+<tr>
+<td>DPA4_rxn26</td>
+<td>Unimolecular neutral singlet H/C/N/O</td>
+<td>–</td>
+<td>No</td>
+<td>Unknown</td>
+<td>Out of scope for collisions</td>
+</tr>
+<tr>
+<td><strong>UFF</strong> (Chirally today)</td>
+<td><strong>No</strong>: fixed bonds. Pair-list bug (2f)</td>
+<td>3 µs (16 atoms), 61 µs (101)</td>
+<td>Yes (shipped)</td>
+<td>Yours</td>
+<td>None</td>
+</tr>
+<tr>
+<td>IM-UFF (<a href="https://team.inria.fr/nano-d/files/2015/04/jaillet2017im-uff.pdf" target="_blank" rel="noopener">Jaillet 2017</a>) / GFN-FF</td>
+<td>IM-UFF looks reactive but has no real barriers; GFN-FF has fixed topology</td>
+<td>UFF-like</td>
+<td>Portable into your TS UFF</td>
+<td>Method from a paper</td>
+<td>A &quot;valence sketch&quot; only</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Browser ML caveats:</strong></p>
+<ul>
+<li>All five exported models (ANI-1xnr, ANI-2x, AIMNet2, MACE-OFF23-small, Egret-1S) ran in onnxruntime-web under Node.</li>
+<li>Headless Chromium timed only ANI-1xnr, ANI-2x, AIMNet2 and MACE-OFF23, nearly all on cross-origin-isolated pages. One non-isolated run (ANI-2x, 101 atoms) worked at 44.5 ms median.</li>
+</ul>
+<p><strong>Bottom line.</strong></p>
+<ul>
+<li><strong>GFN2-xTB stays the default live engine.</strong> It is the only engine tested that is reactive with no setup, handles radicals with explicit spin, has implicit water, covers formulation elements (Na, K, Si, S, Cl...) and is cheap enough for live use.</li>
+<li><strong>AIMNet2 (ONNX) also runs in a browser today.</strong>
+<ul>
+<li>Cost in Chromium: 1.7–2.6x occjs's estimated Chrome cost at 16 atoms, similar at ~50–60 atoms, and faster at ~100.</li>
+<li>It has much better Diels–Alder energetics.</li>
+<li>It lacks radicals, Na/K and solvent, must run on 1 thread, and was unreliable in gas-phase ionic collisions.</li>
+<li>It is a credible <strong>opt-in &quot;ML, neutral closed-shell&quot; engine</strong>, not a replacement.</li>
+</ul>
+</li>
+<li><strong>Do not ship ANI-1xnr as a reaction engine.</strong> It is fast but chemically weak.</li>
+<li><strong>Refinement engines (server):</strong>
+<ul>
+<li><strong>g-xTB</strong> for NEB;</li>
+<li><strong>Egret-1t</strong> for neutral closed-shell scans and NEB, never MD;</li>
+<li><strong>OrbMol</strong> as a higher-level check;</li>
+<li><strong>AIMNet2-NSE</strong> as a cheap first pass, labelled unvalidated.</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2 id="4-prior-art-worth-borrowing-from">4. Prior art worth borrowing from</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Project</th>
+<th>What it is</th>
+<th>What to borrow</th>
+<th>Licence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><a href="https://github.com/neoden/chemsim" target="_blank" rel="noopener">neoden/chemsim</a></strong></td>
+<td>Browser app running GFN2-xTB (axtb compiled to wasm32-wasip1) in one Web Worker; no COOP/COEP; ~50 tested pairs; editor up to 100 atoms</td>
+<td>The architecture: a worker that drops stale requests, DOM-free <code>md.js</code>, a curated experiments list, its <strong>LGPL compliance checklist</strong>, six WASI shims. <strong>Try it before building anything.</strong> Its <code>md-check.html</code> (steps per second) and <code>large-check.html</code> (per-step cost near 100 atoms) test pages measure axtb-WASM on your machines; <code>speed-check.html</code> measures rendering, not the engine</td>
+<td>App MIT; axtb LGPL (pinned 0.1.2)</td>
+</tr>
+<tr>
+<td><strong><a href="https://pypi.org/pypi/axtb/json" target="_blank" rel="noopener">axtb</a></strong></td>
+<td>Rust GFN2-xTB / g-xTB / GFN-FF; no Fortran or BLAS</td>
+<td>SCF restart and retry ladder, Wiberg bond orders, ALPB/GBSA. First release 0.1.0 on 7 Nov 2026. Wheels: manylinux x86-64 needing x86-64-v3 (AVX2). No macOS wheel; an sdist exists, so a macOS source build (Rust/maturin) is possible but untested</td>
+<td>LGPL-3.0+</td>
+</tr>
+<tr>
+<td><strong><a href="https://arxiv.org/abs/2406.09541" target="_blank" rel="noopener">SCINE Heron + Sparrow</a></strong></td>
+<td>Desktop real-time QM with pulling; continuous optimisation, not collision dynamics</td>
+<td><strong>Mediator/surrogate loop</strong> (<a href="https://arxiv.org/abs/1510.06384" target="_blank" rel="noopener">Vaucher et al.</a>), live energy graph, force arrows, hand-off to a TS search</td>
+<td>BSD-3</td>
+</tr>
+<tr>
+<td><strong><a href="https://arxiv.org/abs/2011.03256" target="_blank" rel="noopener">SCINE teaching demos</a></strong></td>
+<td>SN2 works at charge −1 and is &quot;almost impossible&quot; set neutral</td>
+<td><strong>Charge settings dominate outcomes</strong>: put charge on the toolbar</td>
+<td>BSD-3</td>
+</tr>
+<tr>
+<td><strong><a href="https://www.osti.gov/pages/servlets/purl/1873512" target="_blank" rel="noopener">InteraChem</a></strong></td>
+<td>VR/desktop reactive MD with GFN2-xTB</td>
+<td>Strong Bussi thermostat, reflecting wall, spring pull, bonds from Mayer orders, &quot;atom happiness&quot; cue</td>
+<td>Licence not stated (ideas only)</td>
+</tr>
+<tr>
+<td><strong>Narupa iMD-VR</strong> (<a href="https://arxiv.org/abs/1902.01827" target="_blank" rel="noopener">1</a>, <a href="https://doi.org/10.1126/sciadv.aat2731" target="_blank" rel="noopener">2</a>)</td>
+<td>Students found OH + propyne channels with PM6</td>
+<td>Spring pull with a <strong>hard force cap</strong>; whole-molecule throw; <strong>velocity reset on release</strong> (Maxwell–Boltzmann at 0.5×T)</td>
+<td>GPL (ideas only)</td>
+</tr>
+<tr>
+<td><strong><a href="https://irl2.github.io/nanover-docs/index.html" target="_blank" rel="noopener">NanoVer</a></strong></td>
+<td>Python iMD server; any ASE calculator</td>
+<td>Message shapes. A verifier found MessagePack over WebSocket in the docs and the wheel source; one docs read said gRPC. Confirm before writing a client</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td><strong><a href="https://www.osti.gov/servlets/purl/1293892" target="_blank" rel="noopener">Nanoreactor</a></strong> / <a href="https://eprints.lib.hokudai.ac.jp/repo/huscap/all/67240/Maeda_ChemRec_MS_6427.pdf" target="_blank" rel="noopener">AFIR</a></td>
+<td>Batch reaction discovery with pistons and pushing forces</td>
+<td>&quot;Squeeze&quot; and &quot;push A into B&quot; buttons. Not real-time</td>
+<td>Methods</td>
+</tr>
+<tr>
+<td><strong><a href="https://documentation.samson-connect.net/tutorials/uff/im-uff/" target="_blank" rel="noopener">SAMSON IM-UFF</a></strong> / <strong><a href="https://avogadro.cc/docs/tools/autoopt-tool.html" target="_blank" rel="noopener">Avogadro AutoOpt</a></strong></td>
+<td>Smooth valence building / continuous minimisation while dragging (the feature you referenced)</td>
+<td>A &quot;Relax&quot; mode with the same feel; an optional labelled sketch mode</td>
+<td>SAMSON non-commercial (port the method only); Avogadro BSD-3 reported (not re-verified)</td>
+</tr>
+<tr>
+<td><strong><a href="https://www.chemtube3d.com/guides/ChemTube3DGuide.pdf" target="_blank" rel="noopener">ChemTube3D</a></strong> / <strong><a href="https://webora.chem.byu.edu/" target="_blank" rel="noopener">webORA</a></strong> / <strong><a href="https://phet.colorado.edu/en/simulations/reactions-and-rates" target="_blank" rel="noopener">PhET</a></strong></td>
+<td>Precomputed mechanism animations with 3D arrows; rule-based teaching sims</td>
+<td>Arrows synchronised to bond changes; an energy diagram synchronised with particles</td>
+<td>Content terms not checked (UI ideas only)</td>
+</tr>
+<tr>
+<td><strong><a href="https://arxiv.org/abs/2502.12979" target="_blank" rel="noopener">FlowER</a></strong> / <strong><a href="https://arxiv.org/abs/2404.13430" target="_blank" rel="noopener">React-OT</a></strong></td>
+<td>ML arrow-pushing / ML transition states (≤7 heavy C/N/O atoms, needs the product)</td>
+<td>Possible cross-check for your arrow engine; React-OT <strong>cannot predict collisions</strong></td>
+<td>Code licences not checked</td>
+</tr>
+<tr>
+<td><strong>Tako / Atomli</strong></td>
+<td>Browser g-xTB/GFN2/MLIP workspace</td>
+<td>Reference only</td>
+<td>PolyForm Strict (no reuse)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Recurring lessons:</p>
+<ul>
+<li>Real-time reactive tools run semi-empirical QM, never DFT, on a CPU.</li>
+<li>Bonds are re-perceived every frame.</li>
+<li>Charge and solvent dominate outcomes.</li>
+<li>MD modes need damping, force caps, walls and velocity resets.</li>
+</ul>
+<hr />
+<h2 id="5-recommended-design-the-reaction-playground">5. Recommended design: the &quot;Reaction Playground&quot;</h2>
+<h3 id="51-engines">5.1 Engines</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Engine</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Live dynamics (default)</td>
+<td><strong>GFN2-xTB via a Python <code>tblite.interface</code> service</strong>: on the Mac at localhost first, then on the i5 with conda-forge optimised BLAS</td>
+<td>Reactive with no setup; all relevant elements; spin; ALPB; every measured chemistry result came from it</td>
+</tr>
+<tr>
+<td>Live dynamics, browser (Phase 6)</td>
+<td>occjs or axtb-WASM, chosen then from Safari/Chrome tests</td>
+<td>Offline use and users without a server</td>
+</tr>
+<tr>
+<td>Live dynamics, opt-in, server</td>
+<td><strong>g-xTB</strong> via axtb</td>
+<td>Lower general error. Costs 2.3–3.4x axtb-GFN2 (about tblite-GFN2 with the reference-BLAS wheel), has SCF-solution jumps and worse homolysis. Off by default, with a warning</td>
+</tr>
+<tr>
+<td>Live dynamics, opt-in, browser or server (Phase 6)</td>
+<td><strong>AIMNet2 wB97M-D3 ONNX</strong>, 1 thread, behind the same Engine interface</td>
+<td><strong>Neutral closed-shell</strong> steered presets (e.g. Diels–Alder), where its energetics are more honest. Ionic use only with the label &quot;gas phase, unvalidated&quot;. Label &quot;ML, closed-shell, no solvent&quot;</td>
+</tr>
+<tr>
+<td>Refine a path (on demand, server)</td>
+<td><strong>g-xTB NEB</strong> first. <strong>Egret-1t</strong> for neutral closed-shell paths: ~7–21 min on 1 thread or 2–6.5 min on 4 at 16 atoms for a 10-image NEB of 100–300 iterations (estimate). <strong>OrbMol</strong> check: ~4–12 min at 24 atoms (estimate). <strong>AIMNet2-NSE</strong>: NEB in under a minute (estimate), a first pass only</td>
+<td>Better barriers than GFN2. Never run Egret in MD</td>
+</tr>
+<tr>
+<td>Spectators, sketch fallback</td>
+<td>Your <strong>TS UFF + L-BFGS</strong>, <strong>after fixing the frozen pair list</strong></td>
+<td>Already built and fast</td>
+</tr>
+<tr>
+<td>Pre-relax before a run</td>
+<td>UFF embed, then a short <strong>xTB relaxation of each fragment</strong></td>
+<td>Leftover UFF strain otherwise heats the system at t = 0</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Not for the reactive path:</strong></p>
+<ul>
+<li>ANI-1xnr and ANI-2x (wrong energetics);</li>
+<li>MACE-OFF (non-commercial, not reactive);</li>
+<li>Egret-1 without the &quot;t&quot; (steered product +5.8 kcal/mol above reactants) and Egret-1S (fixed shape, untested);</li>
+<li>GFN-FF, ReaxFF, DPA4_rxn26;</li>
+<li>mlip.js and sci-form-wasm until validated.</li>
+</ul>
+<h3 id="52-architecture">5.2 Architecture</h3>
+<pre><code>Chirally (browser)
+ ├─ 2D editor ── arrow-pushing engine ── 3D embed (UFF/L-BFGS in chem3d.worker.ts)
+ ├─ Playground UI (main thread, requestAnimationFrame): interpolated frames, drag/launch, energy plot
+ ├─ Simulation core (TypeScript, written once): integrator, thermostat, wall, restraints,
+ │    user forces, bond perception, product detection
+ └─ Engine interface: energyAndGradient(positions) -&gt; {E, gradient, bond orders, charges, SCF info}
+        ├── RemoteEngine (first): wss://&lt;same origin&gt;/engine  (energy+gradient request/reply;
+        │      optional &quot;run K steps&quot; batch)
+        │      Python worker: tblite.interface + wavefunction reuse, fixed Tel per trajectory,
+        │      ALPB, spin; later g-xTB (axtb), NEB/refine jobs
+        └── LocalEngine (Phase 6): NEW dedicated Web Worker, spawned lazily
+               (occjs or axtb-WASM; AIMNet2-ONNX opt-in)
+</code></pre>
+<ul>
+<li><strong>One simulation core, several engines.</strong> Every engine answers the same question: <em>here are the positions; return energy, gradient, bond orders and charges</em>. The TypeScript integrator, restraints and bond perception are written once.</li>
+<li><strong>The server keeps the previous wavefunction per session.</strong> Wavefunction reuse is a speed and robustness feature (2a).</li>
+<li><strong>Round trips matter for small systems.</strong>
+<ul>
+<li>A 7–16-atom step costs 1–3 ms on the server.</li>
+<li>Over Wi-Fi a round trip of ~2–10 ms (estimate) would cut throughput 2–4x.</li>
+<li>Mitigations: run the engine on the same machine as the browser (the Mac) for small systems; add a &quot;run K steps&quot; call that runs the same integrator and restraint definitions server-side; or wire the i5 to the network (section 6).</li>
+</ul>
+</li>
+<li><strong>Dedicated engine worker (Phase 6).</strong> Do <strong>not</strong> put a WASM engine into <code>src/workers/chem3d.worker.ts</code>. That worker serves UFF requests with per-request timeouts (<code>src/app/panels/viewer3d.ts</code>), and a ~25 MB WASM init plus ~100 MB of RAM would stall them.</li>
+<li><strong>NanoVer-style streaming</strong> (the server runs the MD and the browser receives frames) stays optional for long server-side jobs.</li>
+</ul>
+<p><strong>Browser engine: decide in Phase 6, from measurements.</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>occjs (LGPL option)</th>
+<th>axtb compiled to WASM (chemsim route)</th>
+<th>AIMNet2 / ANI via onnxruntime-web (measured option)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Availability</td>
+<td>npm; Vite-ready (pass <code>wasmPath</code>/<code>dataPath</code>)</td>
+<td>Must be built: Rust toolchain plus six WASI shims</td>
+<td>Exported <code>.onnx</code> files exist (<code>rt-bench/mlip/onnx</code>); onnxruntime-web 1.31.1 (MIT)</td>
+</tr>
+<tr>
+<td>Threading / browser risk</td>
+<td>pthreads build with shared memory; loaded in headless Chrome without COOP/COEP. <strong>Safari, Firefox untested</strong></td>
+<td>Single-threaded WASI; no shared-memory risk</td>
+<td>1 thread needs no COOP/COEP in principle (one non-isolated run timed). 4 threads helped little in headless Chromium</td>
+</tr>
+<tr>
+<td>Speed (Xeon)</td>
+<td>13 ms at 16 atoms; 88 at 48 (Node)</td>
+<td>Unmeasured</td>
+<td>AIMNet2: Node 18.7 / 54 / 138 ms at 16 / 59 / 101, Chromium 33.9 / – / 155. ANI-1xnr: Node 3.6 / 11.5 / 20.4, Chromium 5.1 / – / 29.8</td>
+</tr>
+<tr>
+<td>Smearing / SCF retry</td>
+<td>Not documented</td>
+<td>Yes</td>
+<td>No SCF at all</td>
+</tr>
+<tr>
+<td>Implicit water</td>
+<td>No</td>
+<td>In the library; not demonstrated in browser MD</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Radicals</td>
+<td>Conflicting evidence</td>
+<td>Confirm</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Download</td>
+<td>~34 MB raw / ~9 MB gzip</td>
+<td>Unknown</td>
+<td>AIMNet2 11.9 / 8.6 MB gzip; ANI-1xnr 3.0 / 2.5 MB; plus the runtime's WASM (size unmeasured)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Serving.</strong> The page and <code>/engine</code> share one origin over HTTPS (<code>wss://</code>). An HTTPS page cannot open <code>ws://</code> (mixed content), and a page on plain http at a LAN IP gets no SharedArrayBuffer and no WebGPU.</p>
+<p><strong>Fallback logic.</strong></p>
+<ul>
+<li>Probe the configured engines (section 6.6), then fall back to the in-browser engine once it exists.</li>
+<li>A 2-second micro-benchmark, including the round trip, sets the atom cap.</li>
+<li>If nothing is fast enough, offer <strong>playback of recorded preset trajectories</strong> and the labelled sketch mode.</li>
+</ul>
+<h3 id="53-simulation-core">5.3 Simulation core</h3>
+<p><strong>Two modes:</strong></p>
+<ul>
+<li><strong>Relax</strong>: continuous minimisation with the xTB gradient, like Avogadro AutoOpt. It uses the same force cap and SCF handling as MD.</li>
+<li><strong>Collide</strong>: velocity-Verlet MD at 0.5 fs, real hydrogen masses, no bond constraints, and a soft spherical wall. Do not use xtb's own defaults (4 fs, heavy H, SHAKE), which freeze bonds (<a href="https://xtb-docs.readthedocs.io/en/latest/md.html" target="_blank" rel="noopener">xtb docs</a>).</li>
+</ul>
+<p><strong>Thermostat staging.</strong> A 50 fs Bussi or Langevin thermostat would damp a launched velocity within ~100 fs (estimate). So:</p>
+<ol>
+<li>Launch in the <strong>centre-of-mass frame</strong> with zero total momentum.</li>
+<li>Run <strong>NVE until first close contact or the first bond-order change</strong>.</li>
+<li>Then switch the strong thermostat on to soak up reaction heat.</li>
+</ol>
+<p><strong>SCF defaults</strong> (from 2b):</p>
+<ul>
+<li>tblite direct API with <strong>wavefunction reuse</strong>.</li>
+<li>On a failure, first retry from a fresh guess. If the run keeps failing, <strong>restart it</strong> at the higher electronic temperature rather than toggling step by step.</li>
+<li><strong>One electronic temperature per trajectory</strong>: 300 K for neutral, radical and ALPB runs; 1000 K for gas-phase hard anions. Show it in the bias label.</li>
+<li><strong>ALPB by default for ion pairs.</strong></li>
+<li>Capped iterations, and &quot;freeze frame and damp&quot; as a last resort.</li>
+</ul>
+<p><strong>Energy drift</strong> is tiny when the SCF behaves (≤0.07 kcal/mol per 500 fs). A visible jump in total energy means an SCF fallback happened, so flag it. XL-BOMD (Phase 6) may still cut cost per step.</p>
+<p><strong>Smooth display.</strong> Interpolate between steps when they are slower than 60 Hz (<a href="https://pubs.acs.org/doi/10.1021/acs.jctc.5b00419" target="_blank" rel="noopener">Luehr et al.</a>). SCINE's mediator surrogate comes in Phase 6.</p>
+<h3 id="54-how-the-user-interacts">5.4 How the user interacts</h3>
+<ol>
+<li><strong>Draw</strong> molecules in 2D and press <em>Playground</em>.
+<ul>
+<li>Total charge, unpaired electrons and multiplicity appear as <strong>large editable toolbar chips</strong>.</li>
+<li>The multiplicity chip is active only on engines that support open-shell runs (the tblite service; a browser engine only if confirmed).</li>
+</ul>
+</li>
+<li><strong>3D embed and pre-relax.</strong> UFF embedding, then xTB per fragment, with the Playground's own placement. The default <code>embed3D</code> row layout is not suitable (2f).</li>
+<li><strong>Drag to steer.</strong>
+<ul>
+<li>Spring from cursor to atom, with a <strong>hard force cap</strong>.</li>
+<li>Shift-drag throws a whole molecule (mass-weighted force).</li>
+<li>Velocities reset on release (Narupa).</li>
+</ul>
+</li>
+<li><strong>Collision launcher.</strong>
+<ul>
+<li>Orient the fragments so the chosen reactive atoms face each other <strong>on the centre-to-centre line</strong>.</li>
+<li><strong>Impact parameter</strong> is a separate slider (0–3 Å, default 0). Whether b matters at low energy is untested: the 0/4 thiolate misses had b = 2.37 Å, but start distance, angle and energy also differed (2c). Phase 0 runs the b = 0 control.</li>
+<li>Optional <strong>&quot;aimed shot&quot;</strong> that removes each fragment's random rotation at launch.</li>
+<li><strong>Collision energy slider in COM kcal/mol</strong>, 0–60, with fine steps below 5. Show the thermal context next to it: mean thermal ≈ 0.9; 3 is &quot;gentle&quot; but already ~3x thermal (~4% of collisions).</li>
+<li>Anything above ~10 kcal/mol is labelled <strong>&quot;high-energy shot (biased)&quot;</strong>, because such collisions are thermally improbable: ~8×10⁻⁷ of collisions at 298 K exceed 10 kcal/mol, ~3×10⁻¹⁰ exceed 15. (It is not that the energy exceeds the real barrier; 15 is below the thiolate's reference.) Measured outcomes: thiolate at 15 (3/3); Diels–Alder at 30 (1/3) and 60 (3/3).</li>
+<li><strong>&quot;Start in contact&quot;</strong> places the molecules 3.5–4 Å apart, labelled as placement, not collision. Gas-phase anion pairs are already in GFN2's −16 kcal/mol complex well at that distance.</li>
+<li>Approach takes time: a thiolate closing 2.5 Å needs 275 fs at 3 kcal/mol and 123 fs at 15. That is seconds of screen time.</li>
+</ul>
+</li>
+<li><strong>Help buttons for rare events:</strong>
+<ul>
+<li><em>Push together</em> (AFIR-style constant force). 11.5 kcal/mol/Å worked for Cl⁻ + CH₃Br in 1 ps; 2.3 and 5.8 did not.</li>
+<li><em>Squeeze</em>, <em>Heat ramp</em>.</li>
+<li><em>Metadynamics</em> later.</li>
+</ul>
+</li>
+<li><strong>Arrow-driven steering</strong>, the feature unique to Chirally:
+<ul>
+<li>Arrows become restraints on <strong>bonds to form</strong> only. Pushing bonds apart is opt-in.</li>
+<li><strong>Ramp weakly and release early</strong>, at a bond-order threshold. Measured starting points: a 500 fs linear pull at k = 161 kcal/mol/Å² worked in 3/3 for thiolate, HOO• and Diels–Alder. Research used k = 30–100 for Diels–Alder and 69 for SN2.</li>
+<li><strong>Record how much was forced: peak restraint energy and accumulated work.</strong>
+<ul>
+<li>Do not use restraint energy at release. It was ≤2.0 kcal/mol in all 12 benchmark pulls, because atoms catch up with the moving target.</li>
+<li>Peaks separated the cases clearly: Diels–Alder 48–50, HOO• 10–12.5, thiolate 2.5–5 kcal/mol.</li>
+</ul>
+</li>
+<li><strong>Labels:</strong>
+<ul>
+<li><strong>spontaneous</strong>: no bias;</li>
+<li><strong>assisted</strong>: released before the bond formed, with little work;</li>
+<li><strong>forced</strong>: formed while still pulled.</li>
+<li>All 12 benchmark pulls formed their bonds during the pull, so all would be &quot;forced&quot;. <strong>A match under restraint is not evidence that the mechanism is right.</strong></li>
+</ul>
+</li>
+<li>Report &quot;Your arrows predicted X; the simulation produced Y [label]&quot;.</li>
+<li>Examples:
+<ul>
+<li>The steered Diels–Alder is <strong>forced</strong> (48–50 kcal/mol peak restraint).</li>
+<li>In an <strong>unsteered</strong> gas-phase run, OH⁻ deprotonated the ester instead of adding (6/8 dedicated runs). That is the mismatch the panel should surface. Arrows pulling O onto C=O would have forced the addition.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Energy readout.</strong> Potential, kinetic and total energy, temperature, and <strong>work you put in</strong> (not &quot;barrier&quot;). Engines differ 2–5x in work for the same arrows (2d).</li>
+<li><strong>Energy profile / NEB.</strong>
+<ul>
+<li>Build the 3D product with the <strong>same atom order</strong>, aligned to the reactant (Kabsch plus hydrogen permutation), then run IDPP and NEB.</li>
+<li>Multistep reactions become a chain of NEBs (saponification: addition, elimination, proton transfer).</li>
+<li><strong>Barrier numbers only after g-xTB / Egret-1t / OrbMol refinement, labelled with the level of theory.</strong> With GFN2 alone, show the pathway shape only.</li>
+<li>Implicit-solvent NEB gives potential energy, not free energy.</li>
+</ul>
+</li>
+</ol>
+<h3 id="55-live-bond-detection-mapped-back-to-2d">5.5 Live bond detection mapped back to 2D</h3>
+<ul>
+<li><strong>Draw bonds on WBO with hysteresis <em>and</em> a distance sanity bound</strong> (e.g. under 1.3x the sum of covalent radii; tunable estimate). The two disagree:
+<ul>
+<li>Restricted singlet methyl radicals show WBO ≈ 1 at 3.4 Å, before any bond exists.</li>
+<li>The hot ethane bond oscillates between 1.19 and 1.8 Å, so a distance rule fired in only 1/4 runs.</li>
+<li>In Diels–Alder, WBO fires ~40 fs before the distance criterion (60 kcal/mol: 75–85 vs 115–130 fs; 30 kcal/mol: 105 vs 143–153 fs).</li>
+</ul>
+</li>
+<li><strong>Open-shell bond orders from tblite 0.8.0</strong> must be read as <code>bo.ravel().reshape(2,n,n).sum(0)</code>, because the array is mislabelled (n,n,2).</li>
+<li><strong>Round to half-integers</strong> and scale tube thickness; optionally add the InteraChem &quot;happiness&quot; halo.</li>
+<li><strong>On a stable change, diff the bond-order matrix.</strong> Gas-phase adducts flicker (2c), so require a hold time and prefer ALPB for ions.
+<ul>
+<li>Turning fractional orders into a 2D structure with formal charges needs <strong>xyz2mol-style perception with a total-charge constraint</strong> (Phase 4).</li>
+<li>Send the product back to the canvas; atom indices map directly.</li>
+</ul>
+</li>
+</ul>
+<h3 id="56-what-to-show-honestly">5.6 What to show honestly</h3>
+<p><strong>A persistent status strip:</strong></p>
+<ul>
+<li><strong>Engine and level</strong>: &quot;GFN2-xTB (semi-empirical), on this Mac&quot; or &quot;AIMNet2 (ML, closed-shell)&quot;.</li>
+<li><strong>Medium</strong>: &quot;Gas phase&quot; (amber badge) or &quot;Implicit water (ALPB)&quot;, plus &quot;+ n explicit waters&quot;.
+<ul>
+<li>Tooltip: gas phase over-reacts anions and leaks charge between fragments; ALPB alone under-penalises hydroxide.</li>
+</ul>
+</li>
+<li><strong>Fragment charges</strong>, plus a <strong>permanent &quot;charge leaks between fragments&quot; badge on gas-phase anion runs</strong> (0.13–0.36 e moved in the runs measured, and it does not fade with distance).</li>
+<li><strong>Time scale</strong>: &quot;Simulated 312 fs (3×10⁻¹³ s) · playing at ~40 fs per second&quot;.</li>
+<li><strong>Bias</strong>: &quot;Unbiased&quot;, &quot;High-energy shot: 30 kcal/mol&quot;, or &quot;Steered (forced): peak restraint 48 kcal/mol&quot;. Always show the <strong>electronic temperature</strong> and any restart.</li>
+<li><strong>Spin and charge</strong>: always visible.</li>
+</ul>
+<p><strong>Disclaimers, one click away:</strong></p>
+<ul>
+<li><strong>A reaction that happens here instantly may be slow or absent in reality</strong> (the list in section 1).</li>
+<li>A reaction you expect may never happen here on its own. An unreacted collision may also be a setup effect (start distance, aim, energy).</li>
+<li>A reaction you see here may take hours, or years, in a real formulation.</li>
+<li>Barriers at this level are often off by 8–14 kcal/mol and can be badly too low (Diels–Alder 5–6.5 vs ~26).</li>
+<li><strong>Not a skin-sensitisation, safety or stability prediction. Not a substitute for OECD TG 442C or other validated tests.</strong></li>
+<li>Classical nuclei (no tunnelling, no ZPE). Gas-phase products are unrealistically hot. Smearing shifts energies and forces.</li>
+</ul>
+<h3 id="57-cosmetic-preset-experiments">5.7 Cosmetic preset &quot;experiments&quot;</h3>
+<p>All presets run on the tblite service first (Phases 2–3). Browser availability comes in Phase 6, gas phase only unless the chosen engine has ALPB.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Preset</th>
+<th>Phase</th>
+<th>Setup</th>
+<th>What the user sees</th>
+<th>Honesty note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BH₃ + NH₃</td>
+<td>2</td>
+<td>Relax or gentle collide, gas</td>
+<td>Lewis adduct</td>
+<td>chemsim's test; neutral, low SCF risk</td>
+</tr>
+<tr>
+<td>Thiolate + methyl acrylate (sensitisation / cysteine reactivity)</td>
+<td>2 (gas and ALPB)</td>
+<td><strong>Start in contact</strong>: S 3.5–4 Å over Cβ, gentle centred approach. Alternative: 6 Å at ≥15 kcal/mol, labelled high-energy</td>
+<td>S–Cβ bond in ~0.2 ps; flickers in gas, holds in ALPB</td>
+<td><strong>Too fast: an artefact</strong> (section 1). With cysteine pKa ≈ 8.3, the thiolate fraction is ~5% at pH 7.0 (viable epidermis, where haptenation happens) and ~14% at pH 7.5 (DPRA) (computed). GSH's pKa is higher, about 8.8–9.2 (from memory). Not a sensitisation prediction</td>
+</tr>
+<tr>
+<td>Acrylate vs methacrylate (nail products: HEMA, IBOA)</td>
+<td>3, untested</td>
+<td>Same setup with methyl methacrylate</td>
+<td>Probably both add quickly</td>
+<td>Real methacrylates are much less thiol-reactive. GFN2 may show both as barrierless, which teaches the engine's limits</td>
+</tr>
+<tr>
+<td>Cl⁻ + CH₃Br SN2</td>
+<td>2</td>
+<td>Push together, gas</td>
+<td>Walden inversion in seconds</td>
+<td>Charge −1. <strong>Forced</strong>; the 366 fs reflects the bias</td>
+</tr>
+<tr>
+<td>OH⁻ + CH₃Cl, water vs gas</td>
+<td>3</td>
+<td>6 Å backside, 3 kcal/mol; ALPB vs gas at Tel 1000 K</td>
+<td>Water: no reaction. Gas: substitution or proton transfer</td>
+<td>Teaches solvent and charge leakage. In the gas phase at Tel 1000 K, 3/4 runs took a probably-wrong proton-transfer channel; label it, and verify the acidities before using it to teach anything else</td>
+</tr>
+<tr>
+<td>CH₃• + CH₃•</td>
+<td>3</td>
+<td>6 Å, gentle; singlet vs triplet</td>
+<td>Bond vs none</td>
+<td>Restricted singlet bond orders appear early (5.5). Hot product. Only ~1/4 of real encounters are singlet</td>
+</tr>
+<tr>
+<td>CH₃• + O₂ (proxy for L• + O₂)</td>
+<td>3</td>
+<td>Doublet vs quartet</td>
+<td>Peroxyl radical within ~0.6 ps; quartet: nothing</td>
+<td>Spin selection decides the outcome. n = 1 per setting so far</td>
+</tr>
+<tr>
+<td>HOO• + bis-allylic C–H (lipid autoxidation)</td>
+<td>3</td>
+<td>5 Å, gentle; or arrow-steered</td>
+<td>Abstraction sometimes on its own (1/3), always when steered</td>
+<td><strong>False positive</strong> (section 1)</td>
+</tr>
+<tr>
+<td>HOO• + phenol, or trimmed tocopherol (PMC chromanol, ~39 atoms) (antioxidants)</td>
+<td>3, untested</td>
+<td>Doublet, gentle or steered</td>
+<td>Probably abstraction of the O–H</td>
+<td><strong>Collisions cannot rank antioxidants here.</strong> GFN2 already makes peroxyl + bis-allylic H barrierless, so it cannot show that tocopherol (k_inh ≈ 3.2–3.5×10⁶ M⁻¹s⁻¹, ΔG‡ ≈ 8.5) traps peroxyls ~5×10⁴ times faster than propagation (k_p 62)</td>
+</tr>
+<tr>
+<td>Diels–Alder</td>
+<td>4 (arrows); 2 as high-energy shot</td>
+<td>Arrow-steered, or a 60 kcal/mol head-on shot</td>
+<td>Cyclohexene</td>
+<td><strong>Forced or high-energy</strong>. GFN2 barrier 5–6.5 vs ~26. An AIMNet2 or Egret-1t comparison shows the engine dependence</td>
+</tr>
+<tr>
+<td>OH⁻ + methyl acetate (saponification; methyl acetate stands in for ester emollients and triglycerides)</td>
+<td>3–5</td>
+<td>Gas → ALPB → ALPB + 3 H₂O, then arrows and an NEB chain</td>
+<td>Gas: α-deprotonation. Bare ALPB: too-easy addition. With 3 waters: none until steered</td>
+<td>The gas-phase enolate is not what happens in water. The lesson is &quot;solvent and steering matter&quot;. Real ΔG‡ ≈ 18.8; barrier only after refinement</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>For antioxidants, a static tool beats dynamics.</strong> Add a &quot;compare X–H bond strengths&quot; panel with g-xTB or OrbMol refinement and literature anchors. Approximate values, from memory and to verify: tocopherol O–H ≈ 78, bis-allylic C–H ≈ 76, phenol O–H ≈ 87 kcal/mol. For a formulator this is more useful than collisions.</p>
+<hr />
+<h2 id="6-your-hardware-where-each-part-runs">6. Your hardware: where each part runs</h2>
+<p>All numbers in this section are <strong>estimates</strong> unless marked measured. They come from the reference-container measurements scaled by public single-thread benchmarks. Replace them with <code>chirally_sim_bench.py</code> results when available.</p>
+<h3 id="60-how-to-run-the-benchmark">6.0 How to run the benchmark</h3>
+<blockquote class="box">
+<p><strong>Commands</strong> (Python 3.10–3.14; about 2–5 minutes):</p>
+<pre><code>uv run --python 3.12 --with tblite==0.8.0 --with numpy chirally_sim_bench.py
+# or
+python3 -m venv .venv &amp;&amp; .venv/bin/pip install tblite==0.8.0 numpy &amp;&amp; .venv/bin/python chirally_sim_bench.py
+</code></pre>
+<p><strong>On the Mac:</strong></p>
+<ul>
+<li>Needs <strong>macOS 15 or later</strong> (the wheel is tagged <code>macosx_15_0_arm64</code>).</li>
+<li>Use AC power with Low Power Mode off.</li>
+<li>Run it twice back-to-back to detect throttling, and once with <code>OPENBLAS_VERBOSE=2</code> to log the BLAS kernel.</li>
+</ul>
+<p><strong>On the i5:</strong></p>
+<ul>
+<li>Find the P-cores with <code>lscpu -e</code> (MAXMHZ 4400 vs 3300; usually logical CPUs 0–7 are P-core threads and 8–15 E-cores).</li>
+<li>Run it on a P-core with <code>taskset -c 0 python3 chirally_sim_bench.py</code>, and on an E-core with <code>taskset -c 8 ...</code>. Child processes inherit the pinning.</li>
+<li>For the 4-session test, run 4 copies <strong>in 4 separate folders</strong>, pinned to <code>-c 0</code>, <code>-c 2</code>, <code>-c 4</code>, <code>-c 6</code>.</li>
+</ul>
+<p><strong>Caveats from reading the script:</strong></p>
+<ul>
+<li>The JSON is named <code>chirally_bench_&lt;hostname&gt;.json</code>, and the XYZ filenames are fixed, so copies sharing a folder overwrite each other. The hostname may contain your name: check before sharing the file.</li>
+<li>The script always runs a second 4-thread pass. Ignore it under single-core <code>taskset</code>. On macOS treat it with caution: the wheel ships both <code>libomp</code> and <code>libgomp</code>, so keep 1 thread for real use.</li>
+<li>The printed &quot;Nx faster&quot; compares with the reference-BLAS Xeon numbers. On the Mac (OpenBLAS) or a conda-forge build, compare 32/59-atom results with the MKL columns (12.3 / 34.7 ms), not 18.9 / 68.6.</li>
+<li>The field <code>barrier_kcal</code> is the peak potential energy of a pulled run, not a barrier (2c). Read it as <code>peak_epot_kcal</code>.</li>
+<li>tblite's version is reported as &quot;?&quot;. It is 0.8.0 if installed as above.</li>
+</ul>
+<p><strong>Send back:</strong></p>
+<ul>
+<li>the JSON;</li>
+<li>on the Mac, <code>sysctl hw.model</code> and <code>sw_vers</code> (these answer the Air-vs-Pro and macOS questions);</li>
+<li>on the i5, <code>lscpu</code>, <code>free -h</code>, and how Python and tblite were installed.</li>
+</ul>
+<p><strong>Next version of the script (suggested):</strong> an <code>--outdir</code> flag, a <code>--threads</code> option, an MKL reference column, the field renamed to <code>peak_epot_kcal</code>, the version read via <code>importlib.metadata</code>, the loaded BLAS and CPU affinity recorded, an optional thiolate b = 0 control (3 kcal/mol from 6 Å, 4 seeds), and an optional 10-minute sustained run.</p>
+</blockquote>
+<h3 id="61-how-the-machines-compare-per-thread-estimates">6.1 How the machines compare per thread (estimates)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Core</th>
+<th>vs one reference vCPU</th>
+<th>Basis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reference &quot;Xeon @ 2.1 GHz&quot; (Emerald Rapids-class, AVX-512)</td>
+<td>1.0</td>
+<td>Effective clock measured at 3.2–3.45 GHz; public Geekbench 6 single-core 1,978–2,159 (not re-checked in this evidence)</td>
+</tr>
+<tr>
+<td><strong>i5-1240P P-core</strong> (Golden Cove, ≤4.4 GHz, AVX2 only)</td>
+<td><strong>~0.95–1.15x</strong> alone; ~0.85–1.0x with 4+ busy sessions at 28 W</td>
+<td>Geekbench 6 single-core 2,102–2,209 (not re-checked) gives 0.97–1.12x</td>
+</tr>
+<tr>
+<td>i5-1240P E-core (Gracemont, ≤3.3 GHz)</td>
+<td>~0.55–0.75x</td>
+<td>estimate; measure</td>
+</tr>
+<tr>
+<td><strong>Apple M4 P-core</strong></td>
+<td><strong>~1.7–1.9x</strong></td>
+<td>Geekbench 6 single-core 3,624–3,795 (not re-checked)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Caveats on these factors:</strong></p>
+<ul>
+<li>Single-thread scores ignore vector width. The Xeon's MKL numbers use AVX-512; the i5 has only AVX2, and the M4 uses 128-bit NEON with OpenBLAS's M4 kernels. That loss is folded into the wider ranges below, not measured.</li>
+<li>An earlier reconciliation input estimated the i5 at 1.5–2.5x and the M4 at 2–3x from the &quot;2.1 GHz&quot; label. That overstates the gap, because the reference vCPU actually boosts to ~3.3 GHz (measured).</li>
+</ul>
+<p><strong>BLAS matters as much as the CPU</strong> (inspected wheels):</p>
+<ul>
+<li><strong>On Linux</strong> (the i5), <code>pip install tblite</code> bundles reference BLAS, so it performs like the &quot;ref. BLAS&quot; columns in 2a. It also needs the system <code>libgomp1</code> on slim images. The conda-forge build uses OpenBLAS by default, with MKL selectable.</li>
+<li><strong>On macOS</strong> (the M4), the PyPI wheel already bundles <strong>OpenBLAS 0.3.34 with M4-specific (VORTEXM4) kernels</strong>. It requires <strong>macOS 15 or later</strong>.</li>
+<li><strong>axtb</strong> has no macOS wheel (sdist only).</li>
+</ul>
+<h3 id="62-expected-gfn2-xtb-speeds-md-1-thread-ms-per-step-estimates">6.2 Expected GFN2-xTB speeds (MD, 1 thread, ms per step; estimates)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Atoms</th>
+<th>i5 P-core, PyPI wheel</th>
+<th>i5 P-core, conda-forge OpenBLAS/MKL</th>
+<th>i5 E-core, wheel</th>
+<th><strong>M4 P-core, PyPI wheel</strong></th>
+<th>Reference, measured (ref. BLAS / MKL)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7</td>
+<td>0.95–1.1</td>
+<td>0.95–1.1</td>
+<td>1.4–1.9</td>
+<td>0.55–0.65</td>
+<td>1.06 / 1.06</td>
+</tr>
+<tr>
+<td>16</td>
+<td>2.7–3.2 (155–185 fs/s)</td>
+<td>2.3–3.1</td>
+<td>4.1–5.6</td>
+<td><strong>1.3–1.8 (280–380 fs/s)</strong></td>
+<td>3.07 / 2.54</td>
+</tr>
+<tr>
+<td>32</td>
+<td>17–19.5</td>
+<td>11–16.5</td>
+<td>25–34</td>
+<td><strong>6.5–11 (45–77 fs/s)</strong></td>
+<td>18.9 / 12.3</td>
+</tr>
+<tr>
+<td>59</td>
+<td>61–71 (7–8 fs/s)</td>
+<td>31–47 (11–16 fs/s)</td>
+<td>91–125</td>
+<td><strong>18–40 (12–28 fs/s)</strong></td>
+<td>68.6 / 34.7</td>
+</tr>
+</tbody>
+</table></div>
+<p>How the ranges were built:</p>
+<ul>
+<li><strong>i5 conda-forge</strong>: the low end assumes MKL/OpenBLAS matches the Xeon's MKL per unit of CPU speed; the high end allows ~1.3x for AVX2 vs AVX-512.</li>
+<li><strong>M4</strong>: the low end assumes OpenBLAS on M4 matches MKL on the Xeon; the high end assumes it is no better than reference BLAS was.</li>
+</ul>
+<p>Browser engines on the M4 (estimates: Xeon timings ÷ 1.7–1.9, using measured Chromium figures where they exist, otherwise Node × the measured Chromium/Node ratio of 1.1–1.8; <strong>Safari unmeasured</strong> and could differ either way):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Engine</th>
+<th>16 atoms</th>
+<th>~50–60 atoms</th>
+<th>~100 atoms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>occjs GFN2 (Chrome factor 1.0–1.5, estimate)</td>
+<td>~7–11.5 ms (45–73 fs/s)</td>
+<td>~46–77 ms at 48 atoms (6.5–11 fs/s)</td>
+<td>~260–430 ms at 99</td>
+</tr>
+<tr>
+<td>AIMNet2 ONNX (wasm, 1 thread)</td>
+<td>~18–20 ms</td>
+<td>~32–58 ms</td>
+<td>~81–91 ms</td>
+</tr>
+<tr>
+<td>ANI-1xnr ONNX (wasm, 1 thread)</td>
+<td>~2.7–3.0 ms</td>
+<td>~8.5–10 ms</td>
+<td>~16–18 ms</td>
+</tr>
+<tr>
+<td>UFF</td>
+<td>~1.6–1.8 µs</td>
+<td>~13–15 µs</td>
+<td>~32–36 µs</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Reading these tables:</strong></p>
+<ul>
+<li>The <strong>M4 is the fastest machine you own</strong>: roughly 1.5–2.5x the i5 per session at 16 atoms with the stock wheels, and possibly more at 30–60 atoms (estimate).</li>
+<li><strong>For your own interactive work</strong>, a local engine on the Mac beats the i5 on speed and avoids network round trips.</li>
+<li><strong>The i5 is the always-on host</strong>: for other devices, shared sessions, queued NEB and refinement jobs, and times when the Mac runs only a browser.</li>
+</ul>
+<h3 id="63-capacity-memory-thermals">6.3 Capacity, memory, thermals</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Host</th>
+<th>Full-speed live sessions</th>
+<th>Extra capacity</th>
+<th>Memory</th>
+<th>Thermal note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>i5-1240P, 8 GB</strong></td>
+<td><strong>4</strong>, one per physical P-core, pinned (usually logical CPUs 0, 2, 4, 6; verify with <code>lscpu -e</code>)</td>
+<td>Up to 8 more on E-cores (usually 8–15) at ~0.55–0.75x; use them for NEB and refine jobs</td>
+<td>Measured (research): ~98 MB RSS for 48-atom ASE MD. A bare tblite + numpy process is probably smaller: 30–39 MB was reported, but no output was saved (unverified). 1–2 torch ML processes at 0.3–0.8 GB each (estimate); ONNX processes ~50–150 MB (estimate). 8 GB is ample if any ZFS cache is capped</td>
+<td>28 W base power: with 4+ busy sessions each may slow 10–30% (estimate; measure)</td>
+</tr>
+<tr>
+<td><strong>M4 MacBook, 24 GB</strong></td>
+<td>1–4 (the base M4 has 4 P-cores and 6 E-cores; an M4 Pro has more)</td>
+<td>E-cores</td>
+<td>Ample for engines and torch refiners</td>
+<td>A fanless <strong>Air</strong> sustains one session fine but throttles under long multi-core loads. A long Cinebench comparison reportedly put the M4 Pro 14 ~21% ahead (not verified here). Use AC power with Low Power Mode off</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Pinning:</strong></p>
+<ul>
+<li><strong>Linux</strong>: one worker process per slot, each calling <code>os.sched_setaffinity</code>, with <code>OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1</code>.
+<ul>
+<li>Docker: <code>--cpuset-cpus=0-7</code>.</li>
+<li>LXC on Proxmox: <code>lxc.cgroup2.cpuset.cpus: 0-7</code>.</li>
+<li>VM: <code>cpu: host</code> plus <code>affinity: 0-7</code>. A guest cannot tell P-cores from E-cores.</li>
+<li>A 60–100-atom session that uses 2–4 threads must stay on P-cores.</li>
+</ul>
+</li>
+<li><strong>macOS</strong> has no core pinning. Start the engine at normal priority, never as a background-QoS launchd job, which confines it to E-cores. Keep 1 thread, because the wheel loads two OpenMP runtimes.</li>
+</ul>
+<p><strong>GPU and NPU: not useful at these sizes.</strong></p>
+<ul>
+<li>tblite and axtb have no GPU path.</li>
+<li>For 7–100-atom ML graphs that take 1–40 ms on one core, dispatch and copy overheads would eat any Iris Xe or M4-GPU gain (estimate).</li>
+<li>If the i5's 8 GB is a single memory module, its iGPU also runs in the slower single-channel &quot;UHD&quot; mode.</li>
+<li>WebGPU was measured only on a software adapter (52–85x slower than wasm). Real-GPU WebGPU gets one measurement in Phase 6, not a design dependency. It is available in Chrome, and in Safari 26 on recent macOS (from release notes; not verified here).</li>
+<li>The Neural Engine is fp16 and unreachable from a browser.</li>
+</ul>
+<h3 id="64-is-the-i5-the-proxmox-box">6.4 Is the i5 the Proxmox box?</h3>
+<p><strong>If it is:</strong></p>
+<ul>
+<li>Run the engine in an <strong>LXC container</strong> pinned to the P-cores. LXC sees the host's AVX2, so axtb works too.</li>
+<li>Run Caddy and the static site in another LXC.</li>
+<li>Proxmox prefers VMs for Docker; Docker inside LXC needs nesting.</li>
+</ul>
+<p><strong>If it is separate:</strong></p>
+<ul>
+<li>Install the engine bare metal or in Docker on the i5, and keep Caddy on the Proxmox host.</li>
+<li>In a VM, set CPU type <code>host</code> or <code>x86-64-v3</code>. The new-VM wizard defaults to <code>x86-64-v2-AES</code>, which hides AVX2 (verified in the Proxmox patch history), and VMs with no CPU line get <code>kvm64</code>.</li>
+</ul>
+<h3 id="65-the-i5-software-stack">6.5 The i5 software stack</h3>
+<blockquote class="box">
+<ul>
+<li><strong>Packaging:</strong> a micromamba-based Docker image or an LXC with micromamba; <strong>Python 3.12 pinned</strong>.</li>
+<li><strong>Engine:</strong> conda-forge tblite (OpenBLAS by default; MKL via conda-forge's BLAS switch, <code>libblas=*=*mkl</code>), numpy, and a WebSocket + msgpack server.</li>
+<li><strong>Service:</strong>
+<ul>
+<li>runs under systemd or compose with a restart policy, a health-check endpoint (<code>/engine/health</code>) and logs;</li>
+<li>one worker process per P-core slot, pinned, with the <code>*_NUM_THREADS=1</code> variables;</li>
+<li>runs as non-root, with no outbound network.</li>
+</ul>
+</li>
+<li><strong>Optional parts:</strong>
+<ul>
+<li>axtb only when g-xTB is wanted (needs AVX2, which the i5 has);</li>
+<li>onnxruntime only for opt-in AIMNet2 (1 thread);</li>
+<li>torch from the CPU index with a constraints file, only for Egret-1t / OrbMol refiners, one job at a time.</li>
+</ul>
+</li>
+<li><strong>Memory:</strong> if this is the Proxmox host with ZFS, cap the ARC (e.g. 1–2 GB; estimate) so 8 GB stays comfortable.</li>
+</ul>
+</blockquote>
+<h3 id="66-deployment-layout">6.6 Deployment layout</h3>
+<pre><code>M4 MacBook (main client)
+ ├─ Safari/Chrome ──► https://chirally.&lt;lan-domain&gt;          (Caddy, real TLS certificate)
+ │                       ├─ static Chirally build
+ │                       └─ /engine ──► reverse_proxy &lt;i5&gt;:8765  (wss, LAN-only)
+ └─ local engine: Python + tblite wheel, 1 thread, bound to 127.0.0.1:8766
+      ├─ development: Vite dev server proxies /engine to it (same origin, localhost)
+      └─ daily use: only if the hosted page can reach it (Phase 0 test)
+
+Proxmox host: Caddy + static site (LXC); engine LXC here too if the i5 is the host
+
+i5-1240P (always-on engine)
+ ├─ dispatcher: 4 live slots pinned to P-cores (0,2,4,6); session cap 4, then queue
+ ├─ E-cores (8-15): NEB / g-xTB / Egret-1t refine queue, overflow sessions
+ └─ stack as in 6.5
+</code></pre>
+<p><strong>Reaching the Mac-local engine:</strong></p>
+<ul>
+<li><strong>For development</strong>, use Vite's dev-server proxy: <code>server.proxy['/engine'] = { target: 'ws://127.0.0.1:8766', ws: true }</code>. The page and engine share an origin, and localhost is a secure context.</li>
+<li><strong>For daily use from the hosted page</strong>, the browser must allow an HTTPS page to reach localhost. Safari treats <code>ws://localhost</code> from an HTTPS page as mixed content. Chrome 142+ asks for a Local Network Access permission for loopback connections (from release notes; not verified here). Test both in Phase 0.</li>
+<li><strong>The origin trap.</strong> Serving a separate copy of Chirally from <code>http://localhost:8766</code> avoids both problems but is a different origin. Chirally keeps the user library, autosave and versions in <code>localStorage</code> (<code>src/app/panels/library.ts:132–140</code>, <code>src/app/app.ts:984–1037</code>), so drawings saved on <code>chirally.&lt;lan&gt;</code> would not appear there. Use it only with an export/import step, or not at all.</li>
+</ul>
+<p><strong>Probe order on page load:</strong> same-origin <code>/engine</code>, then the configured localhost URL (if the Phase 0 test passed), then the configured server URL, then WASM (Phase 6).</p>
+<p><strong>Latency:</strong> measure <code>ping -c 200 &lt;i5&gt;</code> from the Mac. On Wi-Fi, route sessions of 30 atoms or fewer to the local engine, or use the batched &quot;K steps&quot; call.</p>
+<h3 id="67-security-for-the-engine-endpoint">6.7 Security for the engine endpoint</h3>
+<p>A compute endpoint that accepts coordinates is an attack surface, even on a LAN.</p>
+<ul>
+<li><strong>Browsers do not apply CORS to WebSockets.</strong> Any web page open in your browser can try to open <code>wss://chirally.&lt;lan&gt;/engine</code> or <code>ws://localhost:8766</code> (cross-site WebSocket hijacking, DNS rebinding).
+<ul>
+<li><strong>Check the <code>Origin</code> header</strong> against an allow-list.</li>
+<li><strong>Require a session token</strong> issued by the Chirally page.</li>
+</ul>
+</li>
+<li><strong>Bind the Mac engine to 127.0.0.1 only.</strong></li>
+<li><strong>Validate every request:</strong> atom cap, element allow-list, finite coordinates, maximum steps, maximum message size. Set per-session CPU-time and idle timeouts.</li>
+<li><strong>Never unpickle client data.</strong> Never let a client choose a file path or a model checkpoint. Load torch weights only from pinned hashes.</li>
+<li><strong>Run the engine as non-root</strong> in its container or LXC, with no outbound network.</li>
+<li><strong>Real TLS on a LAN name:</strong> either Caddy with DNS-01 challenges on a domain you own, or Caddy's internal CA with its root certificate trusted on the Mac. Self-signed certificates are fragile in Safari.</li>
+<li><strong>Keep <code>/engine</code> LAN-only:</strong> a Caddy <code>remote_ip private_ranges</code> matcher plus a firewall rule. Use Tailscale or WireGuard for remote use, never an open port.</li>
+</ul>
+<hr />
+<h2 id="7-phased-roadmap">7. Phased roadmap</h2>
+<p>Effort figures are <strong>estimates</strong> in full-time weeks for one developer who knows the codebase. Part-time at about 10 hours a week, multiply calendar time by roughly 4.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>What ships</th>
+<th>Effort (estimate)</th>
+<th>Acceptance test (suggested)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>0. Measure and decide</strong></td>
+<td>(a) Play with <a href="https://github.com/neoden/chemsim" target="_blank" rel="noopener">chemsim</a> for an hour. (b) <strong>Run <code>chirally_sim_bench.py</code></strong> on the M4 and the i5 as in the 6.0 box (P-core, E-core, 4 concurrent pinned copies). Optionally repeat on conda-forge tblite. (c) Thiolate <strong>b = 0 control</strong>: 3 kcal/mol from 6 Å, 4 seeds, on the Mac (about a minute; estimate). (d) Mac-to-i5 <code>ping</code> median and p99. (e) Can the hosted HTTPS page reach a localhost WebSocket in Safari and in Chrome? (f) Is the i5 the Proxmox host? Bare metal, LXC or VM?</td>
+<td>1–2 days</td>
+<td>A filled-in table: ms/step at 16/32/59 atoms on each machine, with BLAS and macOS/browser versions recorded; the b = 0 result; the latency; and a one-line decision on where the daily engine runs</td>
+</tr>
+<tr>
+<td><strong>1. UFF pair-list fix (own PR)</strong></td>
+<td>Verlet list with a ~1–2 Å skin, rebuilt when an atom moves more than half the skin; force cap; shifted Coulomb</td>
+<td>2–4 days</td>
+<td>A <strong>vitest</strong> unit test: two molecules started 14 Å apart and propelled together at 30 kcal/mol in a short test-harness UFF MD never get closer than 2.5 Å (C–C). Existing 3D tests still pass</td>
+</tr>
+<tr>
+<td><strong>2. Core, engine service and first presets (Mac-local)</strong></td>
+<td><code>Engine</code> interface and RemoteEngine. Python service on <code>tblite.interface</code> with wavefunction reuse, msgpack over WebSocket, bound to 127.0.0.1, behind the Vite proxy; Origin check and session token. Playground placement instead of the <code>embed3D</code> row. Relax mode with spring drag and force cap. Collide: velocity Verlet with staged thermostat, COM launch, wall; <strong>launcher with COM energy and thermal context, impact parameter, aimed shot, &quot;start in contact&quot;, high-energy labels</strong>; velocity reset; <em>Push together</em>. Fixed electronic temperature per trajectory with restart-on-failure; ALPB default for ions; fragment charges and the gas-anion badge. Live bonds (WBO plus distance bound); charge chip; energy plot with work and peak-restraint readout; honesty strip. Presets: BH₃ + NH₃, thiolate + acrylate (gas and ALPB), Cl⁻ + CH₃Br, Diels–Alder as a labelled high-energy shot. Licences page and a LICENSE file</td>
+<td>2.5–3.5 weeks</td>
+<td>BH₃ + NH₃ forms B–N within 10 s on the M4 in Safari and Chrome, with 0 SCF failures and no UFF job timing out. <strong>Plumbing test:</strong> thiolate + acrylate from &quot;start in contact&quot; forms S–Cβ within 30 s of wall time in 5/5 runs, with the &quot;too fast: artefact&quot; label and the bias/Tel strip visible. Cl⁻ + CH₃Br with push inverts within 30 s, labelled &quot;forced&quot;. A page from another origin is refused. Record browser and macOS versions</td>
+</tr>
+<tr>
+<td><strong>3. Engine on the i5; spin and solvent presets</strong></td>
+<td>Same service on the i5 behind Caddy at <code>/engine</code> (stack in 6.5; security in 6.7); 4 pinned P-core slots, session cap and queue; optional &quot;run K steps&quot; call; unpaired electrons and spin; multiplicity chip; radical, HOO•, OH⁻ + CH₃Cl and saponification presets; settings toggle with fallback</td>
+<td>1–1.5 weeks</td>
+<td>CH₃• + O₂ bonds on the doublet and not the quartet in 5/5 runs. OH⁻ + CH₃Cl in ALPB runs 2 ps with 0 SCF failures and energy drift under 0.05 eV. 4 concurrent 16-atom sessions on the i5 (conda-forge build, pinned to P-cores 0/2/4/6), timed from the client including the round trip, each stay within 25% of a lone session. Stopping the server falls back without losing the scene</td>
+</tr>
+<tr>
+<td><strong>4. Arrow-driven steering and product mapping</strong></td>
+<td>Forming-bond restraints (break restraints opt-in); ramp and release on bond order; peak-restraint and work record; spontaneous/assisted/forced labels; xyz2mol-style perception with a total-charge constraint; product sent back to the canvas; &quot;predicted vs simulated&quot; panel</td>
+<td>1.5–2.5 weeks</td>
+<td>The arrow-steered Diels–Alder gives cyclohexene labelled &quot;forced&quot;. The thiolate adduct (ALPB) comes back to the canvas as the enolate with charge −1</td>
+</tr>
+<tr>
+<td><strong>5. Energy profile / NEB and refine</strong></td>
+<td>Same-atom-order product build (Kabsch plus hydrogen permutation); IDPP plus GFN2/g-xTB NEB on the i5 E-core queue; NEB chains; pathway-shape view; barrier numbers only after g-xTB / Egret-1t (neutral) / OrbMol refinement; AIMNet2-NSE first pass labelled as such; explicit-water helper; X–H bond-strength panel</td>
+<td>2–3 weeks</td>
+<td>The Cl⁻ + CH₃Cl NEB reproduces the GFN2 scan shape. Each Diels–Alder NEB barrier is at or below that engine's own synchronous-scan maximum (GFN2 5.2, Egret-1t 24.4), is labelled with its level of theory, and is shown next to the experimental ΔH‡ ≈ 25.8 (ZPE and thermal caveat) for information, not as pass/fail</td>
+</tr>
+<tr>
+<td><strong>6. Browser engine and upgrades</strong></td>
+<td>Browser micro-benchmark page (UFF, occjs, onnxruntime-web test vectors, chemsim's test pages; logs <code>crossOriginIsolated</code> and the WebGPU adapter); occjs or axtb-WASM LocalEngine in a lazily spawned worker, excluded from the service-worker precache; optional AIMNet2-ONNX engine (1 thread); g-xTB live (opt-in); mediator surrogate; XL-BOMD; metadynamics; IM-UFF sketch; squeeze/AFIR auto-collide</td>
+<td>3–5 weeks</td>
+<td>The chosen WASM engine loads in Safari and Chrome on the M4, runs 1 ps of each gas-phase preset with SCF failures counted, and matches tblite energies. AIMNet2 reproduces its ONNX test vector in both browsers and runs the steered Diels–Alder preset with the engine label shown</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Total (estimate):</strong> Phases 0–5 take about 7.5–11.5 full-time weeks; with Phase 6, about 10.5–16.5. Part-time at ~10 hours a week, Phases 0–5 are roughly 7–11 months of calendar time. Re-estimate after Phase 0.</p>
+<hr />
+<h2 id="8-risks-and-open-questions">8. Risks and open questions</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Risk / question</th>
+<th>How to de-risk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>False negatives.</strong> Users expect collisions to react, but thermal chemistry needs steering. A setup effect can also give &quot;no reaction&quot; (thiolate 0/4 from 6 Å; cause untested)</td>
+<td>Steering, arrows and NEB are first-class. Phase 0 b = 0 control. Time-scale and bias labels everywhere</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>False positives and wrong numbers</strong> (the section 1 list). Barriers are far too low (Diels–Alder 5–6.5 vs ~26); reaction energies 10–25 too exothermic</td>
+<td>A permanent &quot;may be slow or absent&quot; disclaimer. Barrier numbers only after refinement. High-energy shots labelled as biased. A small validation set for your classes (ester hydrolysis, transesterification, Michael additions, lipid autoxidation). <strong>Open: which classes matter most?</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Antioxidant ranking is impossible with GFN2 collisions</strong> (propagation is already barrierless)</td>
+<td>Static X–H bond-strength tool with refinement and literature anchors (5.7)</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Browser engines unmeasured in Safari</strong> (occjs needs shared memory; only headless Chrome tested)</td>
+<td>Server-first removes this from the critical path. Phase 6 test. <strong>Do not enable COOP/COEP for now</strong> (threads gained little in Chromium). If ever needed: set the headers in Caddy (no clash with <code>public/sw.js</code> unless using the coi-serviceworker shim); add <code>crossorigin=&quot;anonymous&quot;</code> to the two PubChem <code>&lt;img&gt;</code> tags in <code>src/app/panels/pubchem.ts</code> (lines 105, 139); use <code>require-corp</code> (Safari lacks <code>credentialless</code>)</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>occjs lacks solvent, smearing control and confirmed open-shell support</strong></td>
+<td>Server for these features. Grey out unsupported options. Mark browser presets &quot;gas phase&quot;</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>SCF failures</strong> in gas-phase hard anions (up to 214 per 2 ps run at Tel 300 K)</td>
+<td>Wavefunction reuse; one electronic temperature per trajectory; ALPB for ions; restart, not toggle; log failures per preset</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Smearing may change outcomes</strong> (1 clean 300 K run SN2 vs 3/4 proton transfer at 1000 K, probably the wrong channel) and per-step switching injects heat</td>
+<td>Fixed electronic temperature per trajectory; show it; never compare across values; ALPB for ions; verify the gas-phase acidities</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Timings may not transfer</strong>: reference container, Node not Safari, estimated i5/M4 factors, AVX-512 vs AVX2/NEON</td>
+<td><code>chirally_sim_bench.py</code> on both machines; the in-app micro-benchmark sets the atom cap. <strong>Open: MacBook Air or Pro, and which macOS?</strong></td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Reference BLAS in the Linux wheel</strong> (2.2–4.5x slower at 59–101 atoms)</td>
+<td>conda-forge tblite on the i5; record the BLAS in the benchmark output</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Network latency</strong>: Wi-Fi round trips can exceed the step cost at 7–16 atoms</td>
+<td>Mac-local engine for small systems; &quot;K steps&quot; batching; wire the i5</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>Reaching localhost from the hosted HTTPS page</strong> (Safari mixed content; Chrome Local Network Access prompt), and <strong>the origin trap</strong> (a localhost copy has a separate <code>localStorage</code> library)</td>
+<td>Vite proxy for development; Phase 0 test for daily use; otherwise the i5 is the daily engine</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>Energy blow-up vs damped collisions</strong></td>
+<td>Staged thermostat, force caps, velocity reset, wall; show the temperature</td>
+</tr>
+<tr>
+<td>13</td>
+<td><strong>Confirmation bias in arrow steering</strong> (all 12 benchmark pulls would be &quot;forced&quot;)</td>
+<td>Forming-bond restraints only by default; weak ramp, early release; peak restraint energy and work; labels</td>
+</tr>
+<tr>
+<td>14</td>
+<td><strong>Solvent realism and charge leakage</strong>: gas-phase anions keep only −0.64 to −0.87 e, even when 12–23 Å apart; ALPB under-penalises hydroxide</td>
+<td>ALPB default for ions; &quot;add n waters&quot; helper; fragment charges and a permanent gas-anion badge</td>
+</tr>
+<tr>
+<td>15</td>
+<td><strong>Spin</strong>: the wrong multiplicity gives the wrong chemistry; restricted-singlet bond orders appear early; no ML potential handles radicals</td>
+<td>Unpaired electrons derived from the drawing; multiplicity chip; spin-polarised GFN2 on the server; WBO plus distance for bonds</td>
+</tr>
+<tr>
+<td>16</td>
+<td><strong>UFF frozen pair list</strong> (pass-through beyond 12 Å; no force cap at line 416; row embedding)</td>
+<td>Phase 1 PR with a Verlet list, a force cap, shifted Coulomb and a vitest test; Playground placement in Phase 2</td>
+</tr>
+<tr>
+<td>17</td>
+<td><strong>AIMNet2 ONNX forces vary between runs with more than 1 thread</strong> (up to 0.13 eV/Å in saved runs); unreliable in gas-phase ionic collisions</td>
+<td>numThreads = 1 everywhere; neutral closed-shell scope; not yet tested on ARM</td>
+</tr>
+<tr>
+<td>18</td>
+<td><strong>Exposing a compute endpoint</strong></td>
+<td>Section 6.7: Origin check, session token, input limits, non-root, LAN-only, real TLS, VPN. <strong>Open: LAN-only or public?</strong></td>
+</tr>
+<tr>
+<td>19</td>
+<td><strong>Licensing</strong>: shipping WASM or models counts as distribution</td>
+<td>occjs under LGPL (not GPL xtb-wasm); axtb 0.2.x (verify the g-xTB NOTICE); ship only the occjs browser entry; include third-party notices; follow chemsim's LGPL pattern. <strong>Add a LICENSE file</strong> (package.json says MIT; the repo has none). ML weights: AIMNet2 MIT (the AIMNet2-2025 weights licence was not checked); ANI code MIT, ANI-1xnr weights per the model card, and our ANI ONNX files are re-implementations that keep the MIT notices; Egret MIT per Rowan's listing (check its LICENSE); <strong>MACE-OFF ASL, non-commercial: never bundle, and not even server-side if your work is commercial</strong>; UMA gated. Load torch checkpoints only from pinned hashes. Unchecked: MACE-OMol25, Avogadro, ChemTube3D/webORA terms, FlowER/React-OT. <strong>Open: commercial use, strict MIT bundle?</strong></td>
+</tr>
+<tr>
+<td>20</td>
+<td><strong>Bundle weight</strong> (occjs ~34 MB raw; AIMNet2 12 MB; <code>vite.config.ts</code> line 26 precaches everything)</td>
+<td>Dynamic import; exclude engines and models from precache; cache lazily</td>
+</tr>
+<tr>
+<td>21</td>
+<td><strong>Young dependencies</strong> (axtb from 7 Nov 2026; g-xTB &quot;preliminary&quot;; sci-form-wasm one day old)</td>
+<td>Pin versions; cross-check against tblite; g-xTB opt-in</td>
+</tr>
+<tr>
+<td>22</td>
+<td><strong>Roadmap optimism</strong> (charge perception, product alignment, launcher redesign)</td>
+<td>Acceptance tests per phase; re-estimate after Phase 0</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="appendix-a-what-changed-since-version-1-and-how-the-conflicts-were-resolved">Appendix A. What changed since version 1, and how the conflicts were resolved</h2>
+<p>Version 1 was written before the dedicated benchmarks reached the author. Changes:</p>
+<ul>
+<li><strong>Collision outcomes depend on setup.</strong>
+<ul>
+<li>The thiolate reacts in contact, but missed from 6 Å at 3 kcal/mol for reasons not yet separated.</li>
+<li>Diels–Alder reacts only in 30–60 kcal/mol head-on shots.</li>
+<li>HOO• abstracts a bis-allylic H on its own, another false positive.</li>
+</ul>
+</li>
+<li><strong>Server speeds were understated.</strong> The PyPI Linux tblite wheel ships reference BLAS. MKL makes 32–101-atom steps 1.5–4.5x faster.</li>
+<li><strong>The SCF fallback ladder was replaced</strong> by one fixed electronic temperature per trajectory.</li>
+<li><strong>ML potentials were measured in a browser</strong> (onnxruntime-web). AIMNet2 is an opt-in neutral closed-shell option.</li>
+<li><strong>Chirally's UFF has a real bug</strong> (frozen pair list).</li>
+<li><strong>A recommendation, the hardware section, a benchmark box and an endpoint-security section were added.</strong></li>
+</ul>
+<p>Conflicts between version 1 (research side runs) and the dedicated benchmarks:</p>
+<ul>
+<li><strong>Thiolate.</strong> Both results stand. GFN2 adds near-barrierlessly once S sits over Cβ at 3.5–4 Å (7/7). From 6 Å, 3 kcal/mol, b = 2.37 Å, it missed (0/4). At 15 kcal/mol it connected (3/3). The cause of the misses is a hypothesis to test, not a measured aim effect.</li>
+<li><strong>HOO•.</strong> &quot;Only with help&quot; was inferred, never measured. The benchmark found 1/3 spontaneous.</li>
+<li><strong>Diels–Alder.</strong> It &quot;never reacted thermally&quot;. It did react in head-on shots at 30 kcal/mol (1/3) and 60 kcal/mol (3/3).</li>
+<li><strong>MLIPs.</strong> Version 1 said MACE-OFF/Egret were &quot;not measured&quot; and ANI ONNX export failed. The mlip benchmark measured them all and exported ANI-1xnr, ANI-2x, AIMNet2, MACE-OFF23-small and Egret-1S to ONNX.</li>
+<li><strong>CH₃• + CH₃• &quot;bond in 20 fs&quot;</strong> and <strong>CH₃• + O₂ &quot;C–O in 10–30 fs&quot;</strong> were bond-order threshold artefacts.</li>
+<li><strong>OH⁻ + CH₃Cl &quot;Tel changes chemistry&quot;</strong> rests on 1 clean 300 K run vs 4 clean 1000 K runs; the other three &quot;300 K&quot; runs switched temperature.</li>
+</ul>
+<h2 id="appendix-b-measurement-scripts-data-and-provenance-this-container">Appendix B. Measurement scripts, data and provenance (this container)</h2>
+<p><em>Copies of the scripts, results and this page now live in the repository under <code>docs/reaction-playground/</code>.</em></p>
+<p>In the repository these files live under <code>docs/reaction-playground/</code>: <code>rt-bench/xtb</code> → <code>bench/xtb</code>, <code>rt-bench/mlip</code> → <code>bench/mlip</code>, <code>rt-bench/browser</code> → <code>bench/browser</code>, <code>macbench/chirally_sim_bench.py</code> → <code>bench/chirally_sim_bench.py</code>. Not committed (regenerate with the scripts if needed): the ONNX model files, most trajectories (the six shown on the page are in <code>bench/xtb/traj/</code>), <code>.log</code> files (ignored by git), and the research side-experiment folders (<code>methods_bench/</code>, <code>scripts/</code>, <code>sim/</code>, <code>coi-test/</code>).</p>
+<ul>
+<li><strong>Dedicated xtb benchmark:</strong>
+<ul>
+<li>scripts in <code>rt-bench/xtb/scripts/</code> (<code>common.py</code>, <code>systems.py</code>, <code>bench_sp.py</code>, <code>bench_md.py</code>, <code>react.py</code>, <code>scans.py</code>, <code>analyze_traj.py</code>, <code>with_mkl.sh</code>);</li>
+<li>results in <code>rt-bench/xtb/results/</code> (<code>sp_*.json</code>, <code>md_*.json</code>, <code>reactions_*.json</code>, <code>reaction_groups.json</code>, <code>traj_analysis.json</code>, <code>scans*.json/log</code>, <code>steer_*.dat</code>);</li>
+<li>animatable trajectories in <code>rt-bench/xtb/traj/</code> and <code>traj/all/</code> (one frame per 5 fs, with energies, charges, distances and WBOs in each comment line).</li>
+<li>The DA/HOO/methyl scans are only in <code>scans.log</code>; the <code>scans_da_hoo_methyl_sn2_sn2alpb.json</code> named in the bench file list does not exist.</li>
+<li>The bench setup's note that the wheel bundles libgomp is wrong (2a).</li>
+<li>The xtb summary's &quot;2/4 bounce&quot; for the thiolate undercounts: all four ended separated.</li>
+</ul>
+</li>
+<li><strong>Dedicated mlip benchmark:</strong> <code>rt-bench/mlip/scripts/</code>, <code>rt-bench/mlip/onnx/</code> (ONNX files, sidecars, test vectors), <code>results/dascan_summary.json</code>, <code>reaction_groups.json</code>, <code>ort_retime_part1.jsonl</code>, <code>ort_retime_part2.json</code>, <code>final_timings.json</code>. The mlip summary's 0.42 eV/Å AIMNet2 thread-variance figure is not in any saved file. Saved files show 0.038 eV/Å (ORT CPU, 4 threads) and 0.069 / 0.134 eV/Å (wasm, 4 threads).</li>
+<li><strong>Dedicated browser benchmark:</strong> <code>rt-bench/browser/results/</code> (<code>ort_js.jsonl</code>, <code>chromium_ort.json</code>, <code>chromium_probe.json</code>, <code>uff_timings.json</code>, <code>uff_topology_demo.json</code>, <code>aimnet_wasm_forces_*.json</code>, <code>pyodide_bench.json</code>, <code>rxproxy_timings.json</code>); trajectory <code>rt-bench/browser/traj/uff_collision_gap14A_30kcal.xyz</code>.</li>
+<li><strong>Your-hardware benchmark:</strong> <code>macbench/chirally_sim_bench.py</code>. Its validation run (<code>macbench/run_here/chirally_bench_vm.json</code>) reproduced the dedicated numbers within ~15% (MD 1.22 / 2.90 / 19.3 / 71.8 ms vs 1.06 / 3.07 / 18.9 / 68.6). Known issues and suggested changes are in the 6.0 box.</li>
+<li><strong>Research side experiments:</strong> <code>methods_bench/</code>, <code>scripts/</code> (<code>bench_occ.mjs</code>, <code>bench_tblite.py</code>, ...), <code>sim/</code> logs (<code>A_*</code>, <code>C_*</code>, <code>D*</code>, <code>E_*</code>, <code>demoF.py</code> and <code>F-*_final.xyz</code> for CH₃• + O₂), <code>coi-test/index.html</code>. Reconciliation helper: <code>impact.py</code> (impact parameters, approach times). <code>hw_clock/rss.py</code> exists, but its output was not saved.</li>
+<li><strong>Wheels inspected:</strong> <code>hw_whl_tblite_linux312_x/</code> (reference BLAS, needs system libgomp) and <code>hw_whl_tblite_mac312_x/tblite/.dylibs/</code> (OpenBLAS 0.3.34, VORTEXM4, plus libomp and libgomp).</li>
+</ul>
+<p><strong>Versions</strong></p>
+<ul>
+<li>xTB and research stack: tblite 0.8.0, axtb 0.2.0, scine-sparrow 5.2.0, torchani 2.15.1 (torch 2.13.0+cpu; install from the CPU index or pip pulls a 5 GB CUDA build), aimnet 0.2.6, mace-torch 0.3.17 (e3nn 0.4.4; cannot share a venv with fairchem-core 2.26.0), orb-models 0.7.0.</li>
+<li>ONNX and browser stack: onnx 1.23.2, onnxruntime 1.32.0, onnxruntime-web/-node 1.31.1, ase 3.30.0, occjs 0.9.7, Node 22, headless Chromium 158, Pyodide 314.0.8.</li>
+</ul>
+
+  </main>
+</div>
+
+<footer class="wrap colophon">
+  Prepared with Claude from research, benchmark runs and adversarial reviews in this session. Measured numbers come from a shared 4-vCPU Xeon container; speeds for your M4 and i5 are estimates until <code>chirally_sim_bench.py</code> has run on them.
+</footer>
+
+<script>
+(() => {
+  const RCOV = { H: 0.31, C: 0.76, O: 0.66, S: 1.05, Cl: 1.02 };
+  const RDRAW = { H: 0.17, C: 0.27, O: 0.26, S: 0.35, Cl: 0.33 };
+  const VALENCE = { H: 1, C: 4, O: 2, S: 2, Cl: 1 };
+  const LIVE_FS_PER_S = n => n <= 8 ? 800 : n <= 13 ? 450 : 330; // M4 estimates from the plan
+  const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  const MINUS = '−';
+  const fmtQ = q => (q < 0 ? MINUS : '+') + Math.abs(q).toFixed(2);
+
+  const stage = document.getElementById('stage');
+  const spark = document.getElementById('spark');
+  const hud = document.getElementById('hud');
+  const playBtn = document.getElementById('play');
+  const scrub = document.getElementById('scrub');
+  const speedSel = document.getElementById('speed');
+  const list = document.getElementById('traj-list');
+  const detail = document.getElementById('traj-detail');
+  const optCloud = document.getElementById('opt-cloud');
+  const optFrag = document.getElementById('opt-frag');
+  const optQnum = document.getElementById('opt-qnum');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let data = [], cur = null, frames = [], wbo = [], charges = [], t = 0, playing = !reduce, last = 0, holdUntil = 0;
+  let yaw = 0.5, pitch = -0.35, scale = 40, zoom = 1, offX = 0, offY = 0, colors = {};
+
+  function readColors() {
+    colors = {
+      C: css('--atom-c'), H: css('--atom-h'), O: css('--atom-o'), S: css('--atom-s'), Cl: css('--atom-cl'),
+      stroke: css('--atom-stroke'), ink: css('--ink'), muted: css('--muted'), line: css('--line'),
+      accent: css('--accent'), forced: css('--forced'), stage: css('--stage'), surface: css('--surface'),
+      neg: css('--neg'), pos: css('--pos'), partial: css('--partial'), mono: css('--font-mono')
+    };
+  }
+  function rgba(color, a) {
+    const c = document.createElement('canvas').getContext('2d');
+    c.fillStyle = color; const hex = c.fillStyle;
+    if (hex.startsWith('#')) {
+      const n = parseInt(hex.slice(1), 16);
+      return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
+    }
+    return hex.replace(/rgba?\(([^)]+)\)/, (m, v) => `rgba(${v.split(',').slice(0, 3).join(',')},${a})`);
+  }
+
+  function sizeCanvas(c, h) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = c.clientWidth;
+    c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+    c.style.height = h + 'px';
+    c.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function resize() {
+    const w = stage.clientWidth;
+    sizeCanvas(stage, Math.max(280, Math.min(480, Math.round(w * 0.64))));
+    sizeCanvas(spark, 56);
+    fit(); draw();
+  }
+
+  function select(id) {
+    cur = data.find(d => d.id === id) || data[0];
+    frames = cur.xyz.map(f => Float32Array.from(f, v => v / 100));
+    // 3-frame moving average of bond orders, so bonds do not flicker at a threshold
+    wbo = cur.wbo.map(series => {
+      const s = series.map(v => v / 100);
+      return Float32Array.from(s, (v, k) => {
+        const a = s[Math.max(0, k - 1)], b = s[Math.min(s.length - 1, k + 1)];
+        return (a + v + b) / 3;
+      });
+    });
+    charges = cur.q.map(f => Float32Array.from(f, v => v / 100));
+    t = cur.t[0];
+    for (const b of list.querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.id === cur.id));
+    detail.innerHTML = '';
+    const cond = document.createElement('p'); cond.className = 'cond'; cond.textContent = cur.conditions;
+    const note = document.createElement('p'); note.textContent = cur.note;
+    detail.append(cond, note);
+    scrub.max = String(Math.round(cur.t[cur.t.length - 1]));
+    fit(); draw();
+  }
+
+  // Fit the whole trajectory, as seen from the current viewing angle, into the canvas
+  function fit() {
+    if (!cur) return;
+    const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+    for (const f of frames) for (let i = 0; i < f.length; i += 3) {
+      const x = f[i], y = f[i + 1], z = f[i + 2];
+      const px = cy * x + sy * z, pz = -sy * x + cy * z, py = cp * y - sp * pz;
+      if (px < x0) x0 = px; if (px > x1) x1 = px; if (py < y0) y0 = py; if (py > y1) y1 = py;
+    }
+    const w = stage.clientWidth, h = stage.clientHeight || 300, pad = 0.9, top = 64, side = 24;
+    scale = Math.min((w - 2 * side) / (x1 - x0 + 2 * pad), (h - top - side) / (y1 - y0 + 2 * pad));
+    offX = -(x0 + x1) / 2; offY = -(y0 + y1) / 2; topPad = top - side;
+  }
+  let topPad = 40;
+
+  function frameAt(time) {
+    const ts = cur.t, n = ts.length;
+    if (time <= ts[0]) return [0, 0];
+    if (time >= ts[n - 1]) return [n - 2, 1];
+    const k = Math.min(n - 2, Math.floor((time - ts[0]) / cur.dt));
+    return [k, (time - ts[k]) / (ts[k + 1] - ts[k])];
+  }
+  const lerp = (a, b, u) => a + (b - a) * u;
+  function positionsAt(k, u) {
+    const a = frames[k], b = frames[k + 1], out = new Float32Array(a.length);
+    for (let i = 0; i < a.length; i++) out[i] = lerp(a[i], b[i], u);
+    return out;
+  }
+
+  function bondStyle(order, d, rsum) {
+    if (order >= 0.75 && d < 1.3 * rsum) {
+      if (order >= 2.5) return 'triple';
+      if (order >= 1.55) return 'double';
+      if (order >= 1.3) return 'aromatic';
+      return 'single';
+    }
+    if (order >= 0.3 && d < 1.55 * rsum) return 'partial';
+    return null;
+  }
+
+  // Bonds start and end at each sphere's edge, so they never paint over an atom face or its label
+  function stick(ctx, a, b, off, width, colA, colB, dash) {
+    const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
+    const ta = Math.min(a.r * 0.8, L * 0.45), tb = Math.min(b.r * 0.8, L * 0.45);
+    const ax = a.x + ux * ta + off[0], ay = a.y + uy * ta + off[1], bx = b.x - ux * tb + off[0], by = b.y - uy * tb + off[1];
+    const mx = (ax + bx) / 2, my = (ay + by) / 2;
+    ctx.setLineDash(dash || []);
+    ctx.lineCap = dash ? 'butt' : 'round';
+    ctx.strokeStyle = colors.stroke; ctx.lineWidth = width + 2;
+    if (!dash) { ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke(); }
+    ctx.lineWidth = width;
+    if (colB) {
+      ctx.strokeStyle = colA; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(mx, my); ctx.stroke();
+      ctx.strokeStyle = colB; ctx.beginPath(); ctx.moveTo(mx, my); ctx.lineTo(bx, by); ctx.stroke();
+    } else {
+      ctx.strokeStyle = colA; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
+    }
+    ctx.setLineDash([]);
+  }
+
+  function draw() {
+    if (!cur) return;
+    const ctx = stage.getContext('2d');
+    const w = stage.clientWidth, h = stage.clientHeight;
+    ctx.clearRect(0, 0, w, h);
+    const [k, u] = frameAt(t);
+    const p = positionsAt(k, u), syms = cur.symbols, n = syms.length;
+    const q = new Float32Array(n);
+    for (let i = 0; i < n; i++) q[i] = lerp(charges[k][i], charges[k + 1][i], u);
+    const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+    const P = [];
+    for (let i = 0; i < n; i++) {
+      const x = p[3 * i], y = p[3 * i + 1], z = p[3 * i + 2];
+      const x1 = cy * x + sy * z, z1 = -sy * x + cy * z;
+      const y2 = cp * y - sp * z1, z2 = sp * y + cp * z1;
+      const S = scale * zoom;
+      P.push({ i, x: w / 2 + (x1 + offX) * S, y: (h + topPad) / 2 - (y2 + offY) * S, z: z2, s: syms[i], ax: x, ay: y, az: z, r: RDRAW[syms[i]] * S });
+    }
+
+    // Bonds from Wiberg bond orders
+    const bonds = [], sumBO = new Float32Array(n), parent = Array.from({ length: n }, (_, i) => i);
+    const find = i => { while (parent[i] !== i) i = parent[i] = parent[parent[i]]; return i; };
+    cur.pairs.forEach(([a, b], idx) => {
+      const order = lerp(wbo[idx][k], wbo[idx][k + 1], u);
+      sumBO[a] += order; sumBO[b] += order;
+      const A = P[a], B = P[b];
+      const d = Math.hypot(A.ax - B.ax, A.ay - B.ay, A.az - B.az);
+      const style = bondStyle(order, d, RCOV[A.s] + RCOV[B.s]);
+      if (!style) return;
+      if (style !== 'partial') parent[find(a)] = find(b);
+      bonds.push({ kind: 'b', a: A, b: B, style, order, z: (A.z + B.z) / 2 - 0.01 });
+    });
+
+    // Charge clouds (behind everything)
+    if (optCloud.checked) {
+      for (const A of P) {
+        const qa = q[A.i], m = Math.min(1, Math.abs(qa) / 0.7);
+        if (Math.abs(qa) < 0.12) continue;
+        const R = A.r * (1.6 + 0.9 * m);
+        const col = qa < 0 ? colors.neg : colors.pos;
+        const g = ctx.createRadialGradient(A.x, A.y, A.r * 0.6, A.x, A.y, R);
+        g.addColorStop(0, rgba(col, 0.5 * m + 0.12));
+        g.addColorStop(1, rgba(col, 0));
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(A.x, A.y, R, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    const items = bonds.concat(P.map(A => ({ kind: 'a', a: A, z: A.z })));
+    items.sort((s1, s2) => s1.z - s2.z);
+    const bw = Math.max(2.4, scale * zoom * 0.11);
+    for (const it of items) {
+      if (it.kind === 'b') {
+        const { a, b, style } = it;
+        const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1;
+        const nx = -dy / L, ny = dx / L;
+        const gap = bw * 0.78;
+        const cA = colors[a.s], cB = colors[b.s];
+        if (style === 'single') stick(ctx, a, b, [0, 0], bw, cA, cB);
+        else if (style === 'double') {
+          stick(ctx, a, b, [nx * gap, ny * gap], bw * 0.62, cA, cB);
+          stick(ctx, a, b, [-nx * gap, -ny * gap], bw * 0.62, cA, cB);
+        } else if (style === 'aromatic') {
+          stick(ctx, a, b, [nx * gap, ny * gap], bw * 0.62, cA, cB);
+          stick(ctx, a, b, [-nx * gap, -ny * gap], bw * 0.55, cA, cB, [bw * 0.9, bw * 0.8]);
+        } else if (style === 'triple') {
+          stick(ctx, a, b, [0, 0], bw * 0.5, cA, cB);
+          stick(ctx, a, b, [nx * gap * 1.5, ny * gap * 1.5], bw * 0.5, cA, cB);
+          stick(ctx, a, b, [-nx * gap * 1.5, -ny * gap * 1.5], bw * 0.5, cA, cB);
+        } else {
+          stick(ctx, a, b, [0, 0], bw * 0.7, colors.partial, null, [bw * 1.1, bw * 0.9]);
+        }
+      } else {
+        const A = it.a, r = A.r;
+        const g = ctx.createRadialGradient(A.x - r * 0.35, A.y - r * 0.35, r * 0.1, A.x, A.y, r);
+        g.addColorStop(0, '#ffffff'); g.addColorStop(0.28, colors[A.s]); g.addColorStop(1, colors[A.s]);
+        ctx.fillStyle = g; ctx.strokeStyle = colors.stroke; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.arc(A.x, A.y, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        if (A.s !== 'C' && A.s !== 'H' && r >= 6) {
+          ctx.fillStyle = A.s === 'S' ? '#2a2206' : '#ffffff';
+          ctx.font = `600 ${Math.round(Math.min(14, Math.max(9, r * 1.05)))}px ${colors.mono}`;
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(A.s, A.x, A.y + 0.5);
+        }
+      }
+    }
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+
+    // Unpaired electrons: valence left over after the computed bond orders (radical systems only)
+    if (cur.radicals) {
+      for (const A of P) {
+        if (A.s === 'H') continue;
+        const free = VALENCE[A.s] - sumBO[A.i];
+        if (free < 0.2) continue;
+        let vx = 0, vy = 0;
+        for (const it of bonds) {
+          if (it.style === 'partial') continue;
+          const o = it.a === A ? it.b : it.b === A ? it.a : null;
+          if (o) { vx += o.x - A.x; vy += o.y - A.y; }
+        }
+        let L = Math.hypot(vx, vy);
+        if (L < 1e-3) { vx = 0; vy = -1; L = 1; }
+        const dx = -vx / L, dy = -vy / L, rr = A.r + 7;
+        ctx.fillStyle = rgba(colors.ink, Math.min(1, 0.25 + free));
+        ctx.beginPath(); ctx.arc(A.x + dx * rr, A.y + dy * rr, 3.2 + 1.2 * Math.min(1, free), 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    // Atom charge numbers
+    if (optQnum.checked) {
+      ctx.font = `500 11px ${colors.mono}`;
+      for (const A of P) {
+        const qa = q[A.i];
+        if (Math.abs(qa) < 0.2) continue;
+        ctx.fillStyle = qa < 0 ? colors.neg : colors.pos;
+        ctx.fillText(fmtQ(qa), A.x + A.r * 0.75, A.y + A.r + 11);
+      }
+    }
+
+    // Net charge on each molecule (connected fragment)
+    if (optFrag.checked) {
+      const groups = new Map();
+      for (const A of P) {
+        const root = find(A.i);
+        if (!groups.has(root)) groups.set(root, []);
+        groups.get(root).push(A);
+      }
+      ctx.font = `600 12px ${colors.mono}`;
+      for (const atoms of groups.values()) {
+        const Q = atoms.reduce((s, A) => s + q[A.i], 0);
+        if (Math.abs(Q) < 0.2) continue;
+        const top = Math.min(...atoms.map(A => A.y - A.r));
+        const cx = atoms.reduce((s, A) => s + A.x, 0) / atoms.length;
+        const label = fmtQ(Q) + ' e';
+        const tw = ctx.measureText(label).width, bh = 20, bx = Math.max(4, Math.min(w - tw - 20, cx - tw / 2 - 8)), by = Math.max(4, top - bh - 8);
+        const col = Q < 0 ? colors.neg : colors.pos;
+        ctx.fillStyle = colors.surface; ctx.strokeStyle = col; ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(bx, by, tw + 16, bh, 10); else ctx.rect(bx, by, tw + 16, bh);
+        ctx.fill(); ctx.stroke();
+        ctx.fillStyle = col; ctx.fillText(label, bx + 8, by + 14);
+      }
+    }
+
+    const e = lerp(cur.epot[k], cur.epot[k + 1], u), eb = lerp(cur.ebias[k], cur.ebias[k + 1], u);
+    const spin = cur.uhf ? 'doublet' : (cur.radicals ? 'singlet radical pair' : 'closed shell');
+    const tot = cur.charge ? (cur.charge < 0 ? MINUS : '+') + Math.abs(cur.charge) : '0';
+    hud.innerHTML = `<strong>${cur.title}</strong><br>t = ${t.toFixed(0)} fs · ΔE = ${e >= 0 ? '+' : MINUS}${Math.abs(e).toFixed(1)} kcal/mol` +
+      `<br>total charge ${tot} · ${spin}` +
+      (Math.max(...cur.ebias) > 0.01 ? `<br>spring ${eb.toFixed(1)} kcal/mol` : '');
+    scrub.value = String(Math.round(t));
+    drawSpark(k, u);
+  }
+
+  function drawSpark(k, u) {
+    const ctx = spark.getContext('2d'), w = spark.clientWidth, h = 56, pad = 6;
+    ctx.clearRect(0, 0, w, h);
+    const ts = cur.t, t0 = ts[0], t1 = ts[ts.length - 1];
+    const all = cur.epot.concat(cur.ebias);
+    let lo = Math.min(...all), hi = Math.max(...all);
+    if (hi - lo < 1) { hi += 0.5; lo -= 0.5; }
+    const X = v => pad + (v - t0) / (t1 - t0) * (w - 2 * pad);
+    const Y = v => h - pad - (v - lo) / (hi - lo) * (h - 2 * pad);
+    ctx.strokeStyle = colors.line; ctx.lineWidth = 1; ctx.setLineDash([]);
+    ctx.beginPath(); ctx.moveTo(pad, Y(0)); ctx.lineTo(w - pad, Y(0)); ctx.stroke();
+    const line = (arr, color, dash) => {
+      ctx.strokeStyle = color; ctx.lineWidth = 1.5; ctx.setLineDash(dash);
+      ctx.beginPath(); arr.forEach((v, j) => { const x = X(ts[j]), y = Y(v); j ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.stroke();
+    };
+    if (Math.max(...cur.ebias) > 0.01) line(cur.ebias, colors.forced, [4, 3]);
+    line(cur.epot, colors.accent, []);
+    ctx.setLineDash([]);
+    const x = X(t);
+    ctx.strokeStyle = colors.ink; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(x, 2); ctx.lineTo(x, h - 2); ctx.stroke();
+    ctx.fillStyle = colors.accent; ctx.beginPath(); ctx.arc(x, Y(lerp(cur.epot[k], cur.epot[k + 1], u)), 3, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = colors.muted; ctx.font = '11px ' + colors.mono;
+    ctx.fillText('E (kcal/mol)', pad + 2, 12);
+    const label = `${t1.toFixed(0)} fs`; ctx.fillText(label, w - pad - ctx.measureText(label).width, 12);
+  }
+
+  function rate() {
+    const v = speedSel.value;
+    return v === 'live' ? LIVE_FS_PER_S(cur.symbols.length) : Number(v);
+  }
+  function tick(now) {
+    if (playing && cur) {
+      if (!last) last = now;
+      const dt = Math.min(0.1, (now - last) / 1000);
+      last = now;
+      const end = cur.t[cur.t.length - 1];
+      if (now < holdUntil) { /* hold the last frame briefly before looping */ }
+      else if (t >= end) { t = cur.t[0]; }
+      else { t = Math.min(end, t + dt * rate()); if (t >= end) holdUntil = now + 1500; }
+      draw();
+    } else { last = 0; }
+    requestAnimationFrame(tick);
+  }
+
+  playBtn.addEventListener('click', () => { playing = !playing; playBtn.textContent = playing ? 'Pause' : 'Play'; last = 0; });
+  scrub.addEventListener('input', () => { t = Number(scrub.value); holdUntil = 0; draw(); });
+  speedSel.addEventListener('change', () => { last = 0; });
+  for (const el of [optCloud, optFrag, optQnum]) el.addEventListener('change', draw);
+  document.getElementById('zoom-in').addEventListener('click', () => { zoom = Math.min(4, zoom * 1.25); draw(); });
+  document.getElementById('zoom-out').addEventListener('click', () => { zoom = Math.max(0.4, zoom / 1.25); draw(); });
+  document.getElementById('zoom-fit').addEventListener('click', () => { zoom = 1; fit(); draw(); });
+
+  let drag = null;
+  stage.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY }; stage.setPointerCapture(e.pointerId); });
+  stage.addEventListener('pointermove', e => {
+    if (!drag) return;
+    yaw += (e.clientX - drag.x) * 0.01; pitch += (e.clientY - drag.y) * 0.01;
+    pitch = Math.max(-1.5, Math.min(1.5, pitch));
+    drag = { x: e.clientX, y: e.clientY }; draw();
+  });
+  const endDrag = () => { if (drag) { drag = null; fit(); draw(); } };
+  stage.addEventListener('pointerup', endDrag); stage.addEventListener('pointercancel', endDrag);
+
+  window.addEventListener('resize', resize);
+  const mq = window.matchMedia('(prefers-color-scheme: dark)');
+  const recolor = () => { readColors(); draw(); };
+  if (mq.addEventListener) mq.addEventListener('change', recolor);
+  new MutationObserver(recolor).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+  readColors();
+  playBtn.textContent = playing ? 'Pause' : 'Play';
+  fetch('trajectories.json').then(r => r.json()).then(d => {
+    data = d;
+    for (const tr of data) {
+      const li = document.createElement('li');
+      const b = document.createElement('button');
+      b.type = 'button'; b.dataset.id = tr.id; b.setAttribute('aria-pressed', 'false');
+      const nm = document.createElement('span'); nm.className = 'name'; nm.textContent = tr.title;
+      const pill = document.createElement('span'); pill.className = 'pill ' + tr.label.replace(/\s+/g, '-'); pill.textContent = tr.label;
+      b.append(nm, pill);
+      b.addEventListener('click', () => { zoom = 1; select(tr.id); holdUntil = 0; });
+      li.append(b); list.append(li);
+    }
+    resize();
+    select(data[0].id);
+    requestAnimationFrame(tick);
+  }).catch(() => {
+    detail.innerHTML = '<p class="cond">The trajectory file could not be loaded.</p>';
+  });
+})();
+</script>

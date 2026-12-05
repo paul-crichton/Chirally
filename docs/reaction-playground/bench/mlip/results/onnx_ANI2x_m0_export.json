@@ -1,0 +1,56 @@
+{
+ "model": "ANI2x",
+ "member": 0,
+ "symbols": [
+  "H",
+  "C",
+  "N",
+  "O",
+  "S",
+  "F",
+  "Cl"
+ ],
+ "checks": [
+  {
+   "system": "sn2_complex",
+   "N": 7,
+   "dE_eV": -0.0011012890499841888,
+   "max_dF": 1.1444091796875e-05
+  },
+  {
+   "system": "DA_pair",
+   "N": 16,
+   "dE_eV": -0.0004940207518302486,
+   "max_dF": 3.384426236152649e-06
+  },
+  {
+   "system": "michael_w5",
+   "N": 32,
+   "dE_eV": 0.003004821603099117,
+   "max_dF": 6.3925981521606445e-06
+  },
+  {
+   "system": "michael_w14",
+   "N": 59,
+   "dE_eV": -0.00908825555961812,
+   "max_dF": 8.58306884765625e-06
+  }
+ ],
+ "self_energies_eV": {
+  "H": -16.268555008791196,
+  "C": -1036.4637483080887,
+  "N": -1488.7884790567998,
+  "O": -2046.053263166084,
+  "S": -10834.423365433231,
+  "F": -2715.791098911207,
+  "Cl": -12521.814148667225
+ },
+ "export": {
+  "make_fx_s": 2.76,
+  "fx_vs_eager_dE": 0.0,
+  "fx_vs_eager_dF": 0.0,
+  "export_s": 8.28,
+  "onnx_file": "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/mlip/onnx/ani2x_m0_dense_ef.onnx",
+  "onnx_MB": 7.45
+ }
+}

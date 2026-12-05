@@ -1,0 +1,3541 @@
+{
+ "ANI1xnr|diels_alder_30kcal": {
+  "engine": "ANI1xnr (ensemble of 8)",
+  "n": 3,
+  "seeds": [
+   21,
+   22,
+   23
+  ],
+  "first_events": [
+   {},
+   {},
+   {}
+  ],
+  "final_true": [
+   [],
+   [],
+   []
+  ],
+  "stop": [
+   "fragments separated",
+   "fragments separated",
+   "fragments separated"
+  ],
+  "t_end": [
+   370.0,
+   370.0,
+   365.0
+  ],
+  "min_d": [
+   1.045,
+   1.008,
+   1.011
+  ],
+  "drift": [
+   0.0005,
+   0.0028,
+   0.0027
+  ],
+  "maxdev": [
+   0.0012,
+   0.0038,
+   0.0057
+  ],
+  "n_blowup": 0,
+  "wall_s": [
+   8.32,
+   8.75,
+   8.44
+  ],
+  "ms_per_step": 11.48,
+  "steer": null,
+  "qB": [
+   null,
+   null,
+   null
+  ],
+  "final_dist": [
+   {
+    "r1": 12.401,
+    "r2": 12.014,
+    "C2_C3": 1.476
+   },
+   {
+    "r1": 12.398,
+    "r2": 12.005,
+    "C2_C3": 1.465
+   },
+   {
+    "r1": 12.069,
+    "r2": 12.005,
+    "C2_C3": 1.512
+   }
+  ]
+ },
+ "ANI2x|diels_alder_30kcal": {
+  "engine": "ANI2x (ensemble of 8)",
+  "n": 3,
+  "seeds": [
+   21,
+   22,
+   23
+  ],
+  "first_events": [
+   {},
+   {},
+   {}
+  ],
+  "final_true": [
+   [],
+   [],
+   []
+  ],
+  "stop": [
+   "fragments separated",
+   "fragments separated",
+   "fragments separated"
+  ],
+  "t_end": [
+   370.0,
+   405.0,
+   515.0
+  ],
+  "min_d": [
+   1.049,
+   1.01,
+   1.006
+  ],
+  "drift": [
+   0.0009,
+   0.0008,
+   0.002
+  ],
+  "maxdev": [
+   0.0013,
+   0.004,
+   0.0054
+  ],
+  "n_blowup": 0,
+  "wall_s": [
+   9.57,
+   10.64,
+   13.62
+  ],
+  "ms_per_step": 12.97,
+  "steer": null,
+  "qB": [
+   null,
+   null,
+   null
+  ],
+  "final_dist": [
+   {
+    "r1": 12.065,
+    "r2": 12.004,
+    "C2_C3": 1.464
+   },
+   {
+    "r1": 13.19,
+    "r2": 12.003,
+    "C2_C3": 1.469
+   },
+   {
+    "r1": 14.349,
+    "r2": 12.01,
+    "C2_C3": 1.429
+   }
+  ]
+ },
+ "MACE-OFF23_small|diels_alder_30kcal": {
+  "engine": "MACE-OFF23-small (float32)",
+  "n": 3,
+  "seeds": [
+   21,
+   22,
+   23
+  ],
+  "first_events": [
+   {},
+   {},
+   {}
+  ],
+  "final_true": [
+   [],
+   [],
+   []
+  ],
+  "stop": [
+   "fragments separated",
+   "fragments separated",
+   "fragments separated"
+  ],
+  "t_end": [
+   385.0,
+   395.0,
+   395.0
+  ],
+  "min_d": [
+   1.042,
+   1.0,
+   0.996
+  ],
+  "drift": [
+   0.0007,
+   0.0018,
+   0.0045
+  ],
+  "maxdev": [
+   0.0015,
+   0.0051,
+   0.006
+  ],
+  "n_blowup": 0,
+  "wall_s": [
+   29.34,
+   30.58,
+   28.94
+  ],
+  "ms_per_step": 37.42,
+  "steer": null,
+  "qB": [
+   null,
+   null,
+   null
+  ],
+  "final_dist": [
+   {
+    "r1": 13.236,
+    "r2": 12.001,
+    "C2_C3": 1.474
+   },
+   {
+    "r1": 12.875,
+    "r2": 12.013,
+    "C2_C3": 1.477
+   },
+   {
+    "r1": 12.287,
+    "r2": 12.001,
+    "C2_C3": 1.512
+   }
+  ]
+ },
+ "MACE-OFF24_medium|diels_alder_30kcal": {
+  "engine": "MACE-OFF24-medium (float32)",
+  "n": 3,
+  "seeds": [
+   21,
+   22,
+   23
+  ],
+  "first_events": [
+   {},
+   {},
+   {}
+  ],
+  "final_true": [
+   [],
+   [],
+   []
+  ],
+  "stop": [
+   "fragments separated",
+   "fragments separated",
+   "fragments separated"
+  ],
+  "t_end": [
+   360.0,
+   415.0,
+   385.0
+  ],
+  "min_d": [
+   1.042,
+   1.002,
+   1.004
+  ],
+  "drift": [
+   0.0004,
+   0.0012,
+   0.0041
+  ],
+  "maxdev": [
+   0.0014,
+   0.0047,
+   0.0058
+  ],
+  "n_blowup": 0,
+  "wall_s": [
+   99.66,
+   104.19,
+   90.83
+  ],
+  "ms_per_step": 126.54,
+  "steer": null,
+  "qB": [
+   null,
+   null,
+   null
+  ],
+  "final_dist": [
+   {
+    "r1": 12.001,
+    "r2": 12.16,
+    "C2_C3": 1.481
+   },
+   {
+    "r1": 14.231,
+    "r2": 12.008,
+    "C2_C3": 1.478
+   },
+   {
+    "r1": 12.649,
+    "r2": 12.014,
+    "C2_C3": 1.48
+   }
+  ]
+ },
+ "aimnet2|diels_alder_30kcal": {
+  "engine": "AIMNet2 (wB97M-D3, member 0)",
+  "n": 3,
+  "seeds": [
+   21,
+   22,
+   23
+  ],
+  "first_events": [
+   {},
+   {},
+   {}
+  ],
+  "final_true": [
+   [],
+   [],
+   []
+  ],
+  "stop": [
+   "fragments separated",
+   "fragments separated",
+   "fragments separated"
+  ],
+  "t_end": [
+   430.0,
+   440.0,
+   435.0
+  ],
+  "min_d": [
+   1.029,
+   0.999,
+   1.001
+  ],
+  "drift": [
+   0.0014,
+   0.0019,
+   0.0035
+  ],
+  "maxdev": [
+   0.0016,
+   0.0049,
+   0.0059
+  ],
+  "n_blowup": 0,
+  "wall_s": [
+   13.4,
+   12.77,
+   13.76
+  ],
+  "ms_per_step": 15.18,
+  "steer": null,
+  "qB": [
+   [
+    -0.013,
+    -0.015
+   ],
+   [
+    -0.013,
+    -0.012
+   ],
+   [
+    -0.013,
+    -0.013
+   ]
+  ],
+  "final_dist": [
+   {
+    "r1": 13.022,
+    "r2": 12.0,
+    "C2_C3": 1.472
+   },
+   {
+    "r1": 12.481,
+    "r2": 12.008,
+    "C2_C3": 1.458
+   },
+   {
+    "r1": 12.642,
+    "r2": 12.002,
+    "C2_C3": 1.529
+   }
+  ]
+ },
+ "aimnet2-rxn|diels_alder_30kcal": {
+  "engine": "AIMNet2-rxn (member 0)",
+  "n": 3,
+  "seeds": [
+   21,
+   22,
+   23
+  ],
+  "first_events": [
+   {},
+   {},
+   {}
+  ],
+  "final_true": [
+   [],
+   [],
+   []
+  ],
+  "stop": [
+   "fragments separated",
+   "fragments separated",
+   "fragments separated"
+  ],
+  "t_end": [
+   410.0,
+   435.0,
+   390.0
+  ],
+  "min_d": [
+   1.035,
+   1.002,
+   0.994
+  ],
+  "drift": [
+   0.0012,
+   0.0027,
+   0.0049
+  ],
+  "maxdev": [
+   0.0014,
+   0.0047,
+   0.0058
+  ],
+  "n_blowup": 0,
+  "wall_s": [
+   12.51,
+   12.19,
+   11.32
+  ],
+  "ms_per_step": 14.49,
+  "steer": null,
+  "qB": [
+   [
+    0.003,
+    0.003
+   ],
+   [
+    0.003,
+    0.005
+   ],
+   [
+    0.003,
+    0.003
+   ]
+  ],
+  "final_dist": [
+   {
+    "r1": 13.718,
+    "r2": 12.007,
+    "C2_C3": 1.519
+   },
+   {
+    "r1": 12.006,
+    "r2": 12.808,
+    "C2_C3": 1.523
+   },
+   {
+    "r1": 12.166,
+    "r2": 12.01,
+    "C2_C3": 1.474
+   }
+  ]
+ },
+ "ANI1xnr|diels_alder_60kcal": {
+  "engine": "ANI1xnr (ensemble of 8)",
+  "n": 3,
+  "seeds": [
+   21,
+   22,
+   23
+  ],
+  "first_events": [
+   {},
+   {},
+   {}
+  ],
+  "final_true": [
+   [],
+   [],
+   []
+  ],
+  "stop": [
+   "fragments separated",
+   "fragments separated",
+   "fragments separated"
+  ],
+  "t_end": [
+   310.0,
+   295.0,
+   300.0
+  ],
+  "min_d": [
+   1.046,
+   1.008,
+   1.012
+  ],
+  "drift": [
+   0.0006,
+   0.0029,
+   0.0014
+  ],
+  "maxdev": [
+   0.001,
+   0.0038,
+   0.0057
+  ],
+  "n_blowup": 0,
+  "wall_s": [
+   7.75,
+   7.11,
+   7.34
+  ],
+  "ms_per_step": 12.17,
+  "steer": null,
+  "qB": [
+   null,
+   null,
+   null
+  ],
+  "final_dist": [
+   {
+    "r1": 12.002,
+    "r2": 13.762,
+    "C2_C3": 1.554
+   },
+   {
+    "r1": 12.018,
+    "r2": 12.303,
+    "C2_C3": 1.476
+   },
+   {
+    "r1": 12.923,
+    "r2": 12.014,
+    "C2_C3": 1.474
+   }
+  ]
+ },
+ "ANI2x|diels_alder_60kcal": {
+  "engine": "ANI2x (ensemble of 8)",
+  "n": 3,
+  "seeds": [
+   21,
+   22,
+   23
+  ],
+  "first_events": [
+   {},
+   {},
+   {}
+  ],
+  "final_true": [
+   [],
+   [],
+   []
+  ],
+  "stop": [
+   "fragments separated",
+   "fragments separated",
+   "fragments separated"
+  ],
+  "t_end": [
+   320.0,
+   290.0,
+   305.0
+  ],
+  "min_d": [
+   1.045,
+   1.007,
+   1.006
+  ],
+  "drift": [
+   0.0004,
+   0.0011,
+   0.0036
+  ],
+  "maxdev": [
+   0.0013,
+   0.0043,
+   0.0051
+  ],
+  "n_blowup": 0,
+  "wall_s": [
+   8.23,
+   7.01,
+   7.48
+  ],
+  "ms_per_step": 12.27,
+  "steer": null,
+  "qB": [
+   null,
+   null,
+   null
+  ],
+  "final_dist": [
+   {
+    "r1": 13.259,
+    "r2": 12.019,
+    "C2_C3": 1.481
+   },
+   {
+    "r1": 12.308,
+    "r2": 12.016,
+    "C2_C3": 1.463
+   },
+   {
+    "r1": 13.043,
+    "r2": 12.011,
+    "C2_C3": 1.468
+   }
+  ]
+ },
+ "EGRET_1T|diels_alder_60kcal": {
+  "engine": "Egret-1t (float32)",
+  "n": 2,
+  "seeds": [
+   21,
+   22
+  ],
+  "first_events": [
+   {
+    "first C-C bond (r1 or r2 < 1.65)": 153.0,
+    "cyclohexene (both C-C < 1.65)": 157.5
+   },
+   {}
+  ],
+  "final_true": [
+   [
+    "first C-C bond (r1 or r2 < 1.65)",
+    "cyclohexene (both C-C < 1.65)"
+   ],
+   []
+  ],
+  "stop": [
+   "tmax",
+   "fragments separated"
+  ],
+  "t_end": [
+   1000.0,
+   220.0
+  ],
+  "min_d": [
+   0.935,
+   0.677
+  ],
+  "drift": [
+   -0.0092,
+   5368503.5142
+  ],
+  "maxdev": [
+   0.0168,
+   5368503.6867
+  ],
+  "n_blowup": 1,
+  "wall_s": [
+   1042.03,
+   218.99
+  ],
+  "ms_per_step": 503.69,
+  "steer": null,
+  "qB": [
+   null,
+   null
+  ],
+  "final_dist": [
+   {
+    "r1": 1.558,
+    "r2": 1.517,
+    "C2_C3": 1.318
+   },
+   {
+    "r1": 12.131,
+    "r2": 419.987,
+    "C2_C3": 1.756
+   }
+  ]
+ },
+ "MACE-OFF23_small|diels_alder_60kcal": {
+  "engine": "MACE-OFF23-small (float32)",
+  "n": 3,
+  "seeds": [
+   21,
+   22,
+   23
+  ],
+  "first_events": [
+   {
+    "first C-C bond (r1 or r2 < 1.65)": 119.5,
+    "cyclohexene (both C-C < 1.65)": 146.5
+   },
+   {},
+   {}
+  ],
+  "final_true": [
+   [
+    "first C-C bond (r1 or r2 < 1.65)",
+    "cyclohexene (both C-C < 1.65)"
+   ],
+   [],
+   []
+  ],
+  "stop": [
+   "tmax",
+   "fragments separated",
+   "fragments separated"
+  ],
+  "t_end": [
+   1000.0,
+   335.0,
+   320.0
+  ],
+  "min_d": [
+   0.955,
+   0.999,
+   0.995
+  ],
+  "drift": [
+   -0.0023,
+   0.0015,
+   0.0012
+  ],
+  "maxdev": [
+   0.009,
+   0.0045,
+   0.006
+  ],
+  "n_blowup": 0,
+  "wall_s": [
+   80.09,
+   25.28,
+   23.64
+  ],
+  "ms_per_step": 38.06,
+  "steer": null,
+  "qB": [
+   null,
+   null,
+   null
+  ],
+  "final_dist": [
+   {
+    "r1": 1.531,
+    "r2": 1.628,
+    "C2_C3": 1.355
+   },
+   {
+    "r1": 13.821,
+    "r2": 12.01,
+    "C2_C3": 1.424
+   },
+   {
+    "r1": 12.879,
+    "r2": 12.024,
+    "C2_C3": 1.469
+   }
+  ]
+ },
+ "MACE-OFF24_medium|diels_alder_60kcal": {
+  "engine": "MACE-OFF24-medium (float32)",
+  "n": 3,
+  "seeds": [
+   21,
+   22,
+   23
+  ],
+  "first_events": [
+   {},
+   {},
+   {}
+  ],
+  "final_true": [
+   [],
+   [],
+   []
+  ],
+  "stop": [
+   "fragments separated",
+   "fragments separated",
+   "fragments separated"
+  ],
+  "t_end": [
+   280.0,
+   280.0,
+   290.0
+  ],
+  "min_d": [
+   1.041,
+   1.001,
+   1.004
+  ],
+  "drift": [
+   0.0009,
+   0.0047,
+   0.0023
+  ],
+  "maxdev": [
+   0.0014,
+   0.0047,
+   0.0055
+  ],
+  "n_blowup": 0,
+  "wall_s": [
+   67.12,
+   67.25,
+   70.15
+  ],
+  "ms_per_step": 118.98,
+  "steer": null,
+  "qB": [
+   null,
+   null,
+   null
+  ],
+  "final_dist": [
+   {
+    "r1": 12.352,
+    "r2": 12.004,
+    "C2_C3": 1.48
+   },
+   {
+    "r1": 13.292,
+    "r2": 12.004,
+    "C2_C3": 1.54
+   },
+   {
+    "r1": 12.583,
+    "r2": 12.006,
+    "C2_C3": 1.492
+   }
+  ]
+ },
+ "aimnet2|diels_alder_60kcal": {
+  "engine": "AIMNet2 (wB97M-D3, member 0)",
+  "n": 3,
+  "seeds": [
+   21,
+   22,
+   23
+  ],
+  "first_events": [
+   {
+    "first C-C bond (r1 or r2 < 1.65)": 113.5,
+    "cyclohexene (both C-C < 1.65)": 121.5
+   },
+   {
+    "first C-C bond (r1 or r2 < 1.65)": 120.0,
+    "cyclohexene (both C-C < 1.65)": 124.5
+   },
+   {}
+  ],
+  "final_true": [
+   [
+    "first C-C bond (r1 or r2 < 1.65)"
+   ],
+   [
+    "first C-C bond (r1 or r2 < 1.65)",
+    "cyclohexene (both C-C < 1.65)"
+   ],
+   []
+  ],
+  "stop": [
+   "tmax",
+   "tmax",
+   "fragments separated"
+  ],
+  "t_end": [
+   1000.0,
+   1000.0,
+   330.0
+  ],
+  "min_d": [
+   0.964,
+   0.966,
+   1.008
+  ],
+  "drift": [
+   -0.0037,
+   0.001,
+   0.0022
+  ],
+  "maxdev": [
+   0.0105,
+   0.0064,
+   0.0051
+  ],
+  "n_blowup": 0,
+  "wall_s": [
+   32.09,
+   31.05,
+   9.44
+  ],
+  "ms_per_step": 15.26,
+  "steer": null,
+  "qB": [
+   [
+    -0.013,
+    0.033
+   ],
+   [
+    -0.013,
+    0.035
+   ],
+   [
+    -0.013,
+    -0.006
+   ]
+  ],
+  "final_dist": [
+   {
+    "r1": 1.509,
+    "r2": 1.704,
+    "C2_C3": 1.302
+   },
+   {
+    "r1": 1.608,
+    "r2": 1.522,
+    "C2_C3": 1.372
+   },
+   {
+    "r1": 12.01,
+    "r2": 12.014,
+    "C2_C3": 1.468
+   }
+  ]
+ },
+ "aimnet2-rxn|diels_alder_60kcal": {
+  "engine": "AIMNet2-rxn (member 0)",
+  "n": 3,
+  "seeds": [
+   21,
+   22,
+   23
+  ],
+  "first_events": [
+   {
+    "first C-C bond (r1 or r2 < 1.65)": 114.5,
+    "cyclohexene (both C-C < 1.65)": 119.0
+   },
+   {
+    "first C-C bond (r1 or r2 < 1.65)": 119.5,
+    "cyclohexene (both C-C < 1.65)": 123.0
+   },
+   {}
+  ],
+  "final_true": [
+   [
+    "first C-C bond (r1 or r2 < 1.65)"
+   ],
+   [
+    "first C-C bond (r1 or r2 < 1.65)"
+   ],
+   []
+  ],
+  "stop": [
+   "tmax",
+   "tmax",
+   "fragments separated"
+  ],
+  "t_end": [
+   1000.0,
+   1000.0,
+   315.0
+  ],
+  "min_d": [
+   0.979,
+   0.933,
+   1.006
+  ],
+  "drift": [
+   -0.004,
+   -0.0035,
+   0.0012
+  ],
+  "maxdev": [
+   0.0083,
+   0.0118,
+   0.0054
+  ],
+  "n_blowup": 0,
+  "wall_s": [
+   29.57,
+   29.6,
+   8.99
+  ],
+  "ms_per_step": 14.6,
+  "steer": null,
+  "qB": [
+   [
+    0.003,
+    0.012
+   ],
+   [
+    0.003,
+    0.039
+   ],
+   [
+    0.003,
+    0.006
+   ]
+  ],
+  "final_dist": [
+   {
+    "r1": 1.657,
+    "r2": 1.641,
+    "C2_C3": 1.264
+   },
+   {
+    "r1": 1.663,
+    "r2": 1.443,
+    "C2_C3": 1.409
+   },
+   {
+    "r1": 13.013,
+    "r2": 12.009,
+    "C2_C3": 1.463
+   }
+  ]
+ },
+ "ANI1xnr|diels_alder_steered": {
+  "engine": "ANI1xnr (ensemble of 8)",
+  "n": 3,
+  "seeds": [
+   21,
+   22,
+   23
+  ],
+  "first_events": [
+   {
+    "first C-C bond (r1 or r2 < 1.65)": 421.0,
+    "cyclohexene (both C-C < 1.65)": 530.0
+   },
+   {
+    "first C-C bond (r1 or r2 < 1.65)": 416.0,
+    "cyclohexene (both C-C < 1.65)": 454.5
+   },
+   {
+    "first C-C bond (r1 or r2 < 1.65)": 453.0,
+    "cyclohexene (both C-C < 1.65)": 456.5
+   }
+  ],
+  "final_true": [
+   [
+    "first C-C bond (r1 or r2 < 1.65)",
+    "cyclohexene (both C-C < 1.65)"
+   ],
+   [
+    "first C-C bond (r1 or r2 < 1.65)",
+    "cyclohexene (both C-C < 1.65)"
+   ],
+   [
+    "first C-C bond (r1 or r2 < 1.65)",
+    "cyclohexene (both C-C < 1.65)"
+   ]
+  ],
+  "stop": [
+   "tmax",
+   "tmax",
+   "tmax"
+  ],
+  "t_end": [
+   1000.0,
+   1000.0,
+   1000.0
+  ],
+  "min_d": [
+   1.031,
+   1.008,
+   1.003
+  ],
+  "drift": [
+   null,
+   null,
+   null
+  ],
+  "maxdev": [
+   null,
+   null,
+   null
+  ],
+  "n_blowup": 0,
+  "wall_s": [
+   24.7,
+   23.56,
+   24.57
+  ],
+  "ms_per_step": 12.13,
+  "steer": {
+   "epot_max_rel_kcal": [
+    36.19,
+    37.81,
+    42.16
+   ],
+   "epot_max_rel_smoothed_kcal": [
+    32.4,
+    34.23,
+    38.65
+   ],
+   "epot_end_of_pull_rel_kcal": [
+    -4.75,
+    -9.16,
+    -6.73
+   ],
+   "epot_final_rel_kcal": [
+    -5.26,
+    -3.34,
+    -2.9
+   ]
+  },
+  "qB": [
+   null,
+   null,
+   null
+  ],
+  "final_dist": [
+   {
+    "r1": 1.528,
+    "r2": 1.502,
+    "C2_C3": 1.325
+   },
+   {
+    "r1": 1.486,
+    "r2": 1.59,
+    "C2_C3": 1.341
+   },
+   {
+    "r1": 1.588,
+    "r2": 1.607,
+    "C2_C3": 1.337
+   }
+  ]
+ },
+ "ANI2x|diels_alder_steered": {
+  "engine": "ANI2x (ensemble of 8)",
+  "n": 3,
+  "seeds": [
+   21,
+   22,
+   23
+  ],
+  "first_events": [
+   {
+    "first C-C bond (r1 or r2 < 1.65)": 467.0,
+    "cyclohexene (both C-C < 1.65)": 559.5
+   },
+   {
+    "first C-C bond (r1 or r2 < 1.65)": 442.5
+   },
+   {
+    "first C-C bond (r1 or r2 < 1.65)": 464.0,
+    "cyclohexene (both C-C < 1.65)": 744.0
+   }
+  ],
+  "final_true": [
+   [
+    "first C-C bond (r1 or r2 < 1.65)",
+    "cyclohexene (both C-C < 1.65)"
+   ],
+   [
+    "first C-C bond (r1 or r2 < 1.65)",
+    "cyclohexene (both C-C < 1.65)"
+   ],
+   [
+    "first C-C bond (r1 or r2 < 1.65)",
+    "cyclohexene (both C-C < 1.65)"
+   ]
+  ],
+  "stop": [
+   "tmax",
+   "tmax",
+   "tmax"
+  ],
+  "t_end": [
+   1000.0,
+   1000.0,
+   1000.0
+  ],
+  "min_d": [
+   0.951,
+   0.948,
+   0.907
+  ],
+  "drift": [
+   null,
+   null,
+   null
+  ],
+  "maxdev": [
+   null,
+   null,
+   null
+  ],
+  "n_blowup": 0,
+  "wall_s": [
+   26.12,
+   26.15,
+   26.19
+  ],
+  "ms_per_step": 13.07,
+  "steer": {
+   "epot_max_rel_kcal": [
+    48.53,
+    46.36,
+    54.98
+   ],
+   "epot_max_rel_smoothed_kcal": [
+    43.27,
+    42.64,
+    48.77
+   ],
+   "epot_end_of_pull_rel_kcal": [
+    -3.35,
+    -14.12,
+    17.01
+   ],
+   "epot_final_rel_kcal": [
+    -5.05,
+    12.59,
+    10.98
+   ]
+  },
+  "qB": [
+   null,
+   null,
+   null
+  ],
+  "final_dist": [
+   {
+    "r1": 1.532,
+    "r2": 1.554,
+    "C2_C3": 1.27
+   },
+   {
+    "r1": 1.537,
+    "r2": 1.535,
+    "C2_C3": 1.267
+   },
+   {
+    "r1": 1.482,
+    "r2": 1.562,
+    "C2_C3": 1.322
+   }
+  ]
+ },
+ "EGRET_1|diels_alder_steered": {
+  "engine": "Egret-1 (float32)",
+  "n": 1,
+  "seeds": [
+   21
+  ],
+  "first_events": [
+   {
+    "first C-C bond (r1 or r2 < 1.65)": 511.5,
+    "cyclohexene (both C-C < 1.65)": 515.5
+   }
+  ],
+  "final_true": [
+   [
+    "first C-C bond (r1 or r2 < 1.65)"
+   ]
+  ],
+  "stop": [
+   "tmax"
+  ],
+  "t_end": [
+   1000.0
+  ],
+  "min_d": [
+   0.947
+  ],
+  "drift": [
+   null
+  ],
+  "maxdev": [
+   null
+  ],
+  "n_blowup": 0,
+  "wall_s": [
+   1043.32
+  ],
+  "ms_per_step": 521.4,
+  "steer": {
+   "epot_max_rel_kcal": [
+    53.53
+   ],
+   "epot_max_rel_smoothed_kcal": [
+    47.86
+   ],
+   "epot_end_of_pull_rel_kcal": [
+    -1.56
+   ],
+   "epot_final_rel_kcal": [
+    5.8
+   ]
+  },
+  "qB": [
+   null
+  ],
+  "final_dist": [
+   {
+    "r1": 1.583,
+    "r2": 1.765,
+    "C2_C3": 1.31
+   }
+  ]
+ },
+ "EGRET_1T|diels_alder_steered": {
+  "engine": "Egret-1t (float32)",
+  "n": 3,
+  "seeds": [
+   21,
+   22,
+   23
+  ],
+  "first_events": [
+   {
+    "first C-C bond (r1 or r2 < 1.65)": 430.0,
+    "cyclohexene (both C-C < 1.65)": 431.5
+   },
+   {
+    "first C-C bond (r1 or r2 < 1.65)": 420.0,
+    "cyclohexene (both C-C < 1.65)": 427.5
+   },
+   {
+    "first C-C bond (r1 or r2 < 1.65)": 430.0,
+    "cyclohexene (both C-C < 1.65)": 470.5
+   }
+  ],
+  "final_true": [
+   [
+    "first C-C bond (r1 or r2 < 1.65)",
+    "cyclohexene (both C-C < 1.65)"
+   ],
+   [
+    "first C-C bond (r1 or r2 < 1.65)",
+    "cyclohexene (both C-C < 1.65)"
+   ],
+   [
+    "first C-C bond (r1 or r2 < 1.65)",
+    "cyclohexene (both C-C < 1.65)"
+   ]
+  ],
+  "stop": [
+   "tmax",
+   "tmax",
+   "tmax"
+  ],
+  "t_end": [
+   1000.0,
+   1000.0,
+   1000.0
+  ],
+  "min_d": [
+   1.001,
+   1.0,
+   0.983
+  ],
+  "drift": [
+   null,
+   null,
+   null
+  ],
+  "maxdev": [
+   null,
+   null,
+   null
+  ],
+  "n_blowup": 0,
+  "wall_s": [
+   1059.07,
+   982.54,
+   851.32
+  ],
+  "ms_per_step": 481.91,
+  "steer": {
+   "epot_max_rel_kcal": [
+    35.41,
+    35.36,
+    42.08
+   ],
+   "epot_max_rel_smoothed_kcal": [
+    32.58,
+    33.87,
+    40.28
+   ],
+   "epot_end_of_pull_rel_kcal": [
+    -24.34,
+    -12.18,
+    -5.85
+   ],
+   "epot_final_rel_kcal": [
+    -13.29,
+    -20.32,
+    -0.92
+   ]
+  },
+  "qB": [
+   null,
+   null,
+   null
+  ],
+  "final_dist": [
+   {
+    "r1": 1.633,
+    "r2": 1.536,
+    "C2_C3": 1.341
+   },
+   {
+    "r1": 1.601,
+    "r2": 1.523,
+    "C2_C3": 1.23
+   },
+   {
+    "r1": 1.614,
+    "r2": 1.455,
+    "C2_C3": 1.301
+   }
+  ]
+ },
+ "MACE-OFF23_small|diels_alder_steered": {
+  "engine": "MACE-OFF23-small (float32)",
+  "n": 3,
+  "seeds": [
+   21,
+   22,
+   23
+  ],
+  "first_events": [
+   {
+    "first C-C bond (r1 or r2 < 1.65)": 474.0,
+    "cyclohexene (both C-C < 1.65)": 522.0
+   },
+   {
+    "first C-C bond (r1 or r2 < 1.65)": 527.0,
+    "cyclohexene (both C-C < 1.65)": 528.0
+   },
+   {
+    "first C-C bond (r1 or r2 < 1.65)": 484.0,
+    "cyclohexene (both C-C < 1.65)": 725.5
+   }
+  ],
+  "final_true": [
+   [
+    "first C-C bond (r1 or r2 < 1.65)",
+    "cyclohexene (both C-C < 1.65)"
+   ],
+   [
+    "first C-C bond (r1 or r2 < 1.65)",
+    "cyclohexene (both C-C < 1.65)"
+   ],
+   [
+    "first C-C bond (r1 or r2 < 1.65)",
+    "cyclohexene (both C-C < 1.65)"
+   ]
+  ],
+  "stop": [
+   "tmax",
+   "tmax",
+   "tmax"
+  ],
+  "t_end": [
+   1000.0,
+   1000.0,
+   1000.0
+  ],
+  "min_d": [
+   0.983,
+   0.951,
+   0.948
+  ],
+  "drift": [
+   null,
+   null,
+   null
+  ],
+  "maxdev": [
+   null,
+   null,
+   null
+  ],
+  "n_blowup": 0,
+  "wall_s": [
+   80.39,
+   79.82,
+   80.22
+  ],
+  "ms_per_step": 40.05,
+  "steer": {
+   "epot_max_rel_kcal": [
+    40.5,
+    42.96,
+    48.93
+   ],
+   "epot_max_rel_smoothed_kcal": [
+    38.67,
+    41.33,
+    45.68
+   ],
+   "epot_end_of_pull_rel_kcal": [
+    -1.86,
+    -8.21,
+    -1.15
+   ],
+   "epot_final_rel_kcal": [
+    -7.4,
+    11.57,
+    12.62
+   ]
+  },
+  "qB": [
+   null,
+   null,
+   null
+  ],
+  "final_dist": [
+   {
+    "r1": 1.502,
+    "r2": 1.559,
+    "C2_C3": 1.326
+   },
+   {
+    "r1": 1.449,
+    "r2": 1.496,
+    "C2_C3": 1.252
+   },
+   {
+    "r1": 1.485,
+    "r2": 1.649,
+    "C2_C3": 1.373
+   }
+  ]
+ },
+ "MACE-OFF24_medium|diels_alder_steered": {
+  "engine": "MACE-OFF24-medium (float32)",
+  "n": 3,
+  "seeds": [
+   21,
+   22,
+   23
+  ],
+  "first_events": [
+   {
+    "first C-C bond (r1 or r2 < 1.65)": 514.5,
+    "cyclohexene (both C-C < 1.65)": 544.0
+   },
+   {
+    "first C-C bond (r1 or r2 < 1.65)": 494.5,
+    "cyclohexene (both C-C < 1.65)": 526.5
+   },
+   {
+    "first C-C bond (r1 or r2 < 1.65)": 492.5,
+    "cyclohexene (both C-C < 1.65)": 516.0
+   }
+  ],
+  "final_true": [
+   [
+    "first C-C bond (r1 or r2 < 1.65)",
+    "cyclohexene (both C-C < 1.65)"
+   ],
+   [
+    "first C-C bond (r1 or r2 < 1.65)"
+   ],
+   [
+    "first C-C bond (r1 or r2 < 1.65)",
+    "cyclohexene (both C-C < 1.65)"
+   ]
+  ],
+  "stop": [
+   "tmax",
+   "tmax",
+   "tmax"
+  ],
+  "t_end": [
+   1000.0,
+   1000.0,
+   1000.0
+  ],
+  "min_d": [
+   0.972,
+   0.938,
+   0.94
+  ],
+  "drift": [
+   null,
+   null,
+   null
+  ],
+  "maxdev": [
+   null,
+   null,
+   null
+  ],
+  "n_blowup": 0,
+  "wall_s": [
+   240.62,
+   244.11,
+   241.7
+  ],
+  "ms_per_step": 121.01,
+  "steer": {
+   "epot_max_rel_kcal": [
+    54.21,
+    58.9,
+    60.1
+   ],
+   "epot_max_rel_smoothed_kcal": [
+    51.1,
+    57.56,
+    54.58
+   ],
+   "epot_end_of_pull_rel_kcal": [
+    12.7,
+    13.2,
+    25.52
+   ],
+   "epot_final_rel_kcal": [
+    19.3,
+    27.41,
+    12.02
+   ]
+  },
+  "qB": [
+   null,
+   null,
+   null
+  ],
+  "final_dist": [
+   {
+    "r1": 1.531,
+    "r2": 1.643,
+    "C2_C3": 1.317
+   },
+   {
+    "r1": 1.559,
+    "r2": 1.735,
+    "C2_C3": 1.382
+   },
+   {
+    "r1": 1.596,
+    "r2": 1.617,
+    "C2_C3": 1.286
+   }
+  ]
+ },
+ "aimnet2|diels_alder_steered": {
+  "engine": "AIMNet2 (wB97M-D3, member 0)",
+  "n": 3,
+  "seeds": [
+   21,
+   22,
+   23
+  ],
+  "first_events": [
+   {
+    "first C-C bond (r1 or r2 < 1.65)": 414.5,
+    "cyclohexene (both C-C < 1.65)": 416.5
+   },
+   {
+    "first C-C bond (r1 or r2 < 1.65)": 425.5,
+    "cyclohexene (both C-C < 1.65)": 429.0
+   },
+   {
+    "first C-C bond (r1 or r2 < 1.65)": 413.5,
+    "cyclohexene (both C-C < 1.65)": 542.0
+   }
+  ],
+  "final_true": [
+   [
+    "first C-C bond (r1 or r2 < 1.65)",
+    "cyclohexene (both C-C < 1.65)"
+   ],
+   [
+    "first C-C bond (r1 or r2 < 1.65)",
+    "cyclohexene (both C-C < 1.65)"
+   ],
+   [
+    "first C-C bond (r1 or r2 < 1.65)",
+    "cyclohexene (both C-C < 1.65)"
+   ]
+  ],
+  "stop": [
+   "tmax",
+   "tmax",
+   "tmax"
+  ],
+  "t_end": [
+   1000.0,
+   1000.0,
+   1000.0
+  ],
+  "min_d": [
+   1.026,
+   1.002,
+   0.998
+  ],
+  "drift": [
+   null,
+   null,
+   null
+  ],
+  "maxdev": [
+   null,
+   null,
+   null
+  ],
+  "n_blowup": 0,
+  "wall_s": [
+   32.36,
+   31.42,
+   33.66
+  ],
+  "ms_per_step": 16.23,
+  "steer": {
+   "epot_max_rel_kcal": [
+    24.44,
+    30.15,
+    36.36
+   ],
+   "epot_max_rel_smoothed_kcal": [
+    21.22,
+    27.22,
+    31.57
+   ],
+   "epot_end_of_pull_rel_kcal": [
+    -34.03,
+    -24.2,
+    -17.57
+   ],
+   "epot_final_rel_kcal": [
+    -18.14,
+    -16.8,
+    -12.2
+   ]
+  },
+  "qB": [
+   [
+    -0.005,
+    0.016
+   ],
+   [
+    -0.005,
+    0.033
+   ],
+   [
+    -0.005,
+    0.019
+   ]
+  ],
+  "final_dist": [
+   {
+    "r1": 1.584,
+    "r2": 1.471,
+    "C2_C3": 1.294
+   },
+   {
+    "r1": 1.571,
+    "r2": 1.516,
+    "C2_C3": 1.347
+   },
+   {
+    "r1": 1.62,
+    "r2": 1.603,
+    "C2_C3": 1.353
+   }
+  ]
+ },
+ "aimnet2-rxn|diels_alder_steered": {
+  "engine": "AIMNet2-rxn (member 0)",
+  "n": 3,
+  "seeds": [
+   21,
+   22,
+   23
+  ],
+  "first_events": [
+   {
+    "first C-C bond (r1 or r2 < 1.65)": 410.5,
+    "cyclohexene (both C-C < 1.65)": 457.5
+   },
+   {
+    "first C-C bond (r1 or r2 < 1.65)": 422.5,
+    "cyclohexene (both C-C < 1.65)": 617.5
+   },
+   {
+    "first C-C bond (r1 or r2 < 1.65)": 420.5,
+    "cyclohexene (both C-C < 1.65)": 461.5
+   }
+  ],
+  "final_true": [
+   [
+    "first C-C bond (r1 or r2 < 1.65)",
+    "cyclohexene (both C-C < 1.65)"
+   ],
+   [
+    "first C-C bond (r1 or r2 < 1.65)"
+   ],
+   [
+    "first C-C bond (r1 or r2 < 1.65)"
+   ]
+  ],
+  "stop": [
+   "tmax",
+   "tmax",
+   "tmax"
+  ],
+  "t_end": [
+   1000.0,
+   1000.0,
+   1000.0
+  ],
+  "min_d": [
+   1.028,
+   0.996,
+   0.989
+  ],
+  "drift": [
+   null,
+   null,
+   null
+  ],
+  "maxdev": [
+   null,
+   null,
+   null
+  ],
+  "n_blowup": 0,
+  "wall_s": [
+   30.56,
+   30.66,
+   30.6
+  ],
+  "ms_per_step": 15.29,
+  "steer": {
+   "epot_max_rel_kcal": [
+    22.46,
+    32.03,
+    32.23
+   ],
+   "epot_max_rel_smoothed_kcal": [
+    19.66,
+    29.29,
+    30.93
+   ],
+   "epot_end_of_pull_rel_kcal": [
+    -24.13,
+    -12.69,
+    -11.24
+   ],
+   "epot_final_rel_kcal": [
+    -22.97,
+    -14.36,
+    -18.59
+   ]
+  },
+  "qB": [
+   [
+    -0.002,
+    0.011
+   ],
+   [
+    -0.002,
+    0.007
+   ],
+   [
+    -0.002,
+    0.041
+   ]
+  ],
+  "final_dist": [
+   {
+    "r1": 1.527,
+    "r2": 1.478,
+    "C2_C3": 1.309
+   },
+   {
+    "r1": 1.655,
+    "r2": 1.558,
+    "C2_C3": 1.36
+   },
+   {
+    "r1": 1.68,
+    "r2": 1.535,
+    "C2_C3": 1.309
+   }
+  ]
+ },
+ "ANI1xnr|methyl_radicals_mult1": {
+  "engine": "ANI1xnr (ensemble of 8)",
+  "n": 4,
+  "seeds": [
+   11,
+   12,
+   13,
+   14
+  ],
+  "first_events": [
+   {},
+   {
+    "C-C formed (ethane)": 1247.5
+   },
+   {},
+   {
+    "C-C formed (ethane)": 1148.5
+   }
+  ],
+  "final_true": [
+   [
+    "C-C formed (ethane)"
+   ],
+   [
+    "C-C formed (ethane)"
+   ],
+   [],
+   []
+  ],
+  "stop": [
+   "tmax",
+   "product held",
+   "tmax",
+   "product held"
+  ],
+  "t_end": [
+   2000.0,
+   1745.0,
+   2000.0,
+   1645.0
+  ],
+  "min_d": [
+   0.936,
+   0.891,
+   0.906,
+   0.904
+  ],
+  "drift": [
+   -0.0044,
+   -0.0075,
+   -0.0007,
+   0.0003
+  ],
+  "maxdev": [
+   0.0144,
+   0.0189,
+   0.0161,
+   0.0221
+  ],
+  "n_blowup": 0,
+  "wall_s": [
+   38.85,
+   32.7,
+   37.34,
+   31.66
+  ],
+  "ms_per_step": 9.5,
+  "steer": null,
+  "qB": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "final_dist": [
+   {
+    "C_C": 1.48
+   },
+   {
+    "C_C": 1.507
+   },
+   {
+    "C_C": 1.998
+   },
+   {
+    "C_C": 1.726
+   }
+  ]
+ },
+ "ANI2x|methyl_radicals_mult1": {
+  "engine": "ANI2x (ensemble of 8)",
+  "n": 4,
+  "seeds": [
+   11,
+   12,
+   13,
+   14
+  ],
+  "first_events": [
+   {},
+   {},
+   {},
+   {}
+  ],
+  "final_true": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "stop": [
+   "tmax",
+   "tmax",
+   "tmax",
+   "tmax"
+  ],
+  "t_end": [
+   2000.0,
+   2000.0,
+   2000.0,
+   2000.0
+  ],
+  "min_d": [
+   0.941,
+   0.942,
+   0.923,
+   0.916
+  ],
+  "drift": [
+   0.0132,
+   0.0525,
+   0.0273,
+   -0.0146
+  ],
+  "maxdev": [
+   0.0345,
+   0.0694,
+   0.0495,
+   0.0503
+  ],
+  "n_blowup": 0,
+  "wall_s": [
+   47.2,
+   47.4,
+   47.93,
+   49.05
+  ],
+  "ms_per_step": 11.97,
+  "steer": null,
+  "qB": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "final_dist": [
+   {
+    "C_C": 26.905
+   },
+   {
+    "C_C": 28.772
+   },
+   {
+    "C_C": 25.274
+   },
+   {
+    "C_C": 20.119
+   }
+  ]
+ },
+ "EGRET_1T|methyl_radicals_mult1": {
+  "engine": "Egret-1t (float32)",
+  "n": 2,
+  "seeds": [
+   11,
+   12
+  ],
+  "first_events": [
+   {},
+   {}
+  ],
+  "final_true": [
+   [],
+   []
+  ],
+  "stop": [
+   "fragments separated",
+   "fragments separated"
+  ],
+  "t_end": [
+   250.0,
+   745.0
+  ],
+  "min_d": [
+   0.501,
+   0.828
+  ],
+  "drift": [
+   83575.3446,
+   381.7047
+  ],
+  "maxdev": [
+   83575.3446,
+   381.7512
+  ],
+  "n_blowup": 2,
+  "wall_s": [
+   102.1,
+   292.9
+  ],
+  "ms_per_step": 199.65,
+  "steer": null,
+  "qB": [
+   null,
+   null
+  ],
+  "final_dist": [
+   {
+    "C_C": 12.62
+   },
+   {
+    "C_C": 12.037
+   }
+  ]
+ },
+ "MACE-OFF23_small|methyl_radicals_mult1": {
+  "engine": "MACE-OFF23-small (float32)",
+  "n": 4,
+  "seeds": [
+   11,
+   12,
+   13,
+   14
+  ],
+  "first_events": [
+   {},
+   {},
+   {},
+   {}
+  ],
+  "final_true": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "stop": [
+   "fragments separated",
+   "tmax",
+   "tmax",
+   "fragments separated"
+  ],
+  "t_end": [
+   1025.0,
+   2000.0,
+   2000.0,
+   825.0
+  ],
+  "min_d": [
+   1.017,
+   1.007,
+   0.988,
+   0.994
+  ],
+  "drift": [
+   0.0006,
+   -0.0016,
+   0.0023,
+   -0.0022
+  ],
+  "maxdev": [
+   0.0018,
+   0.0037,
+   0.0038,
+   0.003
+  ],
+  "n_blowup": 0,
+  "wall_s": [
+   49.11,
+   99.96,
+   100.4,
+   43.1
+  ],
+  "ms_per_step": 24.98,
+  "steer": null,
+  "qB": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "final_dist": [
+   {
+    "C_C": 12.001
+   },
+   {
+    "C_C": 4.221
+   },
+   {
+    "C_C": 3.652
+   },
+   {
+    "C_C": 12.004
+   }
+  ]
+ },
+ "MACE-OFF24_medium|methyl_radicals_mult1": {
+  "engine": "MACE-OFF24-medium (float32)",
+  "n": 4,
+  "seeds": [
+   11,
+   12,
+   13,
+   14
+  ],
+  "first_events": [
+   {},
+   {},
+   {},
+   {}
+  ],
+  "final_true": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "stop": [
+   "fragments separated",
+   "tmax",
+   "fragments separated",
+   "tmax"
+  ],
+  "t_end": [
+   1255.0,
+   2000.0,
+   1220.0,
+   2000.0
+  ],
+  "min_d": [
+   1.023,
+   1.023,
+   1.008,
+   1.006
+  ],
+  "drift": [
+   0.0009,
+   0.0,
+   0.0004,
+   0.0005
+  ],
+  "maxdev": [
+   0.0015,
+   0.0015,
+   0.0032,
+   0.0026
+  ],
+  "n_blowup": 0,
+  "wall_s": [
+   153.41,
+   249.09,
+   149.8,
+   240.38
+  ],
+  "ms_per_step": 61.13,
+  "steer": null,
+  "qB": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "final_dist": [
+   {
+    "C_C": 12.0
+   },
+   {
+    "C_C": 3.857
+   },
+   {
+    "C_C": 12.003
+   },
+   {
+    "C_C": 8.806
+   }
+  ]
+ },
+ "aimnet2|methyl_radicals_mult1": {
+  "engine": "AIMNet2 (wB97M-D3, member 0)",
+  "n": 4,
+  "seeds": [
+   11,
+   12,
+   13,
+   14
+  ],
+  "first_events": [
+   {
+    "C-C formed (ethane)": 1330.0
+   },
+   {},
+   {},
+   {}
+  ],
+  "final_true": [
+   [
+    "C-C formed (ethane)"
+   ],
+   [],
+   [],
+   []
+  ],
+  "stop": [
+   "product held",
+   "fragments separated",
+   "fragments separated",
+   "fragments separated"
+  ],
+  "t_end": [
+   1830.0,
+   1595.0,
+   630.0,
+   700.0
+  ],
+  "min_d": [
+   0.811,
+   0.834,
+   0.853,
+   0.864
+  ],
+  "drift": [
+   0.0254,
+   -0.0036,
+   -0.0133,
+   0.0067
+  ],
+  "maxdev": [
+   0.0476,
+   0.0466,
+   0.0386,
+   0.0303
+  ],
+  "n_blowup": 0,
+  "wall_s": [
+   49.5,
+   45.12,
+   23.87,
+   20.59
+  ],
+  "ms_per_step": 15.31,
+  "steer": null,
+  "qB": [
+   [
+    0.0,
+    0.026
+   ],
+   [
+    0.0,
+    -0.087
+   ],
+   [
+    0.0,
+    -0.136
+   ],
+   [
+    0.0,
+    0.112
+   ]
+  ],
+  "final_dist": [
+   {
+    "C_C": 1.465
+   },
+   {
+    "C_C": 12.008
+   },
+   {
+    "C_C": 12.01
+   },
+   {
+    "C_C": 12.016
+   }
+  ]
+ },
+ "aimnet2-nse|methyl_radicals_mult1": {
+  "engine": "AIMNet2-NSE (open-shell wB97M, member 0)",
+  "n": 4,
+  "seeds": [
+   11,
+   12,
+   13,
+   14
+  ],
+  "first_events": [
+   {
+    "C-C formed (ethane)": 1521.0
+   },
+   {
+    "C-C formed (ethane)": 1171.0
+   },
+   {},
+   {}
+  ],
+  "final_true": [
+   [
+    "C-C formed (ethane)"
+   ],
+   [],
+   [],
+   []
+  ],
+  "stop": [
+   "tmax",
+   "product held",
+   "fragments separated",
+   "fragments separated"
+  ],
+  "t_end": [
+   2000.0,
+   1670.0,
+   490.0,
+   520.0
+  ],
+  "min_d": [
+   0.743,
+   0.818,
+   0.844,
+   0.911
+  ],
+  "drift": [
+   -0.0465,
+   0.0614,
+   0.0066,
+   -0.0044
+  ],
+  "maxdev": [
+   0.0969,
+   0.098,
+   0.0191,
+   0.0176
+  ],
+  "n_blowup": 0,
+  "wall_s": [
+   47.96,
+   39.91,
+   16.2,
+   17.1
+  ],
+  "ms_per_step": 14.18,
+  "steer": null,
+  "qB": [
+   [
+    0.0,
+    0.03
+   ],
+   [
+    0.0,
+    -0.0
+   ],
+   [
+    0.0,
+    0.142
+   ],
+   [
+    0.0,
+    -0.172
+   ]
+  ],
+  "final_dist": [
+   {
+    "C_C": 1.627
+   },
+   {
+    "C_C": 1.705
+   },
+   {
+    "C_C": 12.003
+   },
+   {
+    "C_C": 12.004
+   }
+  ]
+ },
+ "aimnet2-rxn|methyl_radicals_mult1": {
+  "engine": "AIMNet2-rxn (member 0)",
+  "n": 4,
+  "seeds": [
+   11,
+   12,
+   13,
+   14
+  ],
+  "first_events": [
+   {
+    "C-C formed (ethane)": 1295.0
+   },
+   {
+    "C-C formed (ethane)": 1359.5
+   },
+   {
+    "C-C formed (ethane)": 648.5
+   },
+   {
+    "C-C formed (ethane)": 955.5
+   }
+  ],
+  "final_true": [
+   [],
+   [
+    "C-C formed (ethane)"
+   ],
+   [
+    "C-C formed (ethane)"
+   ],
+   []
+  ],
+  "stop": [
+   "atom collapse (d < 0.45 A)",
+   "product held",
+   "product held",
+   "product held"
+  ],
+  "t_end": [
+   1765.0,
+   1860.0,
+   1145.0,
+   1455.0
+  ],
+  "min_d": [
+   0.412,
+   0.809,
+   0.67,
+   0.796
+  ],
+  "drift": [
+   0.8568,
+   -0.0846,
+   0.3893,
+   -0.1097
+  ],
+  "maxdev": [
+   0.8568,
+   0.165,
+   0.4246,
+   0.1252
+  ],
+  "n_blowup": 1,
+  "wall_s": [
+   43.37,
+   45.71,
+   28.68,
+   33.76
+  ],
+  "ms_per_step": 12.16,
+  "steer": null,
+  "qB": [
+   [
+    -0.0,
+    -0.063
+   ],
+   [
+    -0.0,
+    -0.006
+   ],
+   [
+    -0.0,
+    0.034
+   ],
+   [
+    -0.0,
+    -0.033
+   ]
+  ],
+  "final_dist": [
+   {
+    "C_C": 1.651
+   },
+   {
+    "C_C": 1.525
+   },
+   {
+    "C_C": 1.588
+   },
+   {
+    "C_C": 2.028
+   }
+  ]
+ },
+ "aimnet2-nse|methyl_radicals_mult3": {
+  "engine": "AIMNet2-NSE (open-shell wB97M, member 0)",
+  "n": 4,
+  "seeds": [
+   11,
+   12,
+   13,
+   14
+  ],
+  "first_events": [
+   {},
+   {},
+   {},
+   {}
+  ],
+  "final_true": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "stop": [
+   "tmax",
+   "tmax",
+   "fragments separated",
+   "fragments separated"
+  ],
+  "t_end": [
+   2000.0,
+   2000.0,
+   1140.0,
+   940.0
+  ],
+  "min_d": [
+   1.033,
+   1.037,
+   1.018,
+   1.028
+  ],
+  "drift": [
+   0.001,
+   0.0003,
+   0.0012,
+   0.0007
+  ],
+  "maxdev": [
+   0.0013,
+   0.001,
+   0.0028,
+   0.0018
+  ],
+  "n_blowup": 0,
+  "wall_s": [
+   46.5,
+   46.94,
+   41.14,
+   31.9
+  ],
+  "ms_per_step": 14.56,
+  "steer": null,
+  "qB": [
+   [
+    -0.0,
+    0.001
+   ],
+   [
+    -0.0,
+    0.009
+   ],
+   [
+    -0.0,
+    -0.0
+   ],
+   [
+    -0.0,
+    -0.01
+   ]
+  ],
+  "final_dist": [
+   {
+    "C_C": 4.31
+   },
+   {
+    "C_C": 4.191
+   },
+   {
+    "C_C": 12.001
+   },
+   {
+    "C_C": 12.0
+   }
+  ]
+ },
+ "aimnet2|sn2_OH_CH3Cl": {
+  "engine": "AIMNet2 (wB97M-D3, member 0)",
+  "n": 4,
+  "seeds": [
+   11,
+   12,
+   13,
+   14
+  ],
+  "first_events": [
+   {
+    "proton abstraction from CH3": 1044.0
+   },
+   {},
+   {},
+   {
+    "proton abstraction from CH3": 207.0
+   }
+  ],
+  "final_true": [
+   [
+    "proton abstraction from CH3"
+   ],
+   [],
+   [],
+   [
+    "proton abstraction from CH3"
+   ]
+  ],
+  "stop": [
+   "tmax",
+   "tmax",
+   "tmax",
+   "tmax"
+  ],
+  "t_end": [
+   2000.0,
+   2000.0,
+   2000.0,
+   2000.0
+  ],
+  "min_d": [
+   0.886,
+   0.92,
+   0.918,
+   0.865
+  ],
+  "drift": [
+   -0.0004,
+   -0.0005,
+   0.0015,
+   0.0012
+  ],
+  "maxdev": [
+   0.0036,
+   0.004,
+   0.0019,
+   0.0064
+  ],
+  "n_blowup": 0,
+  "wall_s": [
+   47.31,
+   45.33,
+   59.1,
+   46.47
+  ],
+  "ms_per_step": 12.38,
+  "steer": null,
+  "qB": [
+   [
+    -0.981,
+    -0.392
+   ],
+   [
+    -0.981,
+    -0.821
+   ],
+   [
+    -0.981,
+    -0.979
+   ],
+   [
+    -0.981,
+    -0.359
+   ]
+  ],
+  "final_dist": [
+   {
+    "C_O": 4.936,
+    "C_Cl": 1.887,
+    "O_Hmethyl_min": 0.91
+   },
+   {
+    "C_O": 2.423,
+    "C_Cl": 1.956,
+    "O_Hmethyl_min": 2.041
+   },
+   {
+    "C_O": 18.938,
+    "C_Cl": 1.908,
+    "O_Hmethyl_min": 18.739
+   },
+   {
+    "C_O": 5.135,
+    "C_Cl": 1.872,
+    "O_Hmethyl_min": 0.997
+   }
+  ]
+ },
+ "aimnet2-2025|sn2_OH_CH3Cl": {
+  "engine": "AIMNet2-2025 (B97-3c, member 0)",
+  "n": 4,
+  "seeds": [
+   11,
+   12,
+   13,
+   14
+  ],
+  "first_events": [
+   {
+    "C-Cl broken (Cl- leaves)": 410.0,
+    "C-O formed": 1071.0
+   },
+   {
+    "C-Cl broken (Cl- leaves)": 198.5,
+    "C-O formed": 1731.0
+   },
+   {
+    "C-Cl broken (Cl- leaves)": 447.0,
+    "C-O formed": 1737.5
+   },
+   {
+    "proton abstraction from CH3": 596.0,
+    "C-Cl broken (Cl- leaves)": 885.5,
+    "C-O formed": 1686.5
+   }
+  ],
+  "final_true": [
+   [
+    "C-Cl broken (Cl- leaves)"
+   ],
+   [
+    "C-Cl broken (Cl- leaves)"
+   ],
+   [
+    "C-O formed",
+    "C-Cl broken (Cl- leaves)"
+   ],
+   [
+    "C-O formed",
+    "C-Cl broken (Cl- leaves)"
+   ]
+  ],
+  "stop": [
+   "product held",
+   "tmax",
+   "tmax",
+   "tmax"
+  ],
+  "t_end": [
+   1570.0,
+   2000.0,
+   2000.0,
+   2000.0
+  ],
+  "min_d": [
+   0.883,
+   0.907,
+   0.828,
+   0.854
+  ],
+  "drift": [
+   0.0048,
+   -0.0078,
+   0.013,
+   0.0017
+  ],
+  "maxdev": [
+   0.0146,
+   0.0158,
+   0.0302,
+   0.0156
+  ],
+  "n_blowup": 0,
+  "wall_s": [
+   37.63,
+   52.95,
+   45.58,
+   45.91
+  ],
+  "ms_per_step": 12.02,
+  "steer": null,
+  "qB": [
+   [
+    -0.836,
+    -0.177
+   ],
+   [
+    -0.836,
+    -0.149
+   ],
+   [
+    -0.836,
+    -0.153
+   ],
+   [
+    -0.836,
+    -0.097
+   ]
+  ],
+  "final_dist": [
+   {
+    "C_O": 1.677,
+    "C_Cl": 3.81,
+    "O_Hmethyl_min": 1.856
+   },
+   {
+    "C_O": 1.616,
+    "C_Cl": 22.105,
+    "O_Hmethyl_min": 2.172
+   },
+   {
+    "C_O": 1.284,
+    "C_Cl": 3.55,
+    "O_Hmethyl_min": 1.889
+   },
+   {
+    "C_O": 1.252,
+    "C_Cl": 4.498,
+    "O_Hmethyl_min": 2.1
+   }
+  ]
+ },
+ "aimnet2|thia_michael_15kcal": {
+  "engine": "AIMNet2 (wB97M-D3, member 0)",
+  "n": 3,
+  "seeds": [
+   21,
+   22,
+   23
+  ],
+  "first_events": [
+   {},
+   {},
+   {
+    "S-Cbeta formed (enolate adduct)": 214.5
+   }
+  ],
+  "final_true": [
+   [],
+   [],
+   []
+  ],
+  "stop": [
+   "tmax",
+   "tmax",
+   "tmax"
+  ],
+  "t_end": [
+   1000.0,
+   1000.0,
+   1000.0
+  ],
+  "min_d": [
+   1.039,
+   1.008,
+   1.008
+  ],
+  "drift": [
+   0.0008,
+   0.0012,
+   0.0022
+  ],
+  "maxdev": [
+   0.0016,
+   0.0051,
+   0.0041
+  ],
+  "n_blowup": 0,
+  "wall_s": [
+   29.87,
+   30.51,
+   30.64
+  ],
+  "ms_per_step": 15.16,
+  "steer": null,
+  "qB": [
+   [
+    -0.958,
+    -0.943
+   ],
+   [
+    -0.958,
+    -0.959
+   ],
+   [
+    -0.958,
+    -0.323
+   ]
+  ],
+  "final_dist": [
+   {
+    "S_Cb": 6.459,
+    "S_C1": 5.552,
+    "Ca_Cb": 1.303,
+    "C1_Od": 1.224,
+    "S_H_min": 5.023
+   },
+   {
+    "S_Cb": 9.708,
+    "S_C1": 7.877,
+    "Ca_Cb": 1.319,
+    "C1_Od": 1.228,
+    "S_H_min": 5.994
+   },
+   {
+    "S_Cb": 2.056,
+    "S_C1": 3.914,
+    "Ca_Cb": 1.466,
+    "C1_Od": 1.23,
+    "S_H_min": 2.538
+   }
+  ]
+ },
+ "aimnet2-2025|thia_michael_15kcal": {
+  "engine": "AIMNet2-2025 (B97-3c, member 0)",
+  "n": 3,
+  "seeds": [
+   21,
+   22,
+   23
+  ],
+  "first_events": [
+   {},
+   {
+    "S-Cbeta formed (enolate adduct)": 486.5
+   },
+   {
+    "S-Cbeta formed (enolate adduct)": 220.5
+   }
+  ],
+  "final_true": [
+   [],
+   [],
+   []
+  ],
+  "stop": [
+   "tmax",
+   "tmax",
+   "tmax"
+  ],
+  "t_end": [
+   1000.0,
+   1000.0,
+   1000.0
+  ],
+  "min_d": [
+   1.039,
+   1.007,
+   0.997
+  ],
+  "drift": [
+   0.0008,
+   0.0018,
+   0.0011
+  ],
+  "maxdev": [
+   0.0016,
+   0.0043,
+   0.0041
+  ],
+  "n_blowup": 0,
+  "wall_s": [
+   29.4,
+   29.62,
+   29.32
+  ],
+  "ms_per_step": 14.72,
+  "steer": null,
+  "qB": [
+   [
+    -0.754,
+    -0.759
+   ],
+   [
+    -0.754,
+    -0.273
+   ],
+   [
+    -0.754,
+    -0.718
+   ]
+  ],
+  "final_dist": [
+   {
+    "S_Cb": 8.003,
+    "S_C1": 6.158,
+    "Ca_Cb": 1.367,
+    "C1_Od": 1.216,
+    "S_H_min": 3.456
+   },
+   {
+    "S_Cb": 2.045,
+    "S_C1": 3.455,
+    "Ca_Cb": 1.462,
+    "C1_Od": 1.22,
+    "S_H_min": 2.425
+   },
+   {
+    "S_Cb": 5.839,
+    "S_C1": 7.986,
+    "Ca_Cb": 1.39,
+    "C1_Od": 1.23,
+    "S_H_min": 5.071
+   }
+  ]
+ },
+ "aimnet2|thia_michael_MeS_methyl_acrylate": {
+  "engine": "AIMNet2 (wB97M-D3, member 0)",
+  "n": 4,
+  "seeds": [
+   11,
+   12,
+   13,
+   14
+  ],
+  "first_events": [
+   {},
+   {},
+   {},
+   {}
+  ],
+  "final_true": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "stop": [
+   "tmax",
+   "tmax",
+   "tmax",
+   "tmax"
+  ],
+  "t_end": [
+   2000.0,
+   2000.0,
+   2000.0,
+   2000.0
+  ],
+  "min_d": [
+   1.02,
+   1.036,
+   1.026,
+   1.025
+  ],
+  "drift": [
+   0.0022,
+   0.0007,
+   0.0016,
+   0.002
+  ],
+  "maxdev": [
+   0.0039,
+   0.0012,
+   0.0025,
+   0.0026
+  ],
+  "n_blowup": 0,
+  "wall_s": [
+   58.55,
+   58.03,
+   59.18,
+   57.76
+  ],
+  "ms_per_step": 14.59,
+  "steer": null,
+  "qB": [
+   [
+    -0.958,
+    -0.91
+   ],
+   [
+    -0.958,
+    -0.952
+   ],
+   [
+    -0.958,
+    -0.951
+   ],
+   [
+    -0.958,
+    -0.947
+   ]
+  ],
+  "final_dist": [
+   {
+    "S_Cb": 3.527,
+    "S_C1": 5.196,
+    "Ca_Cb": 1.348,
+    "C1_Od": 1.187,
+    "S_H_min": 2.543
+   },
+   {
+    "S_Cb": 3.401,
+    "S_C1": 5.706,
+    "Ca_Cb": 1.355,
+    "C1_Od": 1.229,
+    "S_H_min": 2.977
+   },
+   {
+    "S_Cb": 3.635,
+    "S_C1": 5.448,
+    "Ca_Cb": 1.313,
+    "C1_Od": 1.201,
+    "S_H_min": 2.616
+   },
+   {
+    "S_Cb": 6.531,
+    "S_C1": 4.905,
+    "Ca_Cb": 1.318,
+    "C1_Od": 1.198,
+    "S_H_min": 3.462
+   }
+  ]
+ },
+ "aimnet2-2025|thia_michael_MeS_methyl_acrylate": {
+  "engine": "AIMNet2-2025 (B97-3c, member 0)",
+  "n": 4,
+  "seeds": [
+   11,
+   12,
+   13,
+   14
+  ],
+  "first_events": [
+   {},
+   {
+    "S-Cbeta formed (enolate adduct)": 738.0
+   },
+   {},
+   {}
+  ],
+  "final_true": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "stop": [
+   "tmax",
+   "tmax",
+   "fragments separated",
+   "tmax"
+  ],
+  "t_end": [
+   2000.0,
+   2000.0,
+   1395.0,
+   2000.0
+  ],
+  "min_d": [
+   1.022,
+   1.039,
+   0.989,
+   1.02
+  ],
+  "drift": [
+   0.0023,
+   0.0004,
+   0.0003,
+   0.0012
+  ],
+  "maxdev": [
+   0.0034,
+   0.0011,
+   0.0031,
+   0.0024
+  ],
+  "n_blowup": 0,
+  "wall_s": [
+   58.98,
+   58.46,
+   39.66,
+   57.99
+  ],
+  "ms_per_step": 14.51,
+  "steer": null,
+  "qB": [
+   [
+    -0.754,
+    -0.674
+   ],
+   [
+    -0.754,
+    -0.73
+   ],
+   [
+    -0.754,
+    -0.734
+   ],
+   [
+    -0.754,
+    -0.678
+   ]
+  ],
+  "final_dist": [
+   {
+    "S_Cb": 2.951,
+    "S_C1": 5.241,
+    "Ca_Cb": 1.376,
+    "C1_Od": 1.231,
+    "S_H_min": 2.411
+   },
+   {
+    "S_Cb": 4.486,
+    "S_C1": 4.2,
+    "Ca_Cb": 1.324,
+    "C1_Od": 1.237,
+    "S_H_min": 2.736
+   },
+   {
+    "S_Cb": 12.001,
+    "S_C1": 10.65,
+    "Ca_Cb": 1.373,
+    "C1_Od": 1.225,
+    "S_H_min": 8.344
+   },
+   {
+    "S_Cb": 3.465,
+    "S_C1": 4.618,
+    "Ca_Cb": 1.349,
+    "C1_Od": 1.237,
+    "S_H_min": 2.486
+   }
+  ]
+ },
+ "aimnet2|thia_michael_steered": {
+  "engine": "AIMNet2 (wB97M-D3, member 0)",
+  "n": 3,
+  "seeds": [
+   21,
+   22,
+   23
+  ],
+  "first_events": [
+   {
+    "S-Cbeta formed (enolate adduct)": 398.0
+   },
+   {
+    "S-Cbeta formed (enolate adduct)": 432.5
+   },
+   {
+    "S-Cbeta formed (enolate adduct)": 427.5
+   }
+  ],
+  "final_true": [
+   [
+    "S-Cbeta formed (enolate adduct)"
+   ],
+   [
+    "S-Cbeta formed (enolate adduct)"
+   ],
+   [
+    "S-Cbeta formed (enolate adduct)"
+   ]
+  ],
+  "stop": [
+   "tmax",
+   "tmax",
+   "tmax"
+  ],
+  "t_end": [
+   1000.0,
+   1000.0,
+   1000.0
+  ],
+  "min_d": [
+   1.044,
+   1.002,
+   1.009
+  ],
+  "drift": [
+   null,
+   null,
+   null
+  ],
+  "maxdev": [
+   null,
+   null,
+   null
+  ],
+  "n_blowup": 0,
+  "wall_s": [
+   29.23,
+   29.35,
+   29.83
+  ],
+  "ms_per_step": 14.73,
+  "steer": {
+   "epot_max_rel_kcal": [
+    7.18,
+    4.12,
+    6.17
+   ],
+   "epot_max_rel_smoothed_kcal": [
+    6.46,
+    2.85,
+    4.38
+   ],
+   "epot_end_of_pull_rel_kcal": [
+    4.69,
+    -1.65,
+    -0.04
+   ],
+   "epot_final_rel_kcal": [
+    -0.35,
+    -6.04,
+    -2.07
+   ]
+  },
+  "qB": [
+   [
+    -0.899,
+    -0.256
+   ],
+   [
+    -0.899,
+    -0.269
+   ],
+   [
+    -0.899,
+    -0.278
+   ]
+  ],
+  "final_dist": [
+   {
+    "S_Cb": 1.894,
+    "S_C1": 3.625,
+    "Ca_Cb": 1.478,
+    "C1_Od": 1.253,
+    "S_H_min": 2.41
+   },
+   {
+    "S_Cb": 1.931,
+    "S_C1": 4.13,
+    "Ca_Cb": 1.536,
+    "C1_Od": 1.235,
+    "S_H_min": 2.367
+   },
+   {
+    "S_Cb": 1.931,
+    "S_C1": 3.892,
+    "Ca_Cb": 1.505,
+    "C1_Od": 1.231,
+    "S_H_min": 2.354
+   }
+  ]
+ },
+ "aimnet2-2025|thia_michael_steered": {
+  "engine": "AIMNet2-2025 (B97-3c, member 0)",
+  "n": 3,
+  "seeds": [
+   21,
+   22,
+   23
+  ],
+  "first_events": [
+   {
+    "S-Cbeta formed (enolate adduct)": 453.0
+   },
+   {
+    "S-Cbeta formed (enolate adduct)": 443.5
+   },
+   {
+    "S-Cbeta formed (enolate adduct)": 475.0
+   }
+  ],
+  "final_true": [
+   [],
+   [],
+   []
+  ],
+  "stop": [
+   "tmax",
+   "tmax",
+   "tmax"
+  ],
+  "t_end": [
+   1000.0,
+   1000.0,
+   1000.0
+  ],
+  "min_d": [
+   1.037,
+   1.009,
+   0.998
+  ],
+  "drift": [
+   null,
+   null,
+   null
+  ],
+  "maxdev": [
+   null,
+   null,
+   null
+  ],
+  "n_blowup": 0,
+  "wall_s": [
+   29.29,
+   30.89,
+   30.0
+  ],
+  "ms_per_step": 15.02,
+  "steer": {
+   "epot_max_rel_kcal": [
+    20.35,
+    3.38,
+    3.63
+   ],
+   "epot_max_rel_smoothed_kcal": [
+    17.46,
+    1.92,
+    1.7
+   ],
+   "epot_end_of_pull_rel_kcal": [
+    19.22,
+    -6.93,
+    -7.12
+   ],
+   "epot_final_rel_kcal": [
+    13.73,
+    -8.63,
+    -7.16
+   ]
+  },
+  "qB": [
+   [
+    -0.746,
+    -0.723
+   ],
+   [
+    -0.746,
+    -0.394
+   ],
+   [
+    -0.746,
+    -0.385
+   ]
+  ],
+  "final_dist": [
+   {
+    "S_Cb": 3.87,
+    "S_C1": 5.976,
+    "Ca_Cb": 1.344,
+    "C1_Od": 1.243,
+    "S_H_min": 2.886
+   },
+   {
+    "S_Cb": 2.223,
+    "S_C1": 3.695,
+    "Ca_Cb": 1.415,
+    "C1_Od": 1.238,
+    "S_H_min": 2.506
+   },
+   {
+    "S_Cb": 2.235,
+    "S_C1": 3.791,
+    "Ca_Cb": 1.402,
+    "C1_Od": 1.259,
+    "S_H_min": 2.471
+   }
+  ]
+ }
+}

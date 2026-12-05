@@ -1,0 +1,154 @@
+{
+ "nproc": 3,
+ "omp_num_threads": "1",
+ "total_wall_s": 14.451534143999652,
+ "results": [
+  {
+   "name": "thia_michael_15kcal",
+   "kind": "michael",
+   "seed": 21,
+   "E_coll_kcal": 15.0,
+   "v_rel_A_per_fs": 0.020305812354850662,
+   "charge": -1,
+   "uhf": 0,
+   "solvation": null,
+   "etemp_K": 300.0,
+   "q_fragB_start": -0.724,
+   "q_fragB_min_max": [
+    -0.78,
+    -0.244
+   ],
+   "steer": null,
+   "natoms": 17,
+   "t_end_fs": 1000.0,
+   "stop_reason": "tmax",
+   "first_event_fs": {
+    "S-Cbeta formed (enolate adduct)": 213.5
+   },
+   "final_state": {
+    "S-Cbeta formed (enolate adduct)": false,
+    "S-C(carbonyl) formed (1,2-addition)": false,
+    "proton abstraction by S": false
+   },
+   "final_distances": {
+    "S_Cb": 2.126,
+    "S_C1": 3.899,
+    "Ca_Cb": 1.438,
+    "C1_Od": 1.204,
+    "S_H_min": 2.426
+   },
+   "final_wiberg": {
+    "S-Cb": 0.63,
+    "Ca-Cb": 1.312,
+    "C1=O": 1.627
+   },
+   "closest_approach_A": 1.768,
+   "wall_s": 13.25,
+   "steps": 2001,
+   "ms_per_step": 6.622,
+   "scc_failures": 0,
+   "scc_hard_failures": 0,
+   "traj": "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/xtb/traj/all/thia_michael_15kcal_seed21.xyz",
+   "threads": "1",
+   "etot_drift_eV": -0.0005
+  },
+  {
+   "name": "thia_michael_15kcal",
+   "kind": "michael",
+   "seed": 22,
+   "E_coll_kcal": 15.0,
+   "v_rel_A_per_fs": 0.020305812354850662,
+   "charge": -1,
+   "uhf": 0,
+   "solvation": null,
+   "etemp_K": 300.0,
+   "q_fragB_start": -0.724,
+   "q_fragB_min_max": [
+    -0.778,
+    -0.231
+   ],
+   "steer": null,
+   "natoms": 17,
+   "t_end_fs": 1000.0,
+   "stop_reason": "tmax",
+   "first_event_fs": {
+    "S-Cbeta formed (enolate adduct)": 235.5
+   },
+   "final_state": {
+    "S-Cbeta formed (enolate adduct)": true,
+    "S-C(carbonyl) formed (1,2-addition)": false,
+    "proton abstraction by S": false
+   },
+   "final_distances": {
+    "S_Cb": 1.995,
+    "S_C1": 4.108,
+    "Ca_Cb": 1.468,
+    "C1_Od": 1.205,
+    "S_H_min": 2.193
+   },
+   "final_wiberg": {
+    "S-Cb": 0.747,
+    "Ca-Cb": 1.212,
+    "C1=O": 1.576
+   },
+   "closest_approach_A": 1.787,
+   "wall_s": 14.42,
+   "steps": 2001,
+   "ms_per_step": 7.207,
+   "scc_failures": 0,
+   "scc_hard_failures": 0,
+   "traj": "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/xtb/traj/all/thia_michael_15kcal_seed22.xyz",
+   "threads": "1",
+   "etot_drift_eV": 0.0014
+  },
+  {
+   "name": "thia_michael_15kcal",
+   "kind": "michael",
+   "seed": 23,
+   "E_coll_kcal": 15.0,
+   "v_rel_A_per_fs": 0.020305812354850662,
+   "charge": -1,
+   "uhf": 0,
+   "solvation": null,
+   "etemp_K": 300.0,
+   "q_fragB_start": -0.724,
+   "q_fragB_min_max": [
+    -0.752,
+    -0.246
+   ],
+   "steer": null,
+   "natoms": 17,
+   "t_end_fs": 1000.0,
+   "stop_reason": "tmax",
+   "first_event_fs": {
+    "S-Cbeta formed (enolate adduct)": 245.0
+   },
+   "final_state": {
+    "S-Cbeta formed (enolate adduct)": false,
+    "S-C(carbonyl) formed (1,2-addition)": false,
+    "proton abstraction by S": false
+   },
+   "final_distances": {
+    "S_Cb": 2.222,
+    "S_C1": 4.067,
+    "Ca_Cb": 1.377,
+    "C1_Od": 1.219,
+    "S_H_min": 2.487
+   },
+   "final_wiberg": {
+    "S-Cb": 0.541,
+    "Ca-Cb": 1.412,
+    "C1=O": 1.574
+   },
+   "closest_approach_A": 1.773,
+   "wall_s": 13.88,
+   "steps": 2001,
+   "ms_per_step": 6.934,
+   "scc_failures": 0,
+   "scc_hard_failures": 0,
+   "traj": "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/xtb/traj/all/thia_michael_15kcal_seed23.xyz",
+   "threads": "1",
+   "etot_drift_eV": 0.0011
+  }
+ ]
+}

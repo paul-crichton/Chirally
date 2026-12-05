@@ -1,0 +1,115 @@
+{
+ "model": "ANI2x",
+ "member": 0,
+ "symbols": [
+  "H",
+  "C",
+  "N",
+  "O",
+  "S",
+  "F",
+  "Cl"
+ ],
+ "make_fx_s": 2.19,
+ "export_s": 5.71,
+ "onnx_file": "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/mlip/onnx/ani2x_m0_nbl_ef.onnx",
+ "onnx_MB": 7.44,
+ "ort": [
+  {
+   "engine": "ONNX ani2x_m0_nbl_ef.onnx (onnxruntime 1.32.0 CPU EP)",
+   "system": "sn2_complex",
+   "atoms": 7,
+   "threads": 1,
+   "pairs": 20,
+   "triples": 56,
+   "median_ms": 1.6521015004400397,
+   "nbl_build_numpy_ms": 0.17840800046542427,
+   "dE_vs_torchani_eV": -0.0024363606335100485,
+   "max_dF_vs_torchani": 1.0595260611090396e-05
+  },
+  {
+   "engine": "ONNX ani2x_m0_nbl_ef.onnx (onnxruntime 1.32.0 CPU EP)",
+   "system": "DA_pair",
+   "atoms": 16,
+   "threads": 1,
+   "pairs": 113,
+   "triples": 292,
+   "median_ms": 2.4854399989635567,
+   "nbl_build_numpy_ms": 0.3155784988848609,
+   "dE_vs_torchani_eV": -0.00116130132755643,
+   "max_dF_vs_torchani": 5.579957503720756e-06
+  },
+  {
+   "engine": "ONNX ani2x_m0_nbl_ef.onnx (onnxruntime 1.32.0 CPU EP)",
+   "system": "michael_w5",
+   "atoms": 32,
+   "threads": 1,
+   "pairs": 155,
+   "triples": 382,
+   "median_ms": 4.4045294998795725,
+   "nbl_build_numpy_ms": 0.43623950023174984,
+   "dE_vs_torchani_eV": 0.0014383575871761423,
+   "max_dF_vs_torchani": 9.97719738171643e-06
+  },
+  {
+   "engine": "ONNX ani2x_m0_nbl_ef.onnx (onnxruntime 1.32.0 CPU EP)",
+   "system": "michael_w14",
+   "atoms": 59,
+   "threads": 1,
+   "pairs": 361,
+   "triples": 908,
+   "median_ms": 7.633602999703726,
+   "nbl_build_numpy_ms": 0.7776114998705452,
+   "dE_vs_torchani_eV": -0.006366392284689937,
+   "max_dF_vs_torchani": 9.832519255570382e-06
+  },
+  {
+   "engine": "ONNX ani2x_m0_nbl_ef.onnx (onnxruntime 1.32.0 CPU EP)",
+   "system": "sn2_complex",
+   "atoms": 7,
+   "threads": 4,
+   "pairs": 20,
+   "triples": 56,
+   "median_ms": 1.358236499982013,
+   "nbl_build_numpy_ms": 0.17882249994727317,
+   "dE_vs_torchani_eV": -0.0024363606335100485,
+   "max_dF_vs_torchani": 1.0595260611090396e-05
+  },
+  {
+   "engine": "ONNX ani2x_m0_nbl_ef.onnx (onnxruntime 1.32.0 CPU EP)",
+   "system": "DA_pair",
+   "atoms": 16,
+   "threads": 4,
+   "pairs": 113,
+   "triples": 292,
+   "median_ms": 2.027789500061772,
+   "nbl_build_numpy_ms": 0.30246249934862135,
+   "dE_vs_torchani_eV": -0.00116130132755643,
+   "max_dF_vs_torchani": 5.579957503720756e-06
+  },
+  {
+   "engine": "ONNX ani2x_m0_nbl_ef.onnx (onnxruntime 1.32.0 CPU EP)",
+   "system": "michael_w5",
+   "atoms": 32,
+   "threads": 4,
+   "pairs": 155,
+   "triples": 382,
+   "median_ms": 3.249985999900673,
+   "nbl_build_numpy_ms": 0.442781500169076,
+   "dE_vs_torchani_eV": 0.0014383575871761423,
+   "max_dF_vs_torchani": 9.97719738171643e-06
+  },
+  {
+   "engine": "ONNX ani2x_m0_nbl_ef.onnx (onnxruntime 1.32.0 CPU EP)",
+   "system": "michael_w14",
+   "atoms": 59,
+   "threads": 4,
+   "pairs": 361,
+   "triples": 908,
+   "median_ms": 5.757509499744629,
+   "nbl_build_numpy_ms": 0.7747150002614944,
+   "dE_vs_torchani_eV": -0.006366392284689937,
+   "max_dF_vs_torchani": 9.832519255570382e-06
+  }
+ ]
+}

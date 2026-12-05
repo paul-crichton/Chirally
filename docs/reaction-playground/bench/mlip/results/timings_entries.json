@@ -1,0 +1,1690 @@
+[
+ {
+  "engine": "ANI2x (ensemble of 8)",
+  "system": "sn2_complex (7 atoms)",
+  "atoms": 7,
+  "threads": 1,
+  "ms_per_gradient": 12.99,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 12.22 ms); model load 0.26 s; anion geometry run as neutral (no charge input; timing only); other processes used 0.01 cores before the block"
+ },
+ {
+  "engine": "ANI2x (ensemble of 8)",
+  "system": "DA_pair (16 atoms)",
+  "atoms": 16,
+  "threads": 1,
+  "ms_per_gradient": 9.89,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 9.58 ms); model load 0.26 s; other processes used 0.01 cores before the block"
+ },
+ {
+  "engine": "ANI2x (ensemble of 8)",
+  "system": "michael_w5 (32 atoms)",
+  "atoms": 32,
+  "threads": 1,
+  "ms_per_gradient": 20.05,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 18.29 ms); model load 0.26 s; anion geometry run as neutral (no charge input; timing only); other processes used 0.01 cores before the block"
+ },
+ {
+  "engine": "ANI2x (ensemble of 8)",
+  "system": "michael_w14 (59 atoms)",
+  "atoms": 59,
+  "threads": 1,
+  "ms_per_gradient": 25.1,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 22.16 ms); model load 0.26 s; anion geometry run as neutral (no charge input; timing only); other processes used 0.01 cores before the block"
+ },
+ {
+  "engine": "ANI2x (ensemble of 8)",
+  "system": "DA_pair (16 atoms)",
+  "atoms": 16,
+  "threads": 1,
+  "steps_per_s": 90.62,
+  "fs_per_wall_s": 45.16,
+  "ms_per_gradient": 11.03,
+  "notes": "NVE velocity Verlet dt=0.5 fs, 300 steps from 300 K; Etot drift +0.0018 eV over 150 fs; other processes used 0.01 cores before the block"
+ },
+ {
+  "engine": "ANI2x (ensemble of 8)",
+  "system": "michael_w14 (59 atoms)",
+  "atoms": 59,
+  "threads": 1,
+  "steps_per_s": 35.77,
+  "fs_per_wall_s": 17.82,
+  "ms_per_gradient": 27.96,
+  "notes": "NVE velocity Verlet dt=0.5 fs, 300 steps from 300 K; Etot drift +0.0095 eV over 150 fs; anion geometry run as neutral (no charge input; timing only); other processes used 0.01 cores before the block"
+ },
+ {
+  "engine": "ANI2x[member 0]",
+  "system": "sn2_complex (7 atoms)",
+  "atoms": 7,
+  "threads": 1,
+  "ms_per_gradient": 3.5,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 3.42 ms); model load 0.25 s; anion geometry run as neutral (no charge input; timing only); other processes used 0.02 cores before the block"
+ },
+ {
+  "engine": "ANI2x[member 0]",
+  "system": "DA_pair (16 atoms)",
+  "atoms": 16,
+  "threads": 1,
+  "ms_per_gradient": 3.5,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 3.35 ms); model load 0.25 s; other processes used 0.02 cores before the block"
+ },
+ {
+  "engine": "ANI2x[member 0]",
+  "system": "michael_w5 (32 atoms)",
+  "atoms": 32,
+  "threads": 1,
+  "ms_per_gradient": 4.49,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 3.98 ms); model load 0.25 s; anion geometry run as neutral (no charge input; timing only); other processes used 0.02 cores before the block"
+ },
+ {
+  "engine": "ANI2x[member 0]",
+  "system": "michael_w14 (59 atoms)",
+  "atoms": 59,
+  "threads": 1,
+  "ms_per_gradient": 4.98,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 4.70 ms); model load 0.25 s; anion geometry run as neutral (no charge input; timing only); other processes used 0.02 cores before the block"
+ },
+ {
+  "engine": "ANI2x[member 0]",
+  "system": "DA_pair (16 atoms)",
+  "atoms": 16,
+  "threads": 1,
+  "steps_per_s": 284.88,
+  "fs_per_wall_s": 141.97,
+  "ms_per_gradient": 3.51,
+  "notes": "NVE velocity Verlet dt=0.5 fs, 300 steps from 300 K; Etot drift +0.0015 eV over 150 fs; other processes used 0.02 cores before the block"
+ },
+ {
+  "engine": "ANI2x[member 0]",
+  "system": "michael_w14 (59 atoms)",
+  "atoms": 59,
+  "threads": 1,
+  "steps_per_s": 164.12,
+  "fs_per_wall_s": 81.79,
+  "ms_per_gradient": 6.09,
+  "notes": "NVE velocity Verlet dt=0.5 fs, 300 steps from 300 K; Etot drift +0.0069 eV over 150 fs; anion geometry run as neutral (no charge input; timing only); other processes used 0.02 cores before the block"
+ },
+ {
+  "engine": "ANI1xnr (ensemble of 8)",
+  "system": "sn2_complex (7 atoms)",
+  "atoms": 7,
+  "threads": 1,
+  "ms_per_gradient": 11.67,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 10.16 ms); model load 0.07 s; Cl/S->O substituted (timing only); anion geometry run as neutral (no charge input; timing only); other processes used 0.09 cores before the block"
+ },
+ {
+  "engine": "ANI1xnr (ensemble of 8)",
+  "system": "DA_pair (16 atoms)",
+  "atoms": 16,
+  "threads": 1,
+  "ms_per_gradient": 10.76,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 9.48 ms); model load 0.07 s; other processes used 0.09 cores before the block"
+ },
+ {
+  "engine": "ANI1xnr (ensemble of 8)",
+  "system": "michael_w5 (32 atoms)",
+  "atoms": 32,
+  "threads": 1,
+  "ms_per_gradient": 16.87,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 14.78 ms); model load 0.07 s; Cl/S->O substituted (timing only); anion geometry run as neutral (no charge input; timing only); other processes used 0.09 cores before the block"
+ },
+ {
+  "engine": "ANI1xnr (ensemble of 8)",
+  "system": "michael_w14 (59 atoms)",
+  "atoms": 59,
+  "threads": 1,
+  "ms_per_gradient": 19.39,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 15.55 ms); model load 0.07 s; Cl/S->O substituted (timing only); anion geometry run as neutral (no charge input; timing only); other processes used 0.09 cores before the block"
+ },
+ {
+  "engine": "ANI1xnr (ensemble of 8)",
+  "system": "DA_pair (16 atoms)",
+  "atoms": 16,
+  "threads": 1,
+  "steps_per_s": 85.43,
+  "fs_per_wall_s": 42.57,
+  "ms_per_gradient": 11.71,
+  "notes": "NVE velocity Verlet dt=0.5 fs, 300 steps from 300 K; Etot drift +0.0018 eV over 150 fs; other processes used 0.09 cores before the block"
+ },
+ {
+  "engine": "ANI1xnr (ensemble of 8)",
+  "system": "michael_w14 (59 atoms)",
+  "atoms": 59,
+  "threads": 1,
+  "steps_per_s": 59.78,
+  "fs_per_wall_s": 29.79,
+  "ms_per_gradient": 16.73,
+  "notes": "NVE velocity Verlet dt=0.5 fs, 300 steps from 300 K; Etot drift +0.0011 eV over 150 fs; Cl/S->O substituted (timing only); anion geometry run as neutral (no charge input; timing only); other processes used 0.09 cores before the block"
+ },
+ {
+  "engine": "ANI1xnr[member 0]",
+  "system": "sn2_complex (7 atoms)",
+  "atoms": 7,
+  "threads": 1,
+  "ms_per_gradient": 3.2,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 2.74 ms); model load 0.06 s; Cl/S->O substituted (timing only); anion geometry run as neutral (no charge input; timing only); other processes used 0.01 cores before the block"
+ },
+ {
+  "engine": "ANI1xnr[member 0]",
+  "system": "DA_pair (16 atoms)",
+  "atoms": 16,
+  "threads": 1,
+  "ms_per_gradient": 2.88,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 2.55 ms); model load 0.06 s; other processes used 0.01 cores before the block"
+ },
+ {
+  "engine": "ANI1xnr[member 0]",
+  "system": "michael_w5 (32 atoms)",
+  "atoms": 32,
+  "threads": 1,
+  "ms_per_gradient": 3.72,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 3.50 ms); model load 0.06 s; Cl/S->O substituted (timing only); anion geometry run as neutral (no charge input; timing only); other processes used 0.01 cores before the block"
+ },
+ {
+  "engine": "ANI1xnr[member 0]",
+  "system": "michael_w14 (59 atoms)",
+  "atoms": 59,
+  "threads": 1,
+  "ms_per_gradient": 4.54,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 4.32 ms); model load 0.06 s; Cl/S->O substituted (timing only); anion geometry run as neutral (no charge input; timing only); other processes used 0.01 cores before the block"
+ },
+ {
+  "engine": "ANI1xnr[member 0]",
+  "system": "DA_pair (16 atoms)",
+  "atoms": 16,
+  "threads": 1,
+  "steps_per_s": 320.85,
+  "fs_per_wall_s": 159.89,
+  "ms_per_gradient": 3.12,
+  "notes": "NVE velocity Verlet dt=0.5 fs, 300 steps from 300 K; Etot drift +0.0015 eV over 150 fs; other processes used 0.01 cores before the block"
+ },
+ {
+  "engine": "ANI1xnr[member 0]",
+  "system": "michael_w14 (59 atoms)",
+  "atoms": 59,
+  "threads": 1,
+  "steps_per_s": 194.67,
+  "fs_per_wall_s": 97.01,
+  "ms_per_gradient": 5.14,
+  "notes": "NVE velocity Verlet dt=0.5 fs, 300 steps from 300 K; Etot drift +0.0062 eV over 150 fs; Cl/S->O substituted (timing only); anion geometry run as neutral (no charge input; timing only); other processes used 0.01 cores before the block"
+ },
+ {
+  "engine": "AIMNet2 (wB97M-D3, member 0)",
+  "system": "sn2_complex (7 atoms)",
+  "atoms": 7,
+  "threads": 1,
+  "ms_per_gradient": 9.94,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 9.19 ms); model load 6.42 s; other processes used 0.01 cores before the block"
+ },
+ {
+  "engine": "AIMNet2 (wB97M-D3, member 0)",
+  "system": "DA_pair (16 atoms)",
+  "atoms": 16,
+  "threads": 1,
+  "ms_per_gradient": 15.95,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 14.78 ms); model load 6.42 s; other processes used 0.01 cores before the block"
+ },
+ {
+  "engine": "AIMNet2 (wB97M-D3, member 0)",
+  "system": "michael_w5 (32 atoms)",
+  "atoms": 32,
+  "threads": 1,
+  "ms_per_gradient": 19.64,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 18.13 ms); model load 6.42 s; other processes used 0.01 cores before the block"
+ },
+ {
+  "engine": "AIMNet2 (wB97M-D3, member 0)",
+  "system": "michael_w14 (59 atoms)",
+  "atoms": 59,
+  "threads": 1,
+  "ms_per_gradient": 32.34,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 31.08 ms); model load 6.42 s; other processes used 0.01 cores before the block"
+ },
+ {
+  "engine": "AIMNet2 (wB97M-D3, member 0)",
+  "system": "DA_pair (16 atoms)",
+  "atoms": 16,
+  "threads": 1,
+  "steps_per_s": 63.88,
+  "fs_per_wall_s": 31.83,
+  "ms_per_gradient": 15.66,
+  "notes": "NVE velocity Verlet dt=0.5 fs, 300 steps from 300 K; Etot drift +0.0022 eV over 150 fs; other processes used 0.01 cores before the block"
+ },
+ {
+  "engine": "AIMNet2 (wB97M-D3, member 0)",
+  "system": "michael_w14 (59 atoms)",
+  "atoms": 59,
+  "threads": 1,
+  "steps_per_s": 29.43,
+  "fs_per_wall_s": 14.67,
+  "ms_per_gradient": 33.98,
+  "notes": "NVE velocity Verlet dt=0.5 fs, 300 steps from 300 K; Etot drift +0.0086 eV over 150 fs; other processes used 0.01 cores before the block"
+ },
+ {
+  "engine": "AIMNet2-NSE (open-shell wB97M, member 0)",
+  "system": "sn2_complex (7 atoms)",
+  "atoms": 7,
+  "threads": 1,
+  "ms_per_gradient": 10.84,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 10.07 ms); model load 0.13 s; other processes used 0.01 cores before the block"
+ },
+ {
+  "engine": "AIMNet2-NSE (open-shell wB97M, member 0)",
+  "system": "DA_pair (16 atoms)",
+  "atoms": 16,
+  "threads": 1,
+  "ms_per_gradient": 15.59,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 15.01 ms); model load 0.13 s; other processes used 0.01 cores before the block"
+ },
+ {
+  "engine": "AIMNet2-NSE (open-shell wB97M, member 0)",
+  "system": "michael_w5 (32 atoms)",
+  "atoms": 32,
+  "threads": 1,
+  "ms_per_gradient": 20.89,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 20.16 ms); model load 0.13 s; other processes used 0.01 cores before the block"
+ },
+ {
+  "engine": "AIMNet2-NSE (open-shell wB97M, member 0)",
+  "system": "michael_w14 (59 atoms)",
+  "atoms": 59,
+  "threads": 1,
+  "ms_per_gradient": 34.6,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 32.48 ms); model load 0.13 s; other processes used 0.01 cores before the block"
+ },
+ {
+  "engine": "AIMNet2-NSE (open-shell wB97M, member 0)",
+  "system": "DA_pair (16 atoms)",
+  "atoms": 16,
+  "threads": 1,
+  "steps_per_s": 67.06,
+  "fs_per_wall_s": 33.42,
+  "ms_per_gradient": 14.91,
+  "notes": "NVE velocity Verlet dt=0.5 fs, 300 steps from 300 K; Etot drift +0.0017 eV over 150 fs; other processes used 0.01 cores before the block"
+ },
+ {
+  "engine": "AIMNet2-NSE (open-shell wB97M, member 0)",
+  "system": "michael_w14 (59 atoms)",
+  "atoms": 59,
+  "threads": 1,
+  "steps_per_s": 26.69,
+  "fs_per_wall_s": 13.3,
+  "ms_per_gradient": 37.47,
+  "notes": "NVE velocity Verlet dt=0.5 fs, 300 steps from 300 K; Etot drift +0.0052 eV over 150 fs; other processes used 0.01 cores before the block"
+ },
+ {
+  "engine": "AIMNet2-rxn (member 0)",
+  "system": "sn2_complex (7 atoms)",
+  "atoms": 7,
+  "threads": 1,
+  "ms_per_gradient": 11.13,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 9.83 ms); model load 0.16 s; Cl/S->O substituted (timing only); anion geometry run as neutral (no charge input; timing only); other processes used 0.01 cores before the block"
+ },
+ {
+  "engine": "AIMNet2-rxn (member 0)",
+  "system": "DA_pair (16 atoms)",
+  "atoms": 16,
+  "threads": 1,
+  "ms_per_gradient": 14.22,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 12.24 ms); model load 0.16 s; other processes used 0.01 cores before the block"
+ },
+ {
+  "engine": "AIMNet2-rxn (member 0)",
+  "system": "michael_w5 (32 atoms)",
+  "atoms": 32,
+  "threads": 1,
+  "ms_per_gradient": 22.68,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 21.35 ms); model load 0.16 s; Cl/S->O substituted (timing only); anion geometry run as neutral (no charge input; timing only); other processes used 0.01 cores before the block"
+ },
+ {
+  "engine": "AIMNet2-rxn (member 0)",
+  "system": "michael_w14 (59 atoms)",
+  "atoms": 59,
+  "threads": 1,
+  "ms_per_gradient": 40.58,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 33.13 ms); model load 0.16 s; Cl/S->O substituted (timing only); anion geometry run as neutral (no charge input; timing only); other processes used 0.01 cores before the block"
+ },
+ {
+  "engine": "AIMNet2-rxn (member 0)",
+  "system": "DA_pair (16 atoms)",
+  "atoms": 16,
+  "threads": 1,
+  "steps_per_s": 57.38,
+  "fs_per_wall_s": 28.6,
+  "ms_per_gradient": 17.43,
+  "notes": "NVE velocity Verlet dt=0.5 fs, 300 steps from 300 K; Etot drift +0.0022 eV over 150 fs; other processes used 0.01 cores before the block"
+ },
+ {
+  "engine": "AIMNet2-rxn (member 0)",
+  "system": "michael_w14 (59 atoms)",
+  "atoms": 59,
+  "threads": 1,
+  "steps_per_s": 28.43,
+  "fs_per_wall_s": 14.17,
+  "ms_per_gradient": 35.17,
+  "notes": "NVE velocity Verlet dt=0.5 fs, 300 steps from 300 K; Etot drift +0.0037 eV over 150 fs; Cl/S->O substituted (timing only); anion geometry run as neutral (no charge input; timing only); other processes used 0.01 cores before the block"
+ },
+ {
+  "engine": "MACE-OFF23-small (float32)",
+  "system": "sn2_complex (7 atoms)",
+  "atoms": 7,
+  "threads": 1,
+  "ms_per_gradient": 23.04,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 20.12 ms); model load 1.14 s; anion geometry run as neutral (no charge input; timing only); other processes used 0.01 cores before the block"
+ },
+ {
+  "engine": "MACE-OFF23-small (float32)",
+  "system": "DA_pair (16 atoms)",
+  "atoms": 16,
+  "threads": 1,
+  "ms_per_gradient": 49.3,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 42.60 ms); model load 1.14 s; other processes used 0.01 cores before the block"
+ },
+ {
+  "engine": "MACE-OFF23-small (float32)",
+  "system": "michael_w5 (32 atoms)",
+  "atoms": 32,
+  "threads": 1,
+  "ms_per_gradient": 79.18,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 72.57 ms); model load 1.14 s; anion geometry run as neutral (no charge input; timing only); other processes used 0.01 cores before the block"
+ },
+ {
+  "engine": "MACE-OFF23-small (float32)",
+  "system": "michael_w14 (59 atoms)",
+  "atoms": 59,
+  "threads": 1,
+  "ms_per_gradient": 137.75,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 120.33 ms); model load 1.14 s; anion geometry run as neutral (no charge input; timing only); other processes used 0.01 cores before the block"
+ },
+ {
+  "engine": "MACE-OFF23-small (float32)",
+  "system": "DA_pair (16 atoms)",
+  "atoms": 16,
+  "threads": 1,
+  "steps_per_s": 22.56,
+  "fs_per_wall_s": 11.24,
+  "ms_per_gradient": 44.32,
+  "notes": "NVE velocity Verlet dt=0.5 fs, 300 steps from 300 K; Etot drift +0.0021 eV over 150 fs; other processes used 0.01 cores before the block"
+ },
+ {
+  "engine": "MACE-OFF23-small (float32)",
+  "system": "michael_w14 (59 atoms)",
+  "atoms": 59,
+  "threads": 1,
+  "steps_per_s": 6.8,
+  "fs_per_wall_s": 3.39,
+  "ms_per_gradient": 147.06,
+  "notes": "NVE velocity Verlet dt=0.5 fs, 300 steps from 300 K; Etot drift +0.0087 eV over 150 fs; anion geometry run as neutral (no charge input; timing only); other processes used 0.01 cores before the block"
+ },
+ {
+  "engine": "MACE-OFF24-medium (float32)",
+  "system": "sn2_complex (7 atoms)",
+  "atoms": 7,
+  "threads": 1,
+  "ms_per_gradient": 56.16,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 54.23 ms); model load 0.09 s; anion geometry run as neutral (no charge input; timing only); other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "MACE-OFF24-medium (float32)",
+  "system": "DA_pair (16 atoms)",
+  "atoms": 16,
+  "threads": 1,
+  "ms_per_gradient": 132.54,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 120.52 ms); model load 0.09 s; other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "MACE-OFF24-medium (float32)",
+  "system": "michael_w5 (32 atoms)",
+  "atoms": 32,
+  "threads": 1,
+  "ms_per_gradient": 253.16,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 218.11 ms); model load 0.09 s; anion geometry run as neutral (no charge input; timing only); other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "MACE-OFF24-medium (float32)",
+  "system": "michael_w14 (59 atoms)",
+  "atoms": 59,
+  "threads": 1,
+  "ms_per_gradient": 485.51,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 437.37 ms); model load 0.09 s; anion geometry run as neutral (no charge input; timing only); other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "MACE-OFF24-medium (float32)",
+  "system": "DA_pair (16 atoms)",
+  "atoms": 16,
+  "threads": 1,
+  "steps_per_s": 7.67,
+  "fs_per_wall_s": 3.82,
+  "ms_per_gradient": 130.31,
+  "notes": "NVE velocity Verlet dt=0.5 fs, 300 steps from 300 K; Etot drift +0.0026 eV over 150 fs; other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "MACE-OFF24-medium (float32)",
+  "system": "michael_w14 (59 atoms)",
+  "atoms": 59,
+  "threads": 1,
+  "steps_per_s": 1.99,
+  "fs_per_wall_s": 0.99,
+  "ms_per_gradient": 502.1,
+  "notes": "NVE velocity Verlet dt=0.5 fs, 300 steps from 300 K; Etot drift +0.0089 eV over 150 fs; anion geometry run as neutral (no charge input; timing only); other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "Egret-1 (float32)",
+  "system": "sn2_complex (7 atoms)",
+  "atoms": 7,
+  "threads": 1,
+  "ms_per_gradient": 159.98,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 158.01 ms); model load 0.38 s; anion geometry run as neutral (no charge input; timing only); other processes used 0.01 cores before the block"
+ },
+ {
+  "engine": "Egret-1 (float32)",
+  "system": "DA_pair (16 atoms)",
+  "atoms": 16,
+  "threads": 1,
+  "ms_per_gradient": 414.37,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 365.51 ms); model load 0.38 s; other processes used 0.01 cores before the block"
+ },
+ {
+  "engine": "Egret-1 (float32)",
+  "system": "michael_w5 (32 atoms)",
+  "atoms": 32,
+  "threads": 1,
+  "ms_per_gradient": 803.14,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 707.69 ms); model load 0.38 s; anion geometry run as neutral (no charge input; timing only); other processes used 0.01 cores before the block"
+ },
+ {
+  "engine": "Egret-1 (float32)",
+  "system": "michael_w14 (59 atoms)",
+  "atoms": 59,
+  "threads": 1,
+  "ms_per_gradient": 1869.93,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 1713.25 ms); model load 0.38 s; anion geometry run as neutral (no charge input; timing only); other processes used 0.01 cores before the block"
+ },
+ {
+  "engine": "Egret-1 (float32)",
+  "system": "DA_pair (16 atoms)",
+  "atoms": 16,
+  "threads": 1,
+  "steps_per_s": 2.63,
+  "fs_per_wall_s": 1.31,
+  "ms_per_gradient": 379.62,
+  "notes": "NVE velocity Verlet dt=0.5 fs, 300 steps from 300 K; Etot drift +0.0029 eV over 150 fs; other processes used 0.01 cores before the block"
+ },
+ {
+  "engine": "Egret-1 (float32)",
+  "system": "michael_w14 (59 atoms)",
+  "atoms": 59,
+  "threads": 1,
+  "steps_per_s": 0.53,
+  "fs_per_wall_s": 0.26,
+  "ms_per_gradient": 1892.83,
+  "notes": "NVE velocity Verlet dt=0.5 fs, 300 steps from 300 K; Etot drift +0.0111 eV over 150 fs; anion geometry run as neutral (no charge input; timing only); other processes used 0.01 cores before the block"
+ },
+ {
+  "engine": "Egret-1t (float32)",
+  "system": "sn2_complex (7 atoms)",
+  "atoms": 7,
+  "threads": 1,
+  "ms_per_gradient": 177.44,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 148.56 ms); model load 2.3 s; anion geometry run as neutral (no charge input; timing only); other processes used 0.02 cores before the block"
+ },
+ {
+  "engine": "Egret-1t (float32)",
+  "system": "DA_pair (16 atoms)",
+  "atoms": 16,
+  "threads": 1,
+  "ms_per_gradient": 421.99,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 348.01 ms); model load 2.3 s; other processes used 0.02 cores before the block"
+ },
+ {
+  "engine": "Egret-1t (float32)",
+  "system": "michael_w5 (32 atoms)",
+  "atoms": 32,
+  "threads": 1,
+  "ms_per_gradient": 815.83,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 716.96 ms); model load 2.3 s; anion geometry run as neutral (no charge input; timing only); other processes used 0.02 cores before the block"
+ },
+ {
+  "engine": "Egret-1t (float32)",
+  "system": "michael_w14 (59 atoms)",
+  "atoms": 59,
+  "threads": 1,
+  "ms_per_gradient": 1948.75,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 1726.29 ms); model load 2.3 s; anion geometry run as neutral (no charge input; timing only); other processes used 0.02 cores before the block"
+ },
+ {
+  "engine": "Egret-1t (float32)",
+  "system": "DA_pair (16 atoms)",
+  "atoms": 16,
+  "threads": 1,
+  "steps_per_s": 2.4,
+  "fs_per_wall_s": 1.18,
+  "ms_per_gradient": 416.35,
+  "notes": "NVE velocity Verlet dt=0.5 fs, 60 steps from 300 K; Etot drift +0.0019 eV over 30 fs; other processes used 0.02 cores before the block"
+ },
+ {
+  "engine": "Egret-1t (float32)",
+  "system": "michael_w14 (59 atoms)",
+  "atoms": 59,
+  "threads": 1,
+  "steps_per_s": 0.53,
+  "fs_per_wall_s": 0.26,
+  "ms_per_gradient": 1891.75,
+  "notes": "NVE velocity Verlet dt=0.5 fs, 60 steps from 300 K; Etot drift +0.0030 eV over 30 fs; anion geometry run as neutral (no charge input; timing only); other processes used 0.02 cores before the block"
+ },
+ {
+  "engine": "Egret-1S (float32)",
+  "system": "sn2_complex (7 atoms)",
+  "atoms": 7,
+  "threads": 1,
+  "ms_per_gradient": 20.87,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 19.96 ms); model load 0.31 s; anion geometry run as neutral (no charge input; timing only); other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "Egret-1S (float32)",
+  "system": "DA_pair (16 atoms)",
+  "atoms": 16,
+  "threads": 1,
+  "ms_per_gradient": 36.31,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 32.87 ms); model load 0.31 s; other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "Egret-1S (float32)",
+  "system": "michael_w5 (32 atoms)",
+  "atoms": 32,
+  "threads": 1,
+  "ms_per_gradient": 48.39,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 44.75 ms); model load 0.31 s; anion geometry run as neutral (no charge input; timing only); other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "Egret-1S (float32)",
+  "system": "michael_w14 (59 atoms)",
+  "atoms": 59,
+  "threads": 1,
+  "ms_per_gradient": 86.36,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 80.90 ms); model load 0.31 s; anion geometry run as neutral (no charge input; timing only); other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "Egret-1S (float32)",
+  "system": "DA_pair (16 atoms)",
+  "atoms": 16,
+  "threads": 1,
+  "steps_per_s": 28.47,
+  "fs_per_wall_s": 14.19,
+  "ms_per_gradient": 35.12,
+  "notes": "NVE velocity Verlet dt=0.5 fs, 300 steps from 300 K; Etot drift +0.0028 eV over 150 fs; other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "Egret-1S (float32)",
+  "system": "michael_w14 (59 atoms)",
+  "atoms": 59,
+  "threads": 1,
+  "steps_per_s": 9.49,
+  "fs_per_wall_s": 4.73,
+  "ms_per_gradient": 105.32,
+  "notes": "NVE velocity Verlet dt=0.5 fs, 300 steps from 300 K; Etot drift +0.0091 eV over 150 fs; anion geometry run as neutral (no charge input; timing only); other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "Egret-1M (float32)",
+  "system": "sn2_complex (7 atoms)",
+  "atoms": 7,
+  "threads": 1,
+  "ms_per_gradient": 52.01,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 47.11 ms); model load 0.44 s; anion geometry run as neutral (no charge input; timing only); other processes used 0.02 cores before the block"
+ },
+ {
+  "engine": "Egret-1M (float32)",
+  "system": "DA_pair (16 atoms)",
+  "atoms": 16,
+  "threads": 1,
+  "ms_per_gradient": 118.86,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 105.31 ms); model load 0.44 s; other processes used 0.02 cores before the block"
+ },
+ {
+  "engine": "Egret-1M (float32)",
+  "system": "michael_w5 (32 atoms)",
+  "atoms": 32,
+  "threads": 1,
+  "ms_per_gradient": 213.09,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 181.56 ms); model load 0.44 s; anion geometry run as neutral (no charge input; timing only); other processes used 0.02 cores before the block"
+ },
+ {
+  "engine": "Egret-1M (float32)",
+  "system": "michael_w14 (59 atoms)",
+  "atoms": 59,
+  "threads": 1,
+  "ms_per_gradient": 407.7,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 338.69 ms); model load 0.44 s; anion geometry run as neutral (no charge input; timing only); other processes used 0.02 cores before the block"
+ },
+ {
+  "engine": "Egret-1M (float32)",
+  "system": "DA_pair (16 atoms)",
+  "atoms": 16,
+  "threads": 1,
+  "steps_per_s": 8.35,
+  "fs_per_wall_s": 4.16,
+  "ms_per_gradient": 119.82,
+  "notes": "NVE velocity Verlet dt=0.5 fs, 300 steps from 300 K; Etot drift +0.0024 eV over 150 fs; other processes used 0.02 cores before the block"
+ },
+ {
+  "engine": "Egret-1M (float32)",
+  "system": "michael_w14 (59 atoms)",
+  "atoms": 59,
+  "threads": 1,
+  "steps_per_s": 2.55,
+  "fs_per_wall_s": 1.26,
+  "ms_per_gradient": 391.73,
+  "notes": "NVE velocity Verlet dt=0.5 fs, 60 steps from 300 K; Etot drift +0.0023 eV over 30 fs; anion geometry run as neutral (no charge input; timing only); other processes used 0.02 cores before the block"
+ },
+ {
+  "engine": "ANI2x (ensemble of 8)",
+  "system": "sn2_complex (7 atoms)",
+  "atoms": 7,
+  "threads": 4,
+  "ms_per_gradient": 11.1,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 10.27 ms); model load 0.25 s; anion geometry run as neutral (no charge input; timing only); other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "ANI2x (ensemble of 8)",
+  "system": "DA_pair (16 atoms)",
+  "atoms": 16,
+  "threads": 4,
+  "ms_per_gradient": 8.09,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 7.90 ms); model load 0.25 s; other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "ANI2x (ensemble of 8)",
+  "system": "michael_w5 (32 atoms)",
+  "atoms": 32,
+  "threads": 4,
+  "ms_per_gradient": 13.48,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 12.98 ms); model load 0.25 s; anion geometry run as neutral (no charge input; timing only); other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "ANI2x (ensemble of 8)",
+  "system": "michael_w14 (59 atoms)",
+  "atoms": 59,
+  "threads": 4,
+  "ms_per_gradient": 18.6,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 15.90 ms); model load 0.25 s; anion geometry run as neutral (no charge input; timing only); other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "ANI2x (ensemble of 8)",
+  "system": "DA_pair (16 atoms)",
+  "atoms": 16,
+  "threads": 4,
+  "steps_per_s": 114.69,
+  "fs_per_wall_s": 57.16,
+  "ms_per_gradient": 8.72,
+  "notes": "NVE velocity Verlet dt=0.5 fs, 300 steps from 300 K; Etot drift +0.0018 eV over 150 fs; other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "ANI2x (ensemble of 8)",
+  "system": "michael_w14 (59 atoms)",
+  "atoms": 59,
+  "threads": 4,
+  "steps_per_s": 48.46,
+  "fs_per_wall_s": 24.15,
+  "ms_per_gradient": 20.63,
+  "notes": "NVE velocity Verlet dt=0.5 fs, 300 steps from 300 K; Etot drift +0.0095 eV over 150 fs; anion geometry run as neutral (no charge input; timing only); other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "ANI2x[member 0]",
+  "system": "sn2_complex (7 atoms)",
+  "atoms": 7,
+  "threads": 4,
+  "ms_per_gradient": 4.04,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 3.70 ms); model load 0.15 s; anion geometry run as neutral (no charge input; timing only); other processes used 0.01 cores before the block"
+ },
+ {
+  "engine": "ANI2x[member 0]",
+  "system": "DA_pair (16 atoms)",
+  "atoms": 16,
+  "threads": 4,
+  "ms_per_gradient": 3.65,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 3.41 ms); model load 0.15 s; other processes used 0.01 cores before the block"
+ },
+ {
+  "engine": "ANI2x[member 0]",
+  "system": "michael_w5 (32 atoms)",
+  "atoms": 32,
+  "threads": 4,
+  "ms_per_gradient": 3.54,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 3.26 ms); model load 0.15 s; anion geometry run as neutral (no charge input; timing only); other processes used 0.01 cores before the block"
+ },
+ {
+  "engine": "ANI2x[member 0]",
+  "system": "michael_w14 (59 atoms)",
+  "atoms": 59,
+  "threads": 4,
+  "ms_per_gradient": 4.33,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 4.01 ms); model load 0.15 s; anion geometry run as neutral (no charge input; timing only); other processes used 0.01 cores before the block"
+ },
+ {
+  "engine": "ANI2x[member 0]",
+  "system": "DA_pair (16 atoms)",
+  "atoms": 16,
+  "threads": 4,
+  "steps_per_s": 344.25,
+  "fs_per_wall_s": 171.55,
+  "ms_per_gradient": 2.9,
+  "notes": "NVE velocity Verlet dt=0.5 fs, 300 steps from 300 K; Etot drift +0.0015 eV over 150 fs; other processes used 0.01 cores before the block"
+ },
+ {
+  "engine": "ANI2x[member 0]",
+  "system": "michael_w14 (59 atoms)",
+  "atoms": 59,
+  "threads": 4,
+  "steps_per_s": 227.04,
+  "fs_per_wall_s": 113.14,
+  "ms_per_gradient": 4.4,
+  "notes": "NVE velocity Verlet dt=0.5 fs, 300 steps from 300 K; Etot drift +0.0069 eV over 150 fs; anion geometry run as neutral (no charge input; timing only); other processes used 0.01 cores before the block"
+ },
+ {
+  "engine": "ANI1xnr (ensemble of 8)",
+  "system": "sn2_complex (7 atoms)",
+  "atoms": 7,
+  "threads": 4,
+  "ms_per_gradient": 10.82,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 8.41 ms); model load 0.11 s; Cl/S->O substituted (timing only); anion geometry run as neutral (no charge input; timing only); other processes used 0.05 cores before the block"
+ },
+ {
+  "engine": "ANI1xnr (ensemble of 8)",
+  "system": "DA_pair (16 atoms)",
+  "atoms": 16,
+  "threads": 4,
+  "ms_per_gradient": 7.21,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 6.89 ms); model load 0.11 s; other processes used 0.05 cores before the block"
+ },
+ {
+  "engine": "ANI1xnr (ensemble of 8)",
+  "system": "michael_w5 (32 atoms)",
+  "atoms": 32,
+  "threads": 4,
+  "ms_per_gradient": 10.49,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 9.34 ms); model load 0.11 s; Cl/S->O substituted (timing only); anion geometry run as neutral (no charge input; timing only); other processes used 0.05 cores before the block"
+ },
+ {
+  "engine": "ANI1xnr (ensemble of 8)",
+  "system": "michael_w14 (59 atoms)",
+  "atoms": 59,
+  "threads": 4,
+  "ms_per_gradient": 12.99,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 11.90 ms); model load 0.11 s; Cl/S->O substituted (timing only); anion geometry run as neutral (no charge input; timing only); other processes used 0.05 cores before the block"
+ },
+ {
+  "engine": "ANI1xnr (ensemble of 8)",
+  "system": "DA_pair (16 atoms)",
+  "atoms": 16,
+  "threads": 4,
+  "steps_per_s": 119.64,
+  "fs_per_wall_s": 59.62,
+  "ms_per_gradient": 8.36,
+  "notes": "NVE velocity Verlet dt=0.5 fs, 300 steps from 300 K; Etot drift +0.0018 eV over 150 fs; other processes used 0.05 cores before the block"
+ },
+ {
+  "engine": "ANI1xnr (ensemble of 8)",
+  "system": "michael_w14 (59 atoms)",
+  "atoms": 59,
+  "threads": 4,
+  "steps_per_s": 77.78,
+  "fs_per_wall_s": 38.76,
+  "ms_per_gradient": 12.86,
+  "notes": "NVE velocity Verlet dt=0.5 fs, 300 steps from 300 K; Etot drift +0.0011 eV over 150 fs; Cl/S->O substituted (timing only); anion geometry run as neutral (no charge input; timing only); other processes used 0.05 cores before the block"
+ },
+ {
+  "engine": "ANI1xnr[member 0]",
+  "system": "sn2_complex (7 atoms)",
+  "atoms": 7,
+  "threads": 4,
+  "ms_per_gradient": 2.8,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 2.61 ms); model load 0.06 s; Cl/S->O substituted (timing only); anion geometry run as neutral (no charge input; timing only); other processes used 0.01 cores before the block"
+ },
+ {
+  "engine": "ANI1xnr[member 0]",
+  "system": "DA_pair (16 atoms)",
+  "atoms": 16,
+  "threads": 4,
+  "ms_per_gradient": 3.13,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 2.87 ms); model load 0.06 s; other processes used 0.01 cores before the block"
+ },
+ {
+  "engine": "ANI1xnr[member 0]",
+  "system": "michael_w5 (32 atoms)",
+  "atoms": 32,
+  "threads": 4,
+  "ms_per_gradient": 3.43,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 3.30 ms); model load 0.06 s; Cl/S->O substituted (timing only); anion geometry run as neutral (no charge input; timing only); other processes used 0.01 cores before the block"
+ },
+ {
+  "engine": "ANI1xnr[member 0]",
+  "system": "michael_w14 (59 atoms)",
+  "atoms": 59,
+  "threads": 4,
+  "ms_per_gradient": 5.52,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 4.07 ms); model load 0.06 s; Cl/S->O substituted (timing only); anion geometry run as neutral (no charge input; timing only); other processes used 0.01 cores before the block"
+ },
+ {
+  "engine": "ANI1xnr[member 0]",
+  "system": "DA_pair (16 atoms)",
+  "atoms": 16,
+  "threads": 4,
+  "steps_per_s": 288.58,
+  "fs_per_wall_s": 143.81,
+  "ms_per_gradient": 3.47,
+  "notes": "NVE velocity Verlet dt=0.5 fs, 300 steps from 300 K; Etot drift +0.0015 eV over 150 fs; other processes used 0.01 cores before the block"
+ },
+ {
+  "engine": "ANI1xnr[member 0]",
+  "system": "michael_w14 (59 atoms)",
+  "atoms": 59,
+  "threads": 4,
+  "steps_per_s": 215.63,
+  "fs_per_wall_s": 107.46,
+  "ms_per_gradient": 4.64,
+  "notes": "NVE velocity Verlet dt=0.5 fs, 300 steps from 300 K; Etot drift +0.0062 eV over 150 fs; Cl/S->O substituted (timing only); anion geometry run as neutral (no charge input; timing only); other processes used 0.01 cores before the block"
+ },
+ {
+  "engine": "AIMNet2 (wB97M-D3, member 0)",
+  "system": "sn2_complex (7 atoms)",
+  "atoms": 7,
+  "threads": 4,
+  "ms_per_gradient": 8.87,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 8.17 ms); model load 6.15 s; other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "AIMNet2 (wB97M-D3, member 0)",
+  "system": "DA_pair (16 atoms)",
+  "atoms": 16,
+  "threads": 4,
+  "ms_per_gradient": 12.09,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 10.90 ms); model load 6.15 s; other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "AIMNet2 (wB97M-D3, member 0)",
+  "system": "michael_w5 (32 atoms)",
+  "atoms": 32,
+  "threads": 4,
+  "ms_per_gradient": 14.61,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 12.28 ms); model load 6.15 s; other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "AIMNet2 (wB97M-D3, member 0)",
+  "system": "michael_w14 (59 atoms)",
+  "atoms": 59,
+  "threads": 4,
+  "ms_per_gradient": 18.14,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 16.56 ms); model load 6.15 s; other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "AIMNet2 (wB97M-D3, member 0)",
+  "system": "DA_pair (16 atoms)",
+  "atoms": 16,
+  "threads": 4,
+  "steps_per_s": 83.25,
+  "fs_per_wall_s": 41.49,
+  "ms_per_gradient": 12.01,
+  "notes": "NVE velocity Verlet dt=0.5 fs, 300 steps from 300 K; Etot drift +0.0022 eV over 150 fs; other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "AIMNet2 (wB97M-D3, member 0)",
+  "system": "michael_w14 (59 atoms)",
+  "atoms": 59,
+  "threads": 4,
+  "steps_per_s": 45.94,
+  "fs_per_wall_s": 22.89,
+  "ms_per_gradient": 21.77,
+  "notes": "NVE velocity Verlet dt=0.5 fs, 300 steps from 300 K; Etot drift +0.0086 eV over 150 fs; other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "AIMNet2-NSE (open-shell wB97M, member 0)",
+  "system": "sn2_complex (7 atoms)",
+  "atoms": 7,
+  "threads": 4,
+  "ms_per_gradient": 10.98,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 8.41 ms); model load 0.15 s; other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "AIMNet2-NSE (open-shell wB97M, member 0)",
+  "system": "DA_pair (16 atoms)",
+  "atoms": 16,
+  "threads": 4,
+  "ms_per_gradient": 15.22,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 10.35 ms); model load 0.15 s; other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "AIMNet2-NSE (open-shell wB97M, member 0)",
+  "system": "michael_w5 (32 atoms)",
+  "atoms": 32,
+  "threads": 4,
+  "ms_per_gradient": 15.2,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 13.97 ms); model load 0.15 s; other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "AIMNet2-NSE (open-shell wB97M, member 0)",
+  "system": "michael_w14 (59 atoms)",
+  "atoms": 59,
+  "threads": 4,
+  "ms_per_gradient": 24.07,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 21.43 ms); model load 0.15 s; other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "AIMNet2-NSE (open-shell wB97M, member 0)",
+  "system": "DA_pair (16 atoms)",
+  "atoms": 16,
+  "threads": 4,
+  "steps_per_s": 82.75,
+  "fs_per_wall_s": 41.24,
+  "ms_per_gradient": 12.08,
+  "notes": "NVE velocity Verlet dt=0.5 fs, 300 steps from 300 K; Etot drift +0.0017 eV over 150 fs; other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "AIMNet2-NSE (open-shell wB97M, member 0)",
+  "system": "michael_w14 (59 atoms)",
+  "atoms": 59,
+  "threads": 4,
+  "steps_per_s": 41.29,
+  "fs_per_wall_s": 20.57,
+  "ms_per_gradient": 24.22,
+  "notes": "NVE velocity Verlet dt=0.5 fs, 300 steps from 300 K; Etot drift +0.0052 eV over 150 fs; other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "AIMNet2-rxn (member 0)",
+  "system": "sn2_complex (7 atoms)",
+  "atoms": 7,
+  "threads": 4,
+  "ms_per_gradient": 9.58,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 8.93 ms); model load 0.13 s; Cl/S->O substituted (timing only); anion geometry run as neutral (no charge input; timing only); other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "AIMNet2-rxn (member 0)",
+  "system": "DA_pair (16 atoms)",
+  "atoms": 16,
+  "threads": 4,
+  "ms_per_gradient": 12.27,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 11.55 ms); model load 0.13 s; other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "AIMNet2-rxn (member 0)",
+  "system": "michael_w5 (32 atoms)",
+  "atoms": 32,
+  "threads": 4,
+  "ms_per_gradient": 14.15,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 12.90 ms); model load 0.13 s; Cl/S->O substituted (timing only); anion geometry run as neutral (no charge input; timing only); other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "AIMNet2-rxn (member 0)",
+  "system": "michael_w14 (59 atoms)",
+  "atoms": 59,
+  "threads": 4,
+  "ms_per_gradient": 22.06,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 19.72 ms); model load 0.13 s; Cl/S->O substituted (timing only); anion geometry run as neutral (no charge input; timing only); other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "AIMNet2-rxn (member 0)",
+  "system": "DA_pair (16 atoms)",
+  "atoms": 16,
+  "threads": 4,
+  "steps_per_s": 84.08,
+  "fs_per_wall_s": 41.9,
+  "ms_per_gradient": 11.89,
+  "notes": "NVE velocity Verlet dt=0.5 fs, 300 steps from 300 K; Etot drift +0.0022 eV over 150 fs; other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "AIMNet2-rxn (member 0)",
+  "system": "michael_w14 (59 atoms)",
+  "atoms": 59,
+  "threads": 4,
+  "steps_per_s": 49.47,
+  "fs_per_wall_s": 24.65,
+  "ms_per_gradient": 20.22,
+  "notes": "NVE velocity Verlet dt=0.5 fs, 300 steps from 300 K; Etot drift +0.0037 eV over 150 fs; Cl/S->O substituted (timing only); anion geometry run as neutral (no charge input; timing only); other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "MACE-OFF23-small (float32)",
+  "system": "sn2_complex (7 atoms)",
+  "atoms": 7,
+  "threads": 4,
+  "ms_per_gradient": 15.89,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 15.31 ms); model load 1.2 s; anion geometry run as neutral (no charge input; timing only); other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "MACE-OFF23-small (float32)",
+  "system": "DA_pair (16 atoms)",
+  "atoms": 16,
+  "threads": 4,
+  "ms_per_gradient": 27.71,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 25.36 ms); model load 1.2 s; other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "MACE-OFF23-small (float32)",
+  "system": "michael_w5 (32 atoms)",
+  "atoms": 32,
+  "threads": 4,
+  "ms_per_gradient": 39.79,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 34.69 ms); model load 1.2 s; anion geometry run as neutral (no charge input; timing only); other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "MACE-OFF23-small (float32)",
+  "system": "michael_w14 (59 atoms)",
+  "atoms": 59,
+  "threads": 4,
+  "ms_per_gradient": 56.95,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 50.07 ms); model load 1.2 s; anion geometry run as neutral (no charge input; timing only); other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "MACE-OFF23-small (float32)",
+  "system": "DA_pair (16 atoms)",
+  "atoms": 16,
+  "threads": 4,
+  "steps_per_s": 42.68,
+  "fs_per_wall_s": 21.27,
+  "ms_per_gradient": 23.43,
+  "notes": "NVE velocity Verlet dt=0.5 fs, 300 steps from 300 K; Etot drift +0.0021 eV over 150 fs; other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "MACE-OFF23-small (float32)",
+  "system": "michael_w14 (59 atoms)",
+  "atoms": 59,
+  "threads": 4,
+  "steps_per_s": 15.84,
+  "fs_per_wall_s": 7.9,
+  "ms_per_gradient": 63.12,
+  "notes": "NVE velocity Verlet dt=0.5 fs, 300 steps from 300 K; Etot drift +0.0087 eV over 150 fs; anion geometry run as neutral (no charge input; timing only); other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "MACE-OFF24-medium (float32)",
+  "system": "sn2_complex (7 atoms)",
+  "atoms": 7,
+  "threads": 4,
+  "ms_per_gradient": 37.69,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 29.08 ms); model load 0.11 s; anion geometry run as neutral (no charge input; timing only); other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "MACE-OFF24-medium (float32)",
+  "system": "DA_pair (16 atoms)",
+  "atoms": 16,
+  "threads": 4,
+  "ms_per_gradient": 58.98,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 48.48 ms); model load 0.11 s; other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "MACE-OFF24-medium (float32)",
+  "system": "michael_w5 (32 atoms)",
+  "atoms": 32,
+  "threads": 4,
+  "ms_per_gradient": 94.85,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 86.90 ms); model load 0.11 s; anion geometry run as neutral (no charge input; timing only); other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "MACE-OFF24-medium (float32)",
+  "system": "michael_w14 (59 atoms)",
+  "atoms": 59,
+  "threads": 4,
+  "ms_per_gradient": 170.78,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 151.18 ms); model load 0.11 s; anion geometry run as neutral (no charge input; timing only); other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "MACE-OFF24-medium (float32)",
+  "system": "DA_pair (16 atoms)",
+  "atoms": 16,
+  "threads": 4,
+  "steps_per_s": 16.93,
+  "fs_per_wall_s": 8.44,
+  "ms_per_gradient": 59.07,
+  "notes": "NVE velocity Verlet dt=0.5 fs, 300 steps from 300 K; Etot drift +0.0026 eV over 150 fs; other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "MACE-OFF24-medium (float32)",
+  "system": "michael_w14 (59 atoms)",
+  "atoms": 59,
+  "threads": 4,
+  "steps_per_s": 5.32,
+  "fs_per_wall_s": 2.65,
+  "ms_per_gradient": 188.05,
+  "notes": "NVE velocity Verlet dt=0.5 fs, 300 steps from 300 K; Etot drift +0.0089 eV over 150 fs; anion geometry run as neutral (no charge input; timing only); other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "Egret-1 (float32)",
+  "system": "sn2_complex (7 atoms)",
+  "atoms": 7,
+  "threads": 4,
+  "ms_per_gradient": 63.85,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 56.91 ms); model load 0.36 s; anion geometry run as neutral (no charge input; timing only); other processes used 0.01 cores before the block"
+ },
+ {
+  "engine": "Egret-1 (float32)",
+  "system": "DA_pair (16 atoms)",
+  "atoms": 16,
+  "threads": 4,
+  "ms_per_gradient": 131.78,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 117.82 ms); model load 0.36 s; other processes used 0.01 cores before the block"
+ },
+ {
+  "engine": "Egret-1 (float32)",
+  "system": "michael_w5 (32 atoms)",
+  "atoms": 32,
+  "threads": 4,
+  "ms_per_gradient": 260.91,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 232.73 ms); model load 0.36 s; anion geometry run as neutral (no charge input; timing only); other processes used 0.01 cores before the block"
+ },
+ {
+  "engine": "Egret-1 (float32)",
+  "system": "michael_w14 (59 atoms)",
+  "atoms": 59,
+  "threads": 4,
+  "ms_per_gradient": 641.78,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 579.37 ms); model load 0.36 s; anion geometry run as neutral (no charge input; timing only); other processes used 0.01 cores before the block"
+ },
+ {
+  "engine": "Egret-1 (float32)",
+  "system": "DA_pair (16 atoms)",
+  "atoms": 16,
+  "threads": 4,
+  "steps_per_s": 7.31,
+  "fs_per_wall_s": 3.64,
+  "ms_per_gradient": 136.86,
+  "notes": "NVE velocity Verlet dt=0.5 fs, 300 steps from 300 K; Etot drift +0.0029 eV over 150 fs; other processes used 0.01 cores before the block"
+ },
+ {
+  "engine": "Egret-1 (float32)",
+  "system": "michael_w14 (59 atoms)",
+  "atoms": 59,
+  "threads": 4,
+  "steps_per_s": 1.6,
+  "fs_per_wall_s": 0.79,
+  "ms_per_gradient": 625.73,
+  "notes": "NVE velocity Verlet dt=0.5 fs, 60 steps from 300 K; Etot drift +0.0065 eV over 30 fs; anion geometry run as neutral (no charge input; timing only); other processes used 0.01 cores before the block"
+ },
+ {
+  "engine": "Egret-1t (float32)",
+  "system": "sn2_complex (7 atoms)",
+  "atoms": 7,
+  "threads": 4,
+  "ms_per_gradient": 63.34,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 57.32 ms); model load 0.28 s; anion geometry run as neutral (no charge input; timing only); other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "Egret-1t (float32)",
+  "system": "DA_pair (16 atoms)",
+  "atoms": 16,
+  "threads": 4,
+  "ms_per_gradient": 128.94,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 116.52 ms); model load 0.28 s; other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "Egret-1t (float32)",
+  "system": "michael_w5 (32 atoms)",
+  "atoms": 32,
+  "threads": 4,
+  "ms_per_gradient": 270.98,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 244.39 ms); model load 0.28 s; anion geometry run as neutral (no charge input; timing only); other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "Egret-1t (float32)",
+  "system": "michael_w14 (59 atoms)",
+  "atoms": 59,
+  "threads": 4,
+  "ms_per_gradient": 641.24,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 572.47 ms); model load 0.28 s; anion geometry run as neutral (no charge input; timing only); other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "Egret-1t (float32)",
+  "system": "DA_pair (16 atoms)",
+  "atoms": 16,
+  "threads": 4,
+  "steps_per_s": 7.19,
+  "fs_per_wall_s": 3.58,
+  "ms_per_gradient": 139.02,
+  "notes": "NVE velocity Verlet dt=0.5 fs, 300 steps from 300 K; Etot drift +0.0027 eV over 150 fs; other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "Egret-1t (float32)",
+  "system": "michael_w14 (59 atoms)",
+  "atoms": 59,
+  "threads": 4,
+  "steps_per_s": 1.55,
+  "fs_per_wall_s": 0.76,
+  "ms_per_gradient": 646.18,
+  "notes": "NVE velocity Verlet dt=0.5 fs, 60 steps from 300 K; Etot drift +0.0030 eV over 30 fs; anion geometry run as neutral (no charge input; timing only); other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "Egret-1S (float32)",
+  "system": "sn2_complex (7 atoms)",
+  "atoms": 7,
+  "threads": 4,
+  "ms_per_gradient": 16.26,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 14.68 ms); model load 0.26 s; anion geometry run as neutral (no charge input; timing only); other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "Egret-1S (float32)",
+  "system": "DA_pair (16 atoms)",
+  "atoms": 16,
+  "threads": 4,
+  "ms_per_gradient": 24.42,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 20.20 ms); model load 0.26 s; other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "Egret-1S (float32)",
+  "system": "michael_w5 (32 atoms)",
+  "atoms": 32,
+  "threads": 4,
+  "ms_per_gradient": 32.39,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 25.53 ms); model load 0.26 s; anion geometry run as neutral (no charge input; timing only); other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "Egret-1S (float32)",
+  "system": "michael_w14 (59 atoms)",
+  "atoms": 59,
+  "threads": 4,
+  "ms_per_gradient": 45.16,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 39.52 ms); model load 0.26 s; anion geometry run as neutral (no charge input; timing only); other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "Egret-1S (float32)",
+  "system": "DA_pair (16 atoms)",
+  "atoms": 16,
+  "threads": 4,
+  "steps_per_s": 46.43,
+  "fs_per_wall_s": 23.14,
+  "ms_per_gradient": 21.54,
+  "notes": "NVE velocity Verlet dt=0.5 fs, 300 steps from 300 K; Etot drift +0.0028 eV over 150 fs; other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "Egret-1S (float32)",
+  "system": "michael_w14 (59 atoms)",
+  "atoms": 59,
+  "threads": 4,
+  "steps_per_s": 23.32,
+  "fs_per_wall_s": 11.62,
+  "ms_per_gradient": 42.88,
+  "notes": "NVE velocity Verlet dt=0.5 fs, 300 steps from 300 K; Etot drift +0.0091 eV over 150 fs; anion geometry run as neutral (no charge input; timing only); other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "Egret-1M (float32)",
+  "system": "sn2_complex (7 atoms)",
+  "atoms": 7,
+  "threads": 4,
+  "ms_per_gradient": 30.62,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 27.89 ms); model load 0.31 s; anion geometry run as neutral (no charge input; timing only); other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "Egret-1M (float32)",
+  "system": "DA_pair (16 atoms)",
+  "atoms": 16,
+  "threads": 4,
+  "ms_per_gradient": 48.09,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 44.48 ms); model load 0.31 s; other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "Egret-1M (float32)",
+  "system": "michael_w5 (32 atoms)",
+  "atoms": 32,
+  "threads": 4,
+  "ms_per_gradient": 74.27,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 65.70 ms); model load 0.31 s; anion geometry run as neutral (no charge input; timing only); other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "Egret-1M (float32)",
+  "system": "michael_w14 (59 atoms)",
+  "atoms": 59,
+  "threads": 4,
+  "ms_per_gradient": 147.98,
+  "notes": "energy+forces, PyTorch 2.13.0+cpu CPU eager, median of 30 after 5 warm-up (min 131.75 ms); model load 0.31 s; anion geometry run as neutral (no charge input; timing only); other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "Egret-1M (float32)",
+  "system": "DA_pair (16 atoms)",
+  "atoms": 16,
+  "threads": 4,
+  "steps_per_s": 20.04,
+  "fs_per_wall_s": 9.99,
+  "ms_per_gradient": 49.9,
+  "notes": "NVE velocity Verlet dt=0.5 fs, 300 steps from 300 K; Etot drift +0.0024 eV over 150 fs; other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "Egret-1M (float32)",
+  "system": "michael_w14 (59 atoms)",
+  "atoms": 59,
+  "threads": 4,
+  "steps_per_s": 6.65,
+  "fs_per_wall_s": 3.32,
+  "ms_per_gradient": 150.28,
+  "notes": "NVE velocity Verlet dt=0.5 fs, 300 steps from 300 K; Etot drift +0.0078 eV over 150 fs; anion geometry run as neutral (no charge input; timing only); other processes used 0.0 cores before the block"
+ },
+ {
+  "engine": "ONNX ani2x_m0_nbl_ef.onnx (onnxruntime 1.32.0 CPU EP)",
+  "system": "sn2_complex (7 atoms)",
+  "atoms": 7,
+  "threads": 1,
+  "ms_per_gradient": 2.19,
+  "notes": "energy+forces in one ONNX graph; |dE| vs PyTorch 2.4e-03 eV, max |dF| 1.1e-05 eV/A; file 7.44 MB; other CPU 0.0 cores"
+ },
+ {
+  "engine": "ONNX ani2x_m0_nbl_ef.onnx (onnxruntime 1.32.0 CPU EP)",
+  "system": "DA_pair (16 atoms)",
+  "atoms": 16,
+  "threads": 1,
+  "ms_per_gradient": 1.98,
+  "notes": "energy+forces in one ONNX graph; |dE| vs PyTorch 1.2e-03 eV, max |dF| 4.0e-06 eV/A; file 7.44 MB; other CPU 0.0 cores"
+ },
+ {
+  "engine": "ONNX ani2x_m0_nbl_ef.onnx (onnxruntime 1.32.0 CPU EP)",
+  "system": "michael_w5 (32 atoms)",
+  "atoms": 32,
+  "threads": 1,
+  "ms_per_gradient": 4.55,
+  "notes": "energy+forces in one ONNX graph; |dE| vs PyTorch 1.4e-03 eV, max |dF| 9.1e-06 eV/A; file 7.44 MB; other CPU 0.0 cores"
+ },
+ {
+  "engine": "ONNX ani2x_m0_nbl_ef.onnx (onnxruntime 1.32.0 CPU EP)",
+  "system": "michael_w14 (59 atoms)",
+  "atoms": 59,
+  "threads": 1,
+  "ms_per_gradient": 7.97,
+  "notes": "energy+forces in one ONNX graph; |dE| vs PyTorch 6.4e-03 eV, max |dF| 9.8e-06 eV/A; file 7.44 MB; other CPU 0.0 cores"
+ },
+ {
+  "engine": "ONNX ani2x_m0_nbl_ef.onnx (onnxruntime 1.32.0 CPU EP)",
+  "system": "sn2_complex (7 atoms)",
+  "atoms": 7,
+  "threads": 4,
+  "ms_per_gradient": 1.61,
+  "notes": "energy+forces in one ONNX graph; |dE| vs PyTorch 2.4e-03 eV, max |dF| 1.1e-05 eV/A; file 7.44 MB; other CPU 0.02 cores"
+ },
+ {
+  "engine": "ONNX ani2x_m0_nbl_ef.onnx (onnxruntime 1.32.0 CPU EP)",
+  "system": "DA_pair (16 atoms)",
+  "atoms": 16,
+  "threads": 4,
+  "ms_per_gradient": 2.34,
+  "notes": "energy+forces in one ONNX graph; |dE| vs PyTorch 1.2e-03 eV, max |dF| 4.0e-06 eV/A; file 7.44 MB; other CPU 0.06 cores"
+ },
+ {
+  "engine": "ONNX ani2x_m0_nbl_ef.onnx (onnxruntime 1.32.0 CPU EP)",
+  "system": "michael_w5 (32 atoms)",
+  "atoms": 32,
+  "threads": 4,
+  "ms_per_gradient": 3.23,
+  "notes": "energy+forces in one ONNX graph; |dE| vs PyTorch 1.4e-03 eV, max |dF| 9.1e-06 eV/A; file 7.44 MB; other CPU 0.0 cores"
+ },
+ {
+  "engine": "ONNX ani2x_m0_nbl_ef.onnx (onnxruntime 1.32.0 CPU EP)",
+  "system": "michael_w14 (59 atoms)",
+  "atoms": 59,
+  "threads": 4,
+  "ms_per_gradient": 6.24,
+  "notes": "energy+forces in one ONNX graph; |dE| vs PyTorch 6.4e-03 eV, max |dF| 9.8e-06 eV/A; file 7.44 MB; other CPU 0.02 cores"
+ },
+ {
+  "engine": "ONNX ani1xnr_m0_nbl_ef.onnx (onnxruntime 1.32.0 CPU EP)",
+  "system": "sn2_complex (7 atoms)",
+  "atoms": 7,
+  "threads": 1,
+  "ms_per_gradient": 0.96,
+  "notes": "energy+forces in one ONNX graph; |dE| vs PyTorch 7.4e-05 eV, max |dF| 5.5e-06 eV/A; file 3.03 MB; other CPU 0.0 cores"
+ },
+ {
+  "engine": "ONNX ani1xnr_m0_nbl_ef.onnx (onnxruntime 1.32.0 CPU EP)",
+  "system": "DA_pair (16 atoms)",
+  "atoms": 16,
+  "threads": 1,
+  "ms_per_gradient": 1.64,
+  "notes": "energy+forces in one ONNX graph; |dE| vs PyTorch 9.5e-05 eV, max |dF| 4.3e-06 eV/A; file 3.03 MB; other CPU 0.0 cores"
+ },
+ {
+  "engine": "ONNX ani1xnr_m0_nbl_ef.onnx (onnxruntime 1.32.0 CPU EP)",
+  "system": "michael_w5 (32 atoms)",
+  "atoms": 32,
+  "threads": 1,
+  "ms_per_gradient": 3.1,
+  "notes": "energy+forces in one ONNX graph; |dE| vs PyTorch 4.5e-04 eV, max |dF| 6.7e-06 eV/A; file 3.03 MB; other CPU 0.04 cores"
+ },
+ {
+  "engine": "ONNX ani1xnr_m0_nbl_ef.onnx (onnxruntime 1.32.0 CPU EP)",
+  "system": "michael_w14 (59 atoms)",
+  "atoms": 59,
+  "threads": 1,
+  "ms_per_gradient": 5.16,
+  "notes": "energy+forces in one ONNX graph; |dE| vs PyTorch 1.6e-05 eV, max |dF| 1.0e-05 eV/A; file 3.03 MB; other CPU 0.0 cores"
+ },
+ {
+  "engine": "ONNX ani1xnr_m0_nbl_ef.onnx (onnxruntime 1.32.0 CPU EP)",
+  "system": "sn2_complex (7 atoms)",
+  "atoms": 7,
+  "threads": 4,
+  "ms_per_gradient": 1.15,
+  "notes": "energy+forces in one ONNX graph; |dE| vs PyTorch 7.4e-05 eV, max |dF| 5.5e-06 eV/A; file 3.03 MB; other CPU 0.0 cores"
+ },
+ {
+  "engine": "ONNX ani1xnr_m0_nbl_ef.onnx (onnxruntime 1.32.0 CPU EP)",
+  "system": "DA_pair (16 atoms)",
+  "atoms": 16,
+  "threads": 4,
+  "ms_per_gradient": 1.52,
+  "notes": "energy+forces in one ONNX graph; |dE| vs PyTorch 9.5e-05 eV, max |dF| 4.3e-06 eV/A; file 3.03 MB; other CPU 0.0 cores"
+ },
+ {
+  "engine": "ONNX ani1xnr_m0_nbl_ef.onnx (onnxruntime 1.32.0 CPU EP)",
+  "system": "michael_w5 (32 atoms)",
+  "atoms": 32,
+  "threads": 4,
+  "ms_per_gradient": 3.06,
+  "notes": "energy+forces in one ONNX graph; |dE| vs PyTorch 4.5e-04 eV, max |dF| 6.7e-06 eV/A; file 3.03 MB; other CPU 0.02 cores"
+ },
+ {
+  "engine": "ONNX ani1xnr_m0_nbl_ef.onnx (onnxruntime 1.32.0 CPU EP)",
+  "system": "michael_w14 (59 atoms)",
+  "atoms": 59,
+  "threads": 4,
+  "ms_per_gradient": 3.93,
+  "notes": "energy+forces in one ONNX graph; |dE| vs PyTorch 1.6e-05 eV, max |dF| 1.0e-05 eV/A; file 3.03 MB; other CPU 0.04 cores"
+ },
+ {
+  "engine": "ONNX ani2x_m0_dense_ef.onnx (onnxruntime 1.32.0 CPU EP)",
+  "system": "sn2_complex (7 atoms)",
+  "atoms": 7,
+  "threads": 1,
+  "ms_per_gradient": 2.85,
+  "notes": "energy+forces in one ONNX graph; |dE| vs PyTorch 2.4e-03 eV, max |dF| 8.9e-06 eV/A; file 7.45 MB; other CPU 0.0 cores"
+ },
+ {
+  "engine": "ONNX ani2x_m0_dense_ef.onnx (onnxruntime 1.32.0 CPU EP)",
+  "system": "DA_pair (16 atoms)",
+  "atoms": 16,
+  "threads": 1,
+  "ms_per_gradient": 7.51,
+  "notes": "energy+forces in one ONNX graph; |dE| vs PyTorch 1.2e-03 eV, max |dF| 3.5e-06 eV/A; file 7.45 MB; other CPU 0.0 cores"
+ },
+ {
+  "engine": "ONNX ani2x_m0_dense_ef.onnx (onnxruntime 1.32.0 CPU EP)",
+  "system": "michael_w5 (32 atoms)",
+  "atoms": 32,
+  "threads": 1,
+  "ms_per_gradient": 35.33,
+  "notes": "energy+forces in one ONNX graph; |dE| vs PyTorch 1.4e-03 eV, max |dF| 6.5e-06 eV/A; file 7.45 MB; other CPU 0.0 cores"
+ },
+ {
+  "engine": "ONNX ani2x_m0_dense_ef.onnx (onnxruntime 1.32.0 CPU EP)",
+  "system": "michael_w14 (59 atoms)",
+  "atoms": 59,
+  "threads": 1,
+  "ms_per_gradient": 217.83,
+  "notes": "energy+forces in one ONNX graph; |dE| vs PyTorch 6.4e-03 eV, max |dF| 8.6e-06 eV/A; file 7.45 MB; other CPU 0.0 cores"
+ },
+ {
+  "engine": "ONNX ani2x_m0_dense_ef.onnx (onnxruntime 1.32.0 CPU EP)",
+  "system": "sn2_complex (7 atoms)",
+  "atoms": 7,
+  "threads": 4,
+  "ms_per_gradient": 2.75,
+  "notes": "energy+forces in one ONNX graph; |dE| vs PyTorch 2.4e-03 eV, max |dF| 8.9e-06 eV/A; file 7.45 MB; other CPU 0.0 cores"
+ },
+ {
+  "engine": "ONNX ani2x_m0_dense_ef.onnx (onnxruntime 1.32.0 CPU EP)",
+  "system": "DA_pair (16 atoms)",
+  "atoms": 16,
+  "threads": 4,
+  "ms_per_gradient": 9.1,
+  "notes": "energy+forces in one ONNX graph; |dE| vs PyTorch 1.2e-03 eV, max |dF| 3.5e-06 eV/A; file 7.45 MB; other CPU 0.02 cores"
+ },
+ {
+  "engine": "ONNX ani2x_m0_dense_ef.onnx (onnxruntime 1.32.0 CPU EP)",
+  "system": "michael_w5 (32 atoms)",
+  "atoms": 32,
+  "threads": 4,
+  "ms_per_gradient": 31.18,
+  "notes": "energy+forces in one ONNX graph; |dE| vs PyTorch 1.4e-03 eV, max |dF| 6.5e-06 eV/A; file 7.45 MB; other CPU 0.0 cores"
+ },
+ {
+  "engine": "ONNX ani2x_m0_dense_ef.onnx (onnxruntime 1.32.0 CPU EP)",
+  "system": "michael_w14 (59 atoms)",
+  "atoms": 59,
+  "threads": 4,
+  "ms_per_gradient": 132.24,
+  "notes": "energy+forces in one ONNX graph; |dE| vs PyTorch 6.4e-03 eV, max |dF| 8.6e-06 eV/A; file 7.45 MB; other CPU 0.0 cores"
+ },
+ {
+  "engine": "ONNX aimnet2_m0_ef.onnx (onnxruntime 1.32.0 CPU EP)",
+  "system": "sn2_complex (7 atoms)",
+  "atoms": 7,
+  "threads": 1,
+  "ms_per_gradient": 3.73,
+  "notes": "energy+forces in one ONNX graph; |dE| vs PyTorch 3.5e-05 eV, max |dF| 3.7e-06 eV/A; file 11.93 MB; other CPU 0.0 cores"
+ },
+ {
+  "engine": "ONNX aimnet2_m0_ef.onnx (onnxruntime 1.32.0 CPU EP)",
+  "system": "DA_pair (16 atoms)",
+  "atoms": 16,
+  "threads": 1,
+  "ms_per_gradient": 10.88,
+  "notes": "energy+forces in one ONNX graph; |dE| vs PyTorch 9.1e-05 eV, max |dF| 4.2e-06 eV/A; file 11.93 MB; other CPU 0.0 cores"
+ },
+ {
+  "engine": "ONNX aimnet2_m0_ef.onnx (onnxruntime 1.32.0 CPU EP)",
+  "system": "michael_w5 (32 atoms)",
+  "atoms": 32,
+  "threads": 1,
+  "ms_per_gradient": 20.24,
+  "notes": "energy+forces in one ONNX graph; |dE| vs PyTorch 6.0e-04 eV, max |dF| 1.0e-05 eV/A; file 11.93 MB; other CPU 0.0 cores"
+ },
+ {
+  "engine": "ONNX aimnet2_m0_ef.onnx (onnxruntime 1.32.0 CPU EP)",
+  "system": "michael_w14 (59 atoms)",
+  "atoms": 59,
+  "threads": 1,
+  "ms_per_gradient": 43.29,
+  "notes": "energy+forces in one ONNX graph; |dE| vs PyTorch 1.2e-03 eV, max |dF| 8.5e-06 eV/A; file 11.93 MB; other CPU 0.0 cores"
+ },
+ {
+  "engine": "ONNX aimnet2_m0_ef.onnx (onnxruntime 1.32.0 CPU EP)",
+  "system": "sn2_complex (7 atoms)",
+  "atoms": 7,
+  "threads": 4,
+  "ms_per_gradient": 3.75,
+  "notes": "energy+forces in one ONNX graph; |dE| vs PyTorch 3.5e-05 eV, max |dF| 3.7e-06 eV/A; file 11.93 MB; other CPU 0.0 cores"
+ },
+ {
+  "engine": "ONNX aimnet2_m0_ef.onnx (onnxruntime 1.32.0 CPU EP)",
+  "system": "DA_pair (16 atoms)",
+  "atoms": 16,
+  "threads": 4,
+  "ms_per_gradient": 8.85,
+  "notes": "energy+forces in one ONNX graph; |dE| vs PyTorch 9.1e-05 eV, max |dF| 4.2e-06 eV/A; file 11.93 MB; other CPU 0.0 cores"
+ },
+ {
+  "engine": "ONNX aimnet2_m0_ef.onnx (onnxruntime 1.32.0 CPU EP)",
+  "system": "michael_w5 (32 atoms)",
+  "atoms": 32,
+  "threads": 4,
+  "ms_per_gradient": 17.81,
+  "notes": "energy+forces in one ONNX graph; |dE| vs PyTorch 6.0e-04 eV, max |dF| 1.0e-05 eV/A; file 11.93 MB; other CPU 0.0 cores"
+ },
+ {
+  "engine": "ONNX aimnet2_m0_ef.onnx (onnxruntime 1.32.0 CPU EP)",
+  "system": "michael_w14 (59 atoms)",
+  "atoms": 59,
+  "threads": 4,
+  "ms_per_gradient": 47.77,
+  "notes": "energy+forces in one ONNX graph; |dE| vs PyTorch 1.2e-03 eV, max |dF| 3.8e-02 eV/A; file 11.93 MB; other CPU 0.0 cores"
+ },
+ {
+  "engine": "ONNX mace-off23_small_ef.onnx (onnxruntime 1.32.0 CPU EP)",
+  "system": "sn2_complex (7 atoms)",
+  "atoms": 7,
+  "threads": 1,
+  "ms_per_gradient": 12.2,
+  "notes": "energy+forces in one ONNX graph; |dE| vs PyTorch 0.0e+00 eV, max |dF| 3.4e-06 eV/A; file 5.04 MB; other CPU 0.0 cores"
+ },
+ {
+  "engine": "ONNX mace-off23_small_ef.onnx (onnxruntime 1.32.0 CPU EP)",
+  "system": "DA_pair (16 atoms)",
+  "atoms": 16,
+  "threads": 1,
+  "ms_per_gradient": 46.75,
+  "notes": "energy+forces in one ONNX graph; |dE| vs PyTorch 0.0e+00 eV, max |dF| 3.7e-06 eV/A; file 5.04 MB; other CPU 0.0 cores"
+ },
+ {
+  "engine": "ONNX mace-off23_small_ef.onnx (onnxruntime 1.32.0 CPU EP)",
+  "system": "michael_w5 (32 atoms)",
+  "atoms": 32,
+  "threads": 1,
+  "ms_per_gradient": 73.16,
+  "notes": "energy+forces in one ONNX graph; |dE| vs PyTorch 0.0e+00 eV, max |dF| 7.0e-06 eV/A; file 5.04 MB; other CPU 0.0 cores"
+ },
+ {
+  "engine": "ONNX mace-off23_small_ef.onnx (onnxruntime 1.32.0 CPU EP)",
+  "system": "michael_w14 (59 atoms)",
+  "atoms": 59,
+  "threads": 1,
+  "ms_per_gradient": 168.96,
+  "notes": "energy+forces in one ONNX graph; |dE| vs PyTorch 0.0e+00 eV, max |dF| 7.7e-06 eV/A; file 5.04 MB; other CPU 0.0 cores"
+ },
+ {
+  "engine": "ONNX mace-off23_small_ef.onnx (onnxruntime 1.32.0 CPU EP)",
+  "system": "sn2_complex (7 atoms)",
+  "atoms": 7,
+  "threads": 4,
+  "ms_per_gradient": 17.34,
+  "notes": "energy+forces in one ONNX graph; |dE| vs PyTorch 0.0e+00 eV, max |dF| 3.4e-06 eV/A; file 5.04 MB; other CPU 0.04 cores"
+ },
+ {
+  "engine": "ONNX mace-off23_small_ef.onnx (onnxruntime 1.32.0 CPU EP)",
+  "system": "DA_pair (16 atoms)",
+  "atoms": 16,
+  "threads": 4,
+  "ms_per_gradient": 39.76,
+  "notes": "energy+forces in one ONNX graph; |dE| vs PyTorch 0.0e+00 eV, max |dF| 3.7e-06 eV/A; file 5.04 MB; other CPU 0.02 cores"
+ },
+ {
+  "engine": "ONNX mace-off23_small_ef.onnx (onnxruntime 1.32.0 CPU EP)",
+  "system": "michael_w5 (32 atoms)",
+  "atoms": 32,
+  "threads": 4,
+  "ms_per_gradient": 70.87,
+  "notes": "energy+forces in one ONNX graph; |dE| vs PyTorch 0.0e+00 eV, max |dF| 7.0e-06 eV/A; file 5.04 MB; other CPU 0.0 cores"
+ },
+ {
+  "engine": "ONNX mace-off23_small_ef.onnx (onnxruntime 1.32.0 CPU EP)",
+  "system": "michael_w14 (59 atoms)",
+  "atoms": 59,
+  "threads": 4,
+  "ms_per_gradient": 134.84,
+  "notes": "energy+forces in one ONNX graph; |dE| vs PyTorch 0.0e+00 eV, max |dF| 7.7e-06 eV/A; file 5.04 MB; other CPU 0.0 cores"
+ },
+ {
+  "engine": "ONNX egret_1s_ef.onnx (onnxruntime 1.32.0 CPU EP)",
+  "system": "DA_pair (16 atoms)",
+  "atoms": 16,
+  "threads": 1,
+  "ms_per_gradient": 46.34,
+  "notes": "energy+forces in one ONNX graph; |dE| vs PyTorch 0.0e+00 eV, max |dF| 3.9e-06 eV/A; file 9.71 MB; other CPU 0.0 cores"
+ },
+ {
+  "engine": "ONNX egret_1s_ef.onnx (onnxruntime 1.32.0 CPU EP)",
+  "system": "DA_pair (16 atoms)",
+  "atoms": 16,
+  "threads": 4,
+  "ms_per_gradient": 41.28,
+  "notes": "energy+forces in one ONNX graph; |dE| vs PyTorch 0.0e+00 eV, max |dF| 3.9e-06 eV/A; file 9.71 MB; other CPU 0.02 cores"
+ }
+]

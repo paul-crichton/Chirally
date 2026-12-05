@@ -1,0 +1,135 @@
+{
+ "default_headless__coop_coep": {
+  "crossOriginIsolated": true,
+  "sab": true,
+  "hw": 4,
+  "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "gpu": true,
+  "adapter": null
+ },
+ "default_headless__no_headers": {
+  "crossOriginIsolated": false,
+  "sab": false,
+  "hw": 4,
+  "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "gpu": true,
+  "adapter": null
+ },
+ "unsafe_webgpu__coop_coep": {
+  "crossOriginIsolated": true,
+  "sab": true,
+  "hw": 4,
+  "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "gpu": true,
+  "adapter": {
+   "info": {
+    "vendor": "google",
+    "architecture": "swiftshader",
+    "description": "",
+    "isFallback": true
+   },
+   "features": [
+    "depth32float-stencil8",
+    "rg11b10ufloat-renderable",
+    "bgra8unorm-storage",
+    "texture-compression-bc",
+    "chromium-experimental-sampling-resource-table",
+    "core-features-and-limits",
+    "chromium-experimental-timestamp-query-inside-passes",
+    "float32-filterable",
+    "indirect-first-instance",
+    "texture-compression-astc-sliced-3d",
+    "float32-blendable",
+    "subgroup-size-control",
+    "texture-compression-unaligned",
+    "texture-compression-astc",
+    "texture-compression-etc2",
+    "depth-clip-control",
+    "texture-compression-bc-sliced-3d",
+    "clip-distances",
+    "timestamp-query",
+    "texture-component-swizzle"
+   ],
+   "maxBuffer": 1073741824
+  },
+  "device": true
+ },
+ "unsafe_webgpu_vulkan_swiftshader__coop_coep": {
+  "crossOriginIsolated": true,
+  "sab": true,
+  "hw": 4,
+  "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "gpu": true,
+  "adapter": {
+   "info": {
+    "vendor": "google",
+    "architecture": "swiftshader",
+    "description": "",
+    "isFallback": true
+   },
+   "features": [
+    "depth32float-stencil8",
+    "rg11b10ufloat-renderable",
+    "bgra8unorm-storage",
+    "texture-compression-bc",
+    "core-features-and-limits",
+    "chromium-experimental-sampling-resource-table",
+    "chromium-experimental-timestamp-query-inside-passes",
+    "float32-filterable",
+    "indirect-first-instance",
+    "texture-compression-astc-sliced-3d",
+    "float32-blendable",
+    "subgroup-size-control",
+    "texture-compression-unaligned",
+    "texture-compression-astc",
+    "texture-compression-etc2",
+    "depth-clip-control",
+    "texture-compression-bc-sliced-3d",
+    "timestamp-query",
+    "clip-distances",
+    "texture-component-swizzle"
+   ],
+   "maxBuffer": 1073741824
+  },
+  "device": true
+ },
+ "unsafe_webgpu_swiftshader_ignore_blocklist__coop_coep": {
+  "crossOriginIsolated": true,
+  "sab": true,
+  "hw": 4,
+  "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "gpu": true,
+  "adapter": {
+   "info": {
+    "vendor": "google",
+    "architecture": "swiftshader",
+    "description": "",
+    "isFallback": true
+   },
+   "features": [
+    "depth32float-stencil8",
+    "rg11b10ufloat-renderable",
+    "bgra8unorm-storage",
+    "texture-compression-bc",
+    "core-features-and-limits",
+    "chromium-experimental-sampling-resource-table",
+    "chromium-experimental-timestamp-query-inside-passes",
+    "float32-filterable",
+    "indirect-first-instance",
+    "texture-compression-astc-sliced-3d",
+    "float32-blendable",
+    "subgroup-size-control",
+    "texture-compression-unaligned",
+    "texture-compression-astc",
+    "texture-compression-etc2",
+    "depth-clip-control",
+    "texture-compression-bc-sliced-3d",
+    "timestamp-query",
+    "clip-distances",
+    "texture-component-swizzle"
+   ],
+   "maxBuffer": 1073741824
+  },
+  "device": true
+ }
+}

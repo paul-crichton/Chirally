@@ -1,0 +1,201 @@
+{
+ "ANI1xnr": {
+  "engine": "ANI1xnr (ensemble of 8)",
+  "barrier_vs_separated_kcal": 32.19,
+  "r_at_max_A": 2.25,
+  "vdW_complex_min_kcal": 0.28,
+  "r_complex_A": 3.3,
+  "reaction_energy_kcal": -16.15,
+  "product_CC_A": [
+   1.567,
+   1.567
+  ],
+  "product_converged": true,
+  "reactants_converged": [
+   true,
+   true
+  ],
+  "methyl": {
+   "pair_10A_mult1_minus_2CH3_kcal": 0.6,
+   "ethane_minus_2CH3_kcal": -80.36,
+   "ethane_CC_A": 1.54
+  }
+ },
+ "ANI2x": {
+  "engine": "ANI2x (ensemble of 8)",
+  "barrier_vs_separated_kcal": 43.88,
+  "r_at_max_A": 2.1,
+  "vdW_complex_min_kcal": -3.9,
+  "r_complex_A": 3.4,
+  "reaction_energy_kcal": -52.58,
+  "product_CC_A": [
+   1.542,
+   1.542
+  ],
+  "product_converged": true,
+  "reactants_converged": [
+   true,
+   true
+  ],
+  "methyl": {
+   "pair_10A_mult1_minus_2CH3_kcal": 1.22,
+   "ethane_minus_2CH3_kcal": -244.7,
+   "ethane_CC_A": 1.526
+  }
+ },
+ "EGRET_1T": {
+  "engine": "Egret-1t (float32)",
+  "barrier_vs_separated_kcal": 24.37,
+  "r_at_max_A": 2.3,
+  "vdW_complex_min_kcal": -1.16,
+  "r_complex_A": 3.4,
+  "reaction_energy_kcal": -42.74,
+  "product_CC_A": [
+   1.537,
+   1.537
+  ],
+  "product_converged": true,
+  "reactants_converged": [
+   true,
+   true
+  ],
+  "methyl": {
+   "pair_10A_mult1_minus_2CH3_kcal": 2.74,
+   "ethane_minus_2CH3_kcal": -132.19,
+   "ethane_CC_A": 1.524
+  }
+ },
+ "MACE-OFF23_small": {
+  "engine": "MACE-OFF23-small (float32)",
+  "barrier_vs_separated_kcal": 34.45,
+  "r_at_max_A": 2.0,
+  "vdW_complex_min_kcal": -2.34,
+  "r_complex_A": 3.4,
+  "reaction_energy_kcal": -42.34,
+  "product_CC_A": [
+   1.535,
+   1.535
+  ],
+  "product_converged": true,
+  "reactants_converged": [
+   true,
+   true
+  ],
+  "methyl": {
+   "pair_10A_mult1_minus_2CH3_kcal": 0.24,
+   "ethane_minus_2CH3_kcal": -118.54,
+   "ethane_CC_A": 1.524
+  }
+ },
+ "MACE-OFF24_medium": {
+  "engine": "MACE-OFF24-medium (float32)",
+  "barrier_vs_separated_kcal": 53.56,
+  "r_at_max_A": 2.05,
+  "vdW_complex_min_kcal": -1.95,
+  "r_complex_A": 3.4,
+  "reaction_energy_kcal": -42.5,
+  "product_CC_A": [
+   1.537,
+   1.537
+  ],
+  "product_converged": true,
+  "reactants_converged": [
+   true,
+   true
+  ],
+  "methyl": {
+   "pair_10A_mult1_minus_2CH3_kcal": 0.01,
+   "ethane_minus_2CH3_kcal": -115.68,
+   "ethane_CC_A": 1.524
+  }
+ },
+ "aimnet2-2025": {
+  "engine": "AIMNet2-2025 (B97-3c, member 0)",
+  "barrier_vs_separated_kcal": 11.77,
+  "r_at_max_A": 2.25,
+  "vdW_complex_min_kcal": -1.98,
+  "r_complex_A": 3.4,
+  "reaction_energy_kcal": -41.19,
+  "product_CC_A": [
+   1.537,
+   1.537
+  ],
+  "product_converged": true,
+  "reactants_converged": [
+   true,
+   true
+  ],
+  "methyl": {
+   "pair_10A_mult1_minus_2CH3_kcal": 0.05,
+   "ethane_minus_2CH3_kcal": -127.07,
+   "ethane_CC_A": 1.516
+  }
+ },
+ "aimnet2-nse": {
+  "engine": "AIMNet2-NSE (open-shell wB97M, member 0)",
+  "barrier_vs_separated_kcal": 20.55,
+  "r_at_max_A": 2.2,
+  "vdW_complex_min_kcal": -1.35,
+  "r_complex_A": 3.4,
+  "reaction_energy_kcal": -41.66,
+  "product_CC_A": [
+   1.542,
+   1.542
+  ],
+  "product_converged": true,
+  "reactants_converged": [
+   true,
+   true
+  ],
+  "methyl": {
+   "pair_10A_mult1_minus_2CH3_kcal": 89.86,
+   "pair_10A_mult3_minus_2CH3_kcal": 0.23,
+   "ethane_minus_2CH3_kcal": -98.61,
+   "ethane_CC_A": 1.527
+  }
+ },
+ "aimnet2-rxn": {
+  "engine": "AIMNet2-rxn (member 0)",
+  "barrier_vs_separated_kcal": 18.23,
+  "r_at_max_A": 2.2,
+  "vdW_complex_min_kcal": -1.6,
+  "r_complex_A": 3.4,
+  "reaction_energy_kcal": -41.95,
+  "product_CC_A": [
+   1.538,
+   1.538
+  ],
+  "product_converged": true,
+  "reactants_converged": [
+   true,
+   true
+  ],
+  "methyl": {
+   "pair_10A_mult1_minus_2CH3_kcal": 0.14,
+   "ethane_minus_2CH3_kcal": -185.71,
+   "ethane_CC_A": 1.526
+  }
+ },
+ "aimnet2": {
+  "engine": "AIMNet2 (wB97M-D3, member 0)",
+  "barrier_vs_separated_kcal": 15.58,
+  "r_at_max_A": 2.2,
+  "vdW_complex_min_kcal": -4.1,
+  "r_complex_A": 3.4,
+  "reaction_energy_kcal": -44.9,
+  "product_CC_A": [
+   1.54,
+   1.54
+  ],
+  "product_converged": true,
+  "reactants_converged": [
+   true,
+   true
+  ],
+  "methyl": {
+   "pair_10A_mult1_minus_2CH3_kcal": 0.11,
+   "ethane_minus_2CH3_kcal": -202.07,
+   "ethane_CC_A": 1.523
+  }
+ }
+}

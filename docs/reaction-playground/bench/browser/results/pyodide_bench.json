@@ -1,0 +1,63 @@
+{
+ "pyodide_version": "314.0.8",
+ "load_ms": 1794,
+ "numpy_load_ms": 841,
+ "available": {
+  "pyscf": null,
+  "ase": null,
+  "rdkit": null,
+  "openmm": null,
+  "tblite": null,
+  "xtb": null,
+  "psi4": null,
+  "torch": null,
+  "onnxruntime": null,
+  "scipy": "1.18.0",
+  "scikit-learn": "1.8.0",
+  "sisl": "0.16.4",
+  "freesasa": "2.2.1",
+  "biopython": "1.87"
+ },
+ "micropip_ase": {
+  "ok": true,
+  "version": "3.30.0",
+  "ms": 5473
+ },
+ "bench": {
+  "python": "3.14.2",
+  "platform": "Emscripten-5.0.3-wasm32-32bit",
+  "numpy": "2.4.6",
+  "lj_allpairs_N16": {
+   "median_ms": 0.05286373437500026,
+   "min_ms": 0.05216828710937621
+  },
+  "lj_allpairs_N100": {
+   "median_ms": 0.8338423124999994,
+   "min_ms": 0.7653358124999898
+  },
+  "eigh_50": {
+   "median_ms": 0.4317149843749979,
+   "min_ms": 0.4130739531250094
+  },
+  "eigh_100": {
+   "median_ms": 2.7602845000000986,
+   "min_ms": 2.705377249999974
+  },
+  "eigh_250": {
+   "median_ms": 29.851105000000544,
+   "min_ms": 29.188522000000106
+  },
+  "matmul_100": {
+   "median_ms": 0.5962983124999932,
+   "min_ms": 0.5774128437499859
+  },
+  "matmul_300": {
+   "median_ms": 18.75437450000028,
+   "min_ms": 18.62299849999971
+  },
+  "pyloop_100bonds": {
+   "median_ms": 0.09531516601562692,
+   "min_ms": 0.09340956835937608
+  }
+ }
+}

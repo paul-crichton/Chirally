@@ -1,0 +1,170 @@
+{
+ "model": "EGRET_1S",
+ "batch_keys": {
+  "atomic_numbers": [
+   16
+  ],
+  "batch": [
+   16
+  ],
+  "cell": [
+   3,
+   3
+  ],
+  "charges": [
+   16
+  ],
+  "charges_weight": [
+   1
+  ],
+  "density_coefficients": [
+   16,
+   1
+  ],
+  "dipole": [
+   1,
+   3
+  ],
+  "dipole_weight": [
+   1,
+   3
+  ],
+  "edge_index": [
+   2,
+   206
+  ],
+  "elec_temp": [
+   1
+  ],
+  "energy": [
+   1
+  ],
+  "energy_weight": [
+   1
+  ],
+  "external_field": [
+   1,
+   3
+  ],
+  "fermi_level": [
+   1
+  ],
+  "forces": [
+   16,
+   3
+  ],
+  "forces_weight": [
+   1
+  ],
+  "head": [
+   1
+  ],
+  "magforces": [
+   16,
+   3
+  ],
+  "magforces_weight": [
+   1
+  ],
+  "magmom": [
+   16,
+   3
+  ],
+  "node_attrs": [
+   16,
+   10
+  ],
+  "pbc": [
+   1,
+   3
+  ],
+  "polarizability": [
+   1,
+   3,
+   3
+  ],
+  "polarizability_weight": [
+   1,
+   3,
+   3
+  ],
+  "positions": [
+   16,
+   3
+  ],
+  "ptr": [
+   2
+  ],
+  "rcell": [
+   3,
+   3
+  ],
+  "shifts": [
+   206,
+   3
+  ],
+  "stress": [
+   1,
+   3,
+   3
+  ],
+  "stress_weight": [
+   1
+  ],
+  "total_charge": [
+   1
+  ],
+  "total_spin": [
+   1
+  ],
+  "unit_shifts": [
+   206,
+   3
+  ],
+  "virials": [
+   1,
+   3,
+   3
+  ],
+  "virials_weight": [
+   1
+  ],
+  "volume": [
+   1
+  ],
+  "weight": [
+   1
+  ]
+ },
+ "fx_input_vs_calc_dE": 0.0,
+ "make_fx_s": 2.27,
+ "export_s": 22.47,
+ "index_fix": "casts inserted: 55",
+ "onnx_file": "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/mlip/onnx/egret_1s_ef.onnx",
+ "onnx_input_shapes": [
+  [
+   "positions",
+   [
+    16,
+    3
+   ]
+  ],
+  [
+   "node_attrs",
+   [
+    16,
+    10
+   ]
+  ],
+  [
+   "edge_index",
+   [
+    2,
+    206
+   ]
+  ]
+ ],
+ "ort_ms_16atoms": 41.12095849995967,
+ "ort_dE": 0.0,
+ "ort_dF": 3.8817524909973145e-06
+}

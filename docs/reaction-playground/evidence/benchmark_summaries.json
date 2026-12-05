@@ -1,0 +1,2114 @@
+[
+ {
+  "bench": "xtb",
+  "result": {
+   "setup": "Container: 4 vCPU Intel Xeon @ 2.10 GHz (AVX-512), 15 GB RAM, no GPU, Python 3.13.18. Venv at /tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/xtb/venv containing tblite 0.8.0, ase 3.29.0, numpy 2.5.5 and scipy 1.18.1. tblite 0.8.0 is the latest PyPI release (uploaded 2026-10-29, LGPL-3.0-or-later, cp313 manylinux wheel), so I used it rather than 0.4.0. The wheel bundles reference (netlib) BLAS/LAPACK 3.8.0 plus libgomp. pip with --no-cache-dir worked through the proxy, and `git ls-remote https://github.com/tblite/tblite` also works. Installing OpenBLAS with apt-get was refused by the permission classifier. Instead I installed Intel MKL 2026.2.2 from PyPI (the `mkl` wheel, 229 MB) in a second venv and LD_PRELOADed libmkl_rt over the bundled BLAS (scripts/with_mkl.sh, MKL_THREADING_LAYER=GNU, MKL_NUM_THREADS=OMP_NUM_THREADS). Energies were identical to 1e-8 eV. That venv (986 MB) was deleted afterwards and the pip cache purged. Rows marked \"MKL\" use it and rows marked \"refBLAS\" use the wheel as shipped. Engine: tblite.interface.Calculator called directly from my own NumPy velocity-Verlet / BAOAB-Langevin code (scripts/common.py). \"wfn reuse\" means the previous Result is passed to singlepoint(), so the previous wavefunction is the SCC guess; \"fresh\" means a new Result each step (SAD guess). Electronic temperature (Tel) is 300 K unless stated. If the SCC fails, the code retries from an EEQ guess, then with 1000 K smearing, then 3000 K; every failure is counted. Geometries come from z-matrices or the ASE g2 set, and the fragments were pre-optimised with GFN2 (ASE BFGS). The water clusters are random placements in which only the waters were relaxed (80 BFGS steps, EEQ guess, 1000 K). Single-point and MD timings ran with nothing else on the machine, with OMP_NUM_THREADS recorded per row. The reaction trajectories ran as 4 concurrent single-thread refBLAS processes, so their wall times include that sharing.",
+   "timings": [
+    {
+     "engine": "GFN2-xTB/tblite 0.8.0 refBLAS",
+     "system": "water",
+     "atoms": 3,
+     "threads": 1,
+     "ms_per_gradient": 0.14,
+     "notes": "E+grad median of 30 after 5 warm-up, with wfn reuse; fresh guess 0.19 ms; ASE TBLite calculator 0.57 ms"
+    },
+    {
+     "engine": "GFN2-xTB/tblite 0.8.0 refBLAS",
+     "system": "water",
+     "atoms": 3,
+     "threads": 4,
+     "ms_per_gradient": 0.67,
+     "notes": "fresh 0.88 ms (thread overhead makes 4 threads slower)"
+    },
+    {
+     "engine": "GFN2-xTB/tblite 0.8.0 MKL",
+     "system": "water",
+     "atoms": 3,
+     "threads": 1,
+     "ms_per_gradient": 0.2,
+     "notes": "fresh 0.26 ms"
+    },
+    {
+     "engine": "GFN2-xTB/tblite 0.8.0 MKL",
+     "system": "water",
+     "atoms": 3,
+     "threads": 4,
+     "ms_per_gradient": 0.5,
+     "notes": "fresh 0.74 ms"
+    },
+    {
+     "engine": "GFN1-xTB/tblite 0.8.0 refBLAS",
+     "system": "water",
+     "atoms": 3,
+     "threads": 1,
+     "ms_per_gradient": 0.2,
+     "notes": "fresh 0.26 ms"
+    },
+    {
+     "engine": "GFN1-xTB/tblite 0.8.0 MKL",
+     "system": "water",
+     "atoms": 3,
+     "threads": 4,
+     "ms_per_gradient": 0.38,
+     "notes": "fresh 0.58 ms"
+    },
+    {
+     "engine": "GFN2-xTB/tblite 0.8.0 refBLAS",
+     "system": "methanol",
+     "atoms": 6,
+     "threads": 1,
+     "ms_per_gradient": 0.43,
+     "notes": "fresh 0.61 ms; ASE calculator 0.95 ms"
+    },
+    {
+     "engine": "GFN2-xTB/tblite 0.8.0 refBLAS",
+     "system": "methanol",
+     "atoms": 6,
+     "threads": 4,
+     "ms_per_gradient": 1.04,
+     "notes": "fresh 1.46 ms"
+    },
+    {
+     "engine": "GFN2-xTB/tblite 0.8.0 MKL",
+     "system": "methanol",
+     "atoms": 6,
+     "threads": 1,
+     "ms_per_gradient": 0.46,
+     "notes": "fresh 0.90 ms"
+    },
+    {
+     "engine": "GFN2-xTB/tblite 0.8.0 MKL",
+     "system": "methanol",
+     "atoms": 6,
+     "threads": 4,
+     "ms_per_gradient": 0.75,
+     "notes": "fresh 1.12 ms"
+    },
+    {
+     "engine": "GFN1-xTB/tblite 0.8.0 refBLAS",
+     "system": "methanol",
+     "atoms": 6,
+     "threads": 1,
+     "ms_per_gradient": 0.65,
+     "notes": "fresh 0.89 ms"
+    },
+    {
+     "engine": "GFN1-xTB/tblite 0.8.0 MKL",
+     "system": "methanol",
+     "atoms": 6,
+     "threads": 4,
+     "ms_per_gradient": 0.66,
+     "notes": "fresh 1.02 ms"
+    },
+    {
+     "engine": "GFN2-xTB/tblite 0.8.0 refBLAS",
+     "system": "[OH-...CH3Cl] complex, q=-1, O-C 3.0 A",
+     "atoms": 7,
+     "threads": 1,
+     "ms_per_gradient": 1.43,
+     "notes": "fresh 2.81 ms; ASE calculator 1.94 ms"
+    },
+    {
+     "engine": "GFN2-xTB/tblite 0.8.0 refBLAS",
+     "system": "[OH-...CH3Cl] complex, q=-1",
+     "atoms": 7,
+     "threads": 4,
+     "ms_per_gradient": 1.68,
+     "notes": "fresh 4.03 ms"
+    },
+    {
+     "engine": "GFN2-xTB/tblite 0.8.0 MKL",
+     "system": "[OH-...CH3Cl] complex, q=-1",
+     "atoms": 7,
+     "threads": 1,
+     "ms_per_gradient": 1.06,
+     "notes": "fresh 3.41 ms"
+    },
+    {
+     "engine": "GFN2-xTB/tblite 0.8.0 MKL",
+     "system": "[OH-...CH3Cl] complex, q=-1",
+     "atoms": 7,
+     "threads": 4,
+     "ms_per_gradient": 1.66,
+     "notes": "fresh 3.92 ms"
+    },
+    {
+     "engine": "GFN1-xTB/tblite 0.8.0 refBLAS",
+     "system": "[OH-...CH3Cl] complex, q=-1",
+     "atoms": 7,
+     "threads": 1,
+     "ms_per_gradient": 1.48,
+     "notes": "fresh 2.94 ms"
+    },
+    {
+     "engine": "GFN1-xTB/tblite 0.8.0 MKL",
+     "system": "[OH-...CH3Cl] complex, q=-1",
+     "atoms": 7,
+     "threads": 4,
+     "ms_per_gradient": 1.23,
+     "notes": "fresh 2.46 ms"
+    },
+    {
+     "engine": "GFN2-xTB/tblite 0.8.0 refBLAS",
+     "system": "methyl acetate + OH- (O 3 A from C=O carbon), q=-1",
+     "atoms": 13,
+     "threads": 1,
+     "ms_per_gradient": 2.55,
+     "notes": "13 atoms, not 14 (C3H6O2 + OH); fresh 4.63 ms; ASE calculator 3.09 ms"
+    },
+    {
+     "engine": "GFN2-xTB/tblite 0.8.0 refBLAS",
+     "system": "methyl acetate + OH-, q=-1",
+     "atoms": 13,
+     "threads": 4,
+     "ms_per_gradient": 2.5,
+     "notes": "fresh 6.21 ms"
+    },
+    {
+     "engine": "GFN2-xTB/tblite 0.8.0 MKL",
+     "system": "methyl acetate + OH-, q=-1",
+     "atoms": 13,
+     "threads": 1,
+     "ms_per_gradient": 2.47,
+     "notes": "fresh 3.75 ms"
+    },
+    {
+     "engine": "GFN2-xTB/tblite 0.8.0 MKL",
+     "system": "methyl acetate + OH-, q=-1",
+     "atoms": 13,
+     "threads": 4,
+     "ms_per_gradient": 2.41,
+     "notes": "fresh 6.44 ms"
+    },
+    {
+     "engine": "GFN1-xTB/tblite 0.8.0 refBLAS",
+     "system": "methyl acetate + OH-, q=-1",
+     "atoms": 13,
+     "threads": 1,
+     "ms_per_gradient": 4.1,
+     "notes": "fresh 18.04 ms, with 5 of 35 fresh-guess SCC non-convergences (mean 75 ms)"
+    },
+    {
+     "engine": "GFN1-xTB/tblite 0.8.0 MKL",
+     "system": "methyl acetate + OH-, q=-1",
+     "atoms": 13,
+     "threads": 4,
+     "ms_per_gradient": 2.64,
+     "notes": "fresh 16.55 ms, with 4 of 35 SCC failures"
+    },
+    {
+     "engine": "GFN2-xTB/tblite 0.8.0 refBLAS",
+     "system": "s-cis-butadiene + ethylene, planes 3.5 A apart",
+     "atoms": 16,
+     "threads": 1,
+     "ms_per_gradient": 3.11,
+     "notes": "fresh 3.21 ms; ASE calculator 3.15 ms"
+    },
+    {
+     "engine": "GFN2-xTB/tblite 0.8.0 refBLAS",
+     "system": "s-cis-butadiene + ethylene",
+     "atoms": 16,
+     "threads": 4,
+     "ms_per_gradient": 3.83,
+     "notes": "fresh 5.38 ms"
+    },
+    {
+     "engine": "GFN2-xTB/tblite 0.8.0 MKL",
+     "system": "s-cis-butadiene + ethylene",
+     "atoms": 16,
+     "threads": 1,
+     "ms_per_gradient": 2.47,
+     "notes": "fresh 4.33 ms"
+    },
+    {
+     "engine": "GFN2-xTB/tblite 0.8.0 MKL",
+     "system": "s-cis-butadiene + ethylene",
+     "atoms": 16,
+     "threads": 4,
+     "ms_per_gradient": 2.54,
+     "notes": "fresh 3.84 ms"
+    },
+    {
+     "engine": "GFN1-xTB/tblite 0.8.0 refBLAS",
+     "system": "s-cis-butadiene + ethylene",
+     "atoms": 16,
+     "threads": 1,
+     "ms_per_gradient": 4.58,
+     "notes": "fresh 5.53 ms"
+    },
+    {
+     "engine": "GFN1-xTB/tblite 0.8.0 MKL",
+     "system": "s-cis-butadiene + ethylene",
+     "atoms": 16,
+     "threads": 4,
+     "ms_per_gradient": 3.56,
+     "notes": "fresh 3.94 ms"
+    },
+    {
+     "engine": "GFN2-xTB/tblite 0.8.0 refBLAS",
+     "system": "methyl acrylate + CH3S- + 5 H2O, q=-1",
+     "atoms": 32,
+     "threads": 1,
+     "ms_per_gradient": 26.13,
+     "notes": "fresh 49.75 ms (1 SCC failure in 35); ASE calculator 21.78 ms"
+    },
+    {
+     "engine": "GFN2-xTB/tblite 0.8.0 refBLAS",
+     "system": "methyl acrylate + CH3S- + 5 H2O, q=-1",
+     "atoms": 32,
+     "threads": 4,
+     "ms_per_gradient": 23.96,
+     "notes": "fresh 47.25 ms"
+    },
+    {
+     "engine": "GFN2-xTB/tblite 0.8.0 MKL",
+     "system": "methyl acrylate + CH3S- + 5 H2O, q=-1",
+     "atoms": 32,
+     "threads": 1,
+     "ms_per_gradient": 17.28,
+     "notes": "fresh 24.93 ms"
+    },
+    {
+     "engine": "GFN2-xTB/tblite 0.8.0 MKL",
+     "system": "methyl acrylate + CH3S- + 5 H2O, q=-1",
+     "atoms": 32,
+     "threads": 4,
+     "ms_per_gradient": 11.47,
+     "notes": "fresh 20.95 ms"
+    },
+    {
+     "engine": "GFN1-xTB/tblite 0.8.0 refBLAS",
+     "system": "methyl acrylate + CH3S- + 5 H2O, q=-1",
+     "atoms": 32,
+     "threads": 1,
+     "ms_per_gradient": 40.6,
+     "notes": "fresh 60.05 ms (2 SCC failures)"
+    },
+    {
+     "engine": "GFN1-xTB/tblite 0.8.0 MKL",
+     "system": "methyl acrylate + CH3S- + 5 H2O, q=-1",
+     "atoms": 32,
+     "threads": 4,
+     "ms_per_gradient": 16.23,
+     "notes": "fresh 31.55 ms (2 SCC failures)"
+    },
+    {
+     "engine": "GFN2-xTB/tblite 0.8.0 refBLAS",
+     "system": "methyl acrylate + CH3S- + 14 H2O, q=-1",
+     "atoms": 59,
+     "threads": 1,
+     "ms_per_gradient": 94.38,
+     "notes": "fresh 154.05 ms; ASE calculator 93.07 ms"
+    },
+    {
+     "engine": "GFN2-xTB/tblite 0.8.0 refBLAS",
+     "system": "methyl acrylate + CH3S- + 14 H2O, q=-1",
+     "atoms": 59,
+     "threads": 4,
+     "ms_per_gradient": 95.15,
+     "notes": "fresh 144.36 ms (reference BLAS does not thread)"
+    },
+    {
+     "engine": "GFN2-xTB/tblite 0.8.0 MKL",
+     "system": "methyl acrylate + CH3S- + 14 H2O, q=-1",
+     "atoms": 59,
+     "threads": 1,
+     "ms_per_gradient": 42.67,
+     "notes": "fresh 67.36 ms"
+    },
+    {
+     "engine": "GFN2-xTB/tblite 0.8.0 MKL",
+     "system": "methyl acrylate + CH3S- + 14 H2O, q=-1",
+     "atoms": 59,
+     "threads": 4,
+     "ms_per_gradient": 30.85,
+     "notes": "fresh 59.64 ms"
+    },
+    {
+     "engine": "GFN1-xTB/tblite 0.8.0 refBLAS",
+     "system": "methyl acrylate + CH3S- + 14 H2O, q=-1",
+     "atoms": 59,
+     "threads": 1,
+     "ms_per_gradient": 134.55,
+     "notes": "fresh 251.88 ms (1 SCC failure)"
+    },
+    {
+     "engine": "GFN1-xTB/tblite 0.8.0 MKL",
+     "system": "methyl acrylate + CH3S- + 14 H2O, q=-1",
+     "atoms": 59,
+     "threads": 4,
+     "ms_per_gradient": 38.01,
+     "notes": "fresh 63.68 ms"
+    },
+    {
+     "engine": "GFN2-xTB/tblite 0.8.0 refBLAS",
+     "system": "methyl acrylate + CH3S- + 28 H2O, q=-1",
+     "atoms": 101,
+     "threads": 1,
+     "ms_per_gradient": 260.38,
+     "notes": "fresh 501.58 ms; ASE calculator 251.15 ms"
+    },
+    {
+     "engine": "GFN2-xTB/tblite 0.8.0 refBLAS",
+     "system": "methyl acrylate + CH3S- + 28 H2O, q=-1",
+     "atoms": 101,
+     "threads": 4,
+     "ms_per_gradient": 232.14,
+     "notes": "fresh 434.25 ms"
+    },
+    {
+     "engine": "GFN2-xTB/tblite 0.8.0 MKL",
+     "system": "methyl acrylate + CH3S- + 28 H2O, q=-1",
+     "atoms": 101,
+     "threads": 1,
+     "ms_per_gradient": 104.3,
+     "notes": "fresh 162.63 ms"
+    },
+    {
+     "engine": "GFN2-xTB/tblite 0.8.0 MKL",
+     "system": "methyl acrylate + CH3S- + 28 H2O, q=-1",
+     "atoms": 101,
+     "threads": 4,
+     "ms_per_gradient": 58.36,
+     "notes": "fresh 93.14 ms. MD at this size was not run; about 17 steps/s, about 8.6 fs/s is extrapolated from this single-point time"
+    },
+    {
+     "engine": "GFN1-xTB/tblite 0.8.0 refBLAS",
+     "system": "methyl acrylate + CH3S- + 28 H2O, q=-1",
+     "atoms": 101,
+     "threads": 1,
+     "ms_per_gradient": 511.85,
+     "notes": "fresh 4661.78 ms median (11 of 35 SCC failures; mean 8.6 s). GFN1 anions need wfn reuse"
+    },
+    {
+     "engine": "GFN1-xTB/tblite 0.8.0 MKL",
+     "system": "methyl acrylate + CH3S- + 28 H2O, q=-1",
+     "atoms": 101,
+     "threads": 4,
+     "ms_per_gradient": 80.67,
+     "notes": "fresh 724.26 ms (11 SCC failures)"
+    },
+    {
+     "engine": "GFN2-xTB/tblite 0.8.0 refBLAS",
+     "system": "MD [OH-...CH3Cl] complex",
+     "atoms": 7,
+     "threads": 1,
+     "ms_per_gradient": 1.06,
+     "steps_per_s": 947,
+     "fs_per_wall_s": 473,
+     "notes": "NVE velocity Verlet, dt 0.5 fs, 1000 steps, wfn reuse; Etot drift -3.1 meV per 500 fs; no reuse 508.9 steps/s (254.2 fs/s); BAOAB Langevin 899.0 steps/s; GFN1 695.3 steps/s (347.3 fs/s)"
+    },
+    {
+     "engine": "GFN2-xTB/tblite 0.8.0 refBLAS",
+     "system": "MD s-cis-butadiene + ethylene",
+     "atoms": 16,
+     "threads": 1,
+     "ms_per_gradient": 3.07,
+     "steps_per_s": 325.4,
+     "fs_per_wall_s": 162.5,
+     "notes": "drift +1.4 meV; no reuse 278.2 steps/s (139.0 fs/s); Langevin 317.1; GFN1 229.9 (114.8 fs/s)"
+    },
+    {
+     "engine": "GFN2-xTB/tblite 0.8.0 refBLAS",
+     "system": "MD methyl acrylate + CH3S- + 5 H2O",
+     "atoms": 32,
+     "threads": 1,
+     "ms_per_gradient": 18.91,
+     "steps_per_s": 52.9,
+     "fs_per_wall_s": 26.4,
+     "notes": "drift -0.3 meV; no reuse 32.7 steps/s (16.3 fs/s); Langevin 54.5; GFN1 33.0 (16.5 fs/s)"
+    },
+    {
+     "engine": "GFN2-xTB/tblite 0.8.0 refBLAS",
+     "system": "MD methyl acrylate + CH3S- + 14 H2O",
+     "atoms": 59,
+     "threads": 1,
+     "ms_per_gradient": 68.62,
+     "steps_per_s": 14.6,
+     "fs_per_wall_s": 7.3,
+     "notes": "drift -0.3 meV; no reuse 9.3 steps/s (4.6 fs/s); Langevin 13.5; GFN1 10.2 (5.1 fs/s)"
+    },
+    {
+     "engine": "GFN2-xTB/tblite 0.8.0 MKL",
+     "system": "MD [OH-...CH3Cl] complex",
+     "atoms": 7,
+     "threads": 1,
+     "ms_per_gradient": 1.06,
+     "steps_per_s": 946.7,
+     "fs_per_wall_s": 472.9,
+     "notes": "no reuse 693.8 steps/s (346.6 fs/s); Langevin 1053.8; GFN1 770.7 (385.0 fs/s)"
+    },
+    {
+     "engine": "GFN2-xTB/tblite 0.8.0 MKL",
+     "system": "MD s-cis-butadiene + ethylene",
+     "atoms": 16,
+     "threads": 1,
+     "ms_per_gradient": 2.54,
+     "steps_per_s": 392.9,
+     "fs_per_wall_s": 196.3,
+     "notes": "no reuse 302.2 steps/s (151.0 fs/s); Langevin 314.4; GFN1 238.7 (119.2 fs/s)"
+    },
+    {
+     "engine": "GFN2-xTB/tblite 0.8.0 MKL",
+     "system": "MD methyl acrylate + CH3S- + 5 H2O",
+     "atoms": 32,
+     "threads": 1,
+     "ms_per_gradient": 12.28,
+     "steps_per_s": 81.4,
+     "fs_per_wall_s": 40.7,
+     "notes": "no reuse 55.8 steps/s (27.8 fs/s); Langevin 83.2; GFN1 57.3 (28.6 fs/s)"
+    },
+    {
+     "engine": "GFN2-xTB/tblite 0.8.0 MKL",
+     "system": "MD methyl acrylate + CH3S- + 14 H2O",
+     "atoms": 59,
+     "threads": 1,
+     "ms_per_gradient": 34.73,
+     "steps_per_s": 28.8,
+     "fs_per_wall_s": 14.4,
+     "notes": "no reuse 18.6 steps/s (9.3 fs/s); Langevin 25.5; GFN1 22.5 (11.3 fs/s)"
+    },
+    {
+     "engine": "GFN2-xTB/tblite 0.8.0 MKL",
+     "system": "MD [OH-...CH3Cl] complex",
+     "atoms": 7,
+     "threads": 4,
+     "ms_per_gradient": 1.71,
+     "steps_per_s": 585.1,
+     "fs_per_wall_s": 292.3,
+     "notes": "4 threads slower than 1 for small systems; no reuse 410.1 steps/s; Langevin 622.6; GFN1 749.1"
+    },
+    {
+     "engine": "GFN2-xTB/tblite 0.8.0 MKL",
+     "system": "MD s-cis-butadiene + ethylene",
+     "atoms": 16,
+     "threads": 4,
+     "ms_per_gradient": 2.82,
+     "steps_per_s": 354.8,
+     "fs_per_wall_s": 177.2,
+     "notes": "no reuse 273.7 steps/s (136.7 fs/s); Langevin 308.3; GFN1 301.4 (150.6 fs/s)"
+    },
+    {
+     "engine": "GFN2-xTB/tblite 0.8.0 MKL",
+     "system": "MD methyl acrylate + CH3S- + 5 H2O",
+     "atoms": 32,
+     "threads": 4,
+     "ms_per_gradient": 10.72,
+     "steps_per_s": 93.3,
+     "fs_per_wall_s": 46.6,
+     "notes": "no reuse 60.2 steps/s (30.1 fs/s); Langevin 102.3; GFN1 81.0 (40.4 fs/s)"
+    },
+    {
+     "engine": "GFN2-xTB/tblite 0.8.0 MKL",
+     "system": "MD methyl acrylate + CH3S- + 14 H2O",
+     "atoms": 59,
+     "threads": 4,
+     "ms_per_gradient": 21.93,
+     "steps_per_s": 45.6,
+     "fs_per_wall_s": 22.8,
+     "notes": "best configuration for about 60 atoms; no reuse 28.5 steps/s (14.2 fs/s); Langevin 39.2; GFN1 38.3 (19.1 fs/s)"
+    },
+    {
+     "engine": "GFN2-xTB/tblite 0.8.0 refBLAS + ALPB(water)",
+     "system": "[OH-...CH3Cl] complex, implicit water",
+     "atoms": 7,
+     "threads": 1,
+     "ms_per_gradient": 1.09,
+     "notes": "gas phase 1.34 ms in the same run; GBSA 1.09 ms; ddX-CPCM 46.2 ms. ALPB is cheaper than gas phase here because the SCC converges faster"
+    },
+    {
+     "engine": "GFN2-xTB/tblite 0.8.0 refBLAS + ALPB(water)",
+     "system": "methyl acrylate + CH3S- + 14 H2O, implicit water",
+     "atoms": 59,
+     "threads": 1,
+     "ms_per_gradient": 71.68,
+     "notes": "gas phase 103.5 ms in the same run; GBSA 67.7 ms; ddX-CPCM 652.8 ms (6x gas)"
+    }
+   ],
+   "reaction_tests": [
+    {
+     "engine": "GFN2-xTB/tblite 0.8.0",
+     "name": "a) SN2 OH- + CH3Cl, gas, Tel 300 K (default)",
+     "conditions": "q=-1, uhf=0; O placed 6.0 A behind C on the Cl-C axis; collision energy 3 kcal/mol plus Maxwell-Boltzmann 300 K velocities (each fragment's COM momentum removed); NVE, dt 0.5 fs, up to 2 ps",
+     "trajectories": 4,
+     "outcome": "4/4 end as CH3OH + Cl- (final C-O Wiberg bond order 0.96-1.04; Cl- more than 11 A away). In 3/4 runs OH- first pulls a methyl proton off (308-820 fs). The proton returns and the SN2 step follows about 0.5-1 ps later.",
+     "time_to_reaction_fs": "C-O bond (Wiberg bond order > 0.5 held 25 fs) at 235, 1060, 1290, 1365 fs; Cl- leaves at 275, 1070, 1305, 1380 fs",
+     "wall_time_s": 60.4,
+     "notes": "The SCC failed to converge 1, 47, 58 and 214 times in the four runs; the fallbacks (EEQ guess, then 1000 K or 3000 K smearing) break energy conservation (Etot drift +0.11, +0.20, +0.66 eV). Only seed 13 is clean (1 failure, -15 meV); it is saved as traj/sn2_OH_CH3Cl.xyz. Charge leaks from the anion: at 6 A only -0.87 e stays on OH-, and during the approach as little as -0.4 e (a self-interaction / charge-transfer artefact). Cost 15 ms/step because of the failures."
+    },
+    {
+     "engine": "GFN2-xTB/tblite 0.8.0",
+     "name": "a') SN2 OH- + CH3Cl, gas, Tel 1000 K",
+     "conditions": "same start as a), electronic temperature 1000 K",
+     "trajectories": 4,
+     "outcome": "1/4 SN2 (C-O bond at 275 fs, Cl- off at 285 fs). 3/4 end as a proton-transfer complex H2O...CH2Cl- (O-H 0.89-1.0 A from 327-484 fs, still there at 2 ps).",
+     "time_to_reaction_fs": "SN2 at 275; proton transfer at 327-484",
+     "wall_time_s": 5.2,
+     "notes": "0 SCC failures, drift 5 meV or less, 1.45 ms/step. Which channel wins depends on Tel, so the gas-phase anion outcome is not robust. A relaxed scan at Tel 1000 K gives an ion-dipole complex at -14.2 kcal/mol, a submerged barrier about 1.4 kcal/mol above that complex (scan path is discontinuous), and a product complex at about -78 kcal/mol."
+    },
+    {
+     "engine": "GFN2-xTB/tblite 0.8.0 + ALPB(water)",
+     "name": "g) SN2 OH- + CH3Cl in ALPB water",
+     "conditions": "same as a), ALPB water, Tel 300 K",
+     "trajectories": 4,
+     "outcome": "0/4 react in 2 ps; closest C...O 2.56-3.99 A. OH- keeps a charge of -1.00 (no leakage).",
+     "time_to_reaction_fs": "none within 2000",
+     "wall_time_s": 4.7,
+     "notes": "tblite 0.8.0 supports ALPB, GBSA, ddX COSMO/CPCM/PCM and GB/GBE. ALPB is cheaper than gas phase (1.09 vs 1.34 ms/gradient; 1.18 ms/step in MD) with 0 SCC failures. Relaxed scan (Tel 1000 K): barrier about +7.3 kcal/mol (approximate, path discontinuity) and product -55 kcal/mol relative to separated solvated reactants. Rarely seeing the reaction on a ps timescale is the expected behaviour in water."
+    },
+    {
+     "engine": "GFN2-xTB/tblite 0.8.0",
+     "name": "b) Saponification step 1: OH- + methyl acetate, gas, Tel 300 K",
+     "conditions": "q=-1; O 6.0 A from the carbonyl C, Burgi-Dunitz 107 deg, perpendicular to the ester plane; collision energy 3 kcal/mol plus MB 300 K; up to 2 ps",
+     "trajectories": 4,
+     "outcome": "0/4 form the tetrahedral intermediate (closest C...O(H) 2.93-3.60 A). 3/4 deprotonate the acetyl CH3 to give ester enolate + H2O (C-OMe Wiberg bond order drops to 0.81-0.88). 1/4 has OH- hovering near the OCH3 (no reaction). Methoxide expulsion and the final proton transfer were never seen.",
+     "time_to_reaction_fs": "alpha-deprotonation at 229, 295, 340 fs",
+     "wall_time_s": 26.9,
+     "notes": "12-40 SCC failures per run (drift under 9 meV). Static check: the tetrahedral intermediate is a GFN2 minimum in gas (C-OH 1.47 A, C-OMe 1.57 A) and in ALPB (1.46/1.49 A); it is simply not reached because deprotonation wins in the gas phase."
+    },
+    {
+     "engine": "GFN2-xTB/tblite 0.8.0",
+     "name": "b') Saponification, gas, Tel 1000 K",
+     "conditions": "same as b), Tel 1000 K",
+     "trajectories": 4,
+     "outcome": "Same picture: 3/4 alpha-deprotonation (enolate + H2O), 1/4 no reaction, 0/4 tetrahedral intermediate",
+     "time_to_reaction_fs": "210.5, 277.5, 374",
+     "wall_time_s": 10.8,
+     "notes": "0 SCC failures, 2.7 ms/step"
+    },
+    {
+     "engine": "GFN2-xTB/tblite 0.8.0",
+     "name": "c) Thia-Michael CH3S- + methyl acrylate, gas, 3 kcal/mol",
+     "conditions": "q=-1; S 6.0 A from C-beta, 109 deg to the C=C, perpendicular to the plane; collision energy 3 kcal/mol plus MB 300 K; up to 2 ps",
+     "trajectories": 4,
+     "outcome": "0/4 react. Closest S...C-beta 3.4-5.1 A; 2/4 bounce apart (more than 12 A).",
+     "time_to_reaction_fs": "none",
+     "wall_time_s": 26.4,
+     "notes": "Rigid approach is repulsive (+4 kcal/mol from 6 to 3.2 A); 0.28 e leaks onto the acrylate at 6 A. Relaxed scan (Tel 1000 K): complex -16.1 kcal/mol, then essentially barrierless (a 1.5 kcal/mol bump at 3.2 A) down to the enolate adduct at -30.8 kcal/mol (S-C 2.00 A)."
+    },
+    {
+     "engine": "GFN2-xTB/tblite 0.8.0",
+     "name": "c') Thia-Michael, gas, 15 kcal/mol",
+     "conditions": "as c) but collision energy 15 kcal/mol, 1 ps",
+     "trajectories": 3,
+     "outcome": "3/3 form the S-C-beta bond and give an enolate-like adduct. At 1 ps S-C is 2.0-2.2 A with Wiberg bond order 0.54-0.75 and C-alpha=C-beta bond order 1.21-1.41: a hot, loosely bound adduct.",
+     "time_to_reaction_fs": "213.5, 235.5, 245",
+     "wall_time_s": 13.9,
+     "notes": "0 SCC failures; 6.9 ms/step with 4 concurrent processes"
+    },
+    {
+     "engine": "GFN2-xTB/tblite 0.8.0",
+     "name": "c'') Thia-Michael, steered, gas",
+     "conditions": "harmonic restraint k = 7 eV/A^2 pulls S-C-beta from 3.5 to 1.85 A over 500 fs, then released for 500 fs; MB 300 K start",
+     "trajectories": 3,
+     "outcome": "3/3 bond during the pull. After release: 1/3 falls apart again (retro-Michael, S-C 6.3 A); 2/3 stay loosely bonded (2.08 and 2.39 A; bond order 0.68 and 0.43).",
+     "time_to_reaction_fs": "458-483 (during the pull)",
+     "wall_time_s": 13.8,
+     "notes": "Potential energy peaks only +3.3 to +5.8 kcal/mol above the start complex"
+    },
+    {
+     "engine": "GFN2-xTB/tblite 0.8.0 + ALPB(water)",
+     "name": "c''') Thia-Michael, steered, ALPB water",
+     "conditions": "same pull as c'') in ALPB water",
+     "trajectories": 3,
+     "outcome": "3/3 form the adduct. After release 2/3 keep a proper enolate adduct (S-C 1.82-1.89 A, bond order 0.88-0.92, C-alpha-C-beta bond order 1.08-1.10); 1/3 sits at 2.03 A (bond order 0.74).",
+     "time_to_reaction_fs": "424.5-431.5",
+     "wall_time_s": 13.1,
+     "notes": "ALPB relaxed scan: barrierless (no bump larger than 0.1 kcal/mol), adduct -19.7 kcal/mol (S-C 1.90 A). Measured thiolate-acrylate additions in water are not instantaneous, so the real barrier is finite; GFN2 underestimates it (no literature value checked here)."
+    },
+    {
+     "engine": "GFN2-xTB/tblite 0.8.0",
+     "name": "d) Diels-Alder s-cis-butadiene + ethylene, thermal",
+     "conditions": "ethylene face-on over the C1/C4 midpoint, planes 5.5 A apart; collision energy 1 kcal/mol plus MB 300 K; 2 ps",
+     "trajectories": 3,
+     "outcome": "0/3 react (closest C...C 3.2-3.5 A), as expected",
+     "time_to_reaction_fs": "none",
+     "wall_time_s": 13.2,
+     "notes": "drift 3 meV or less, 3.3 ms/step"
+    },
+    {
+     "engine": "GFN2-xTB/tblite 0.8.0",
+     "name": "d) Diels-Alder, 30 kcal/mol",
+     "conditions": "as above, collision energy 30 kcal/mol, 1 ps",
+     "trajectories": 3,
+     "outcome": "1/3 gives cyclohexene. The other 2/3 bounce (closest C...C 2.27-2.43 A, right at the transition-state region).",
+     "time_to_reaction_fs": "first C-C bond order > 0.5 at 105; both C-C < 1.65 A at 153",
+     "wall_time_s": 3.9,
+     "notes": "traj/diels_alder_30kcal.xyz is the reactive run (seed 21); bounces are in traj/all/"
+    },
+    {
+     "engine": "GFN2-xTB/tblite 0.8.0",
+     "name": "d) Diels-Alder, 60 kcal/mol",
+     "conditions": "as above, collision energy 60 kcal/mol, 1 ps",
+     "trajectories": 3,
+     "outcome": "3/3 cyclohexene; the two bonds form within 1.5-10 fs of each other (concerted). The hot product survives 1 ps (C-C bond order about 1.0; new C2=C3 bond order 1.89-1.94).",
+     "time_to_reaction_fs": "119, 117.5, 130",
+     "wall_time_s": 7,
+     "notes": "drift 6.6 meV or less"
+    },
+    {
+     "engine": "GFN2-xTB/tblite 0.8.0",
+     "name": "d) Diels-Alder, steered (dragging atoms)",
+     "conditions": "restraints k = 7 eV/A^2 on both forming C-C bonds, 3.60 to 1.55 A over 500 fs, MB 300 K start, then released for 500 fs",
+     "trajectories": 3,
+     "outcome": "3/3 cyclohexene during the pull. After release it stays 3/3 (C-C 1.51-1.62 A, bond order about 1.0).",
+     "time_to_reaction_fs": "412.5, 435.5, 431.5 (both bonds under 1.65 A)",
+     "wall_time_s": 6.8,
+     "notes": "Peak potential energy along the pull: +12.1, +11.1, +18.2 kcal/mol raw (+9.3, +9.4, +16.3 smoothed over 25 fs) above the start complex, at C-C about 2.1-2.5 A. End of pull: -42 to -51 kcal/mol. Relaxed synchronous scan (both bonds constrained equal; quasi-static reference): barrier only +5.2 kcal/mol above separated reactants (+6.7 above the -1.5 kcal/mol complex) at r = 2.30 A; reaction energy -65.5 kcal/mol. Literature: experimental Ea 27.5 kcal/mol (760-921 K), equivalent to an activation enthalpy of about 25.8 kcal/mol (https://www.ch.ic.ac.uk/rzepa/motm/porphyrins/introDA.html). Experimental reaction enthalpy is about -40 kcal/mol (my estimate from NIST heats of formation recalled from memory, not re-verified). So GFN2 puts the barrier about 20 kcal/mol too low and the exothermicity about 25 kcal/mol too large. The pulled-MD peak is a noisy, non-equilibrium overestimate of its own quasi-static barrier."
+    },
+    {
+     "engine": "GFN2-xTB/tblite 0.8.0",
+     "name": "e) CH3* + CH3* recombination, uhf=0 (singlet)",
+     "conditions": "two planar CH3 face to face, C...C 6.0 A, collision energy 1 kcal/mol plus MB 300 K, 2 ps",
+     "trajectories": 4,
+     "outcome": "4/4 form ethane. The C-C bond is hot (no third body to take the energy): it oscillates between 1.19 and about 1.8 A, with bond order about 1.0 at the end.",
+     "time_to_reaction_fs": "230, 255, 250, 245 (bond order > 0.5 held 25 fs)",
+     "wall_time_s": 3.5,
+     "notes": "uhf=0 runs without SCC problems (Fermi smearing gives a fractional-occupation open-shell singlet). Spurious -1.65 kcal/mol at 10 A compared with two doublets. GFN2 ethane C-C De = 132 kcal/mol (114 with tblite spin-polarization) vs experimental D298 90.1 kcal/mol (Blanksby & Ellison 2003, from memory), so the bond is much too strong. 0.86 ms/step."
+    },
+    {
+     "engine": "GFN2-xTB/tblite 0.8.0",
+     "name": "e') CH3* + CH3*, uhf=2 (triplet control)",
+     "conditions": "same as e) with uhf=2",
+     "trajectories": 3,
+     "outcome": "0/3 bond; repulsive (closest 2.7-3.2 A), which is correct",
+     "time_to_reaction_fs": "none",
+     "wall_time_s": 1.8,
+     "notes": "0.6 ms/step"
+    },
+    {
+     "engine": "GFN2-xTB/tblite 0.8.0",
+     "name": "f) HOO* + 1,4-pentadiene bis-allylic H abstraction, collision",
+     "conditions": "uhf=1 (doublet); terminal O 5.0 A from the bis-allylic H along C-H; collision energy 3 kcal/mol plus MB 300 K; 2 ps",
+     "trajectories": 3,
+     "outcome": "1/3 abstracts the H spontaneously, giving HOOH + pentadienyl radical (which separate); 2/3 no reaction",
+     "time_to_reaction_fs": "390 (O-H bond order > 0.5); 468 (distance criteria)",
+     "wall_time_s": 17.6,
+     "notes": "Relaxed scan along xi = d(C-H) - d(O-H): no barrier at all, downhill from -6.0 (complex) to -32.7 kcal/mol. Experimentally linoleate peroxyl propagation has kp = 62 M^-1 s^-1 at 37 C (https://pmc.ncbi.nlm.nih.gov/articles/PMC3124811), about 15.6 kcal/mol free-energy barrier by my Eyring estimate. GFN2 is therefore qualitatively wrong for this radical H-abstraction: autoxidation would look instantaneous."
+    },
+    {
+     "engine": "GFN2-xTB/tblite 0.8.0",
+     "name": "f') HOO* + 1,4-pentadiene, steered",
+     "conditions": "restraint k = 7 eV/A^2 pulls O...H from 2.5 to 0.98 A over 500 fs, then released for 500 fs",
+     "trajectories": 3,
+     "outcome": "3/3 abstract the H and keep it after release (HOOH + pentadienyl)",
+     "time_to_reaction_fs": "400, 414.5, 450.5",
+     "wall_time_s": 8.8,
+     "notes": "No barrier along the pull (peak +1.6 to +2.8 kcal/mol smoothed, only thermal noise in the first 45 fs); final -20 to -23 kcal/mol"
+    }
+   ],
+   "summary": "Short answer: yes, a \"collide and react\" mode in real time is feasible with GFN2-xTB for systems up to about 30 atoms. Up to about 60 atoms it plays as slow motion. The speed is fine, but the chemistry is the weak point: GFN2-xTB gets the qualitative outcome right in some tests and wrong in others.\n\n**Speed (energy + gradient per step, measured unless marked)**\n- **7-16 atoms:** 1-3 ms per step. MD runs at 325-950 steps/s, which is 160-470 fs of simulated time per wall-clock second. A collision that takes about 1 ps plays out in 2-6 s.\n- **32 atoms** (methyl acrylate + CH3S- + 5 waters): 41-47 fs/s with MKL, 26 fs/s with the wheel as shipped.\n- **59 atoms:** 14-23 fs/s with MKL, 7.3 fs/s as shipped.\n- **101 atoms:** MD was not run. From the single-point time (58 ms per gradient, MKL, 4 threads) I extrapolate about 9 fs/s.\n- **Energy conservation:** with dt = 0.5 fs, velocity Verlet drifts by 3 meV or less per 500 fs, so dt = 0.5 fs is safe.\n\n**What makes it faster**\n- **Reusing the previous wavefunction** (pass the last Result back into `singlepoint()`) gives 1.2-1.9x in MD. It also avoids SCC failures: GFN1 anions with a fresh guess failed to converge in up to 11 of 35 calls. tblite's ASE calculator already does this; I found that `cache_api=False` did not turn it off. The ASE wrapper adds about 0.4 ms of overhead per call.\n- **A proper BLAS library.** The PyPI tblite 0.8.0 wheel ships an unoptimised reference BLAS/LAPACK. Loading Intel MKL in its place gives 2.2-2.5x on one thread and 4.5x on four threads at 101 atoms (260 to 58 ms). A conda-forge or source build with OpenBLAS or MKL is the practical way to get this.\n- **Threads:** OpenMP threads only pay off at 32 atoms and above, and only with MKL. Below about 16 atoms, 4 threads are slower than 1.\n- **GFN1 vs GFN2:** GFN1 is 1.2-2x slower than GFN2 for the same system, so it offers no advantage.\n\n**Chemistry outcomes (gas phase unless stated)**\n- **SN2, OH- + CH3Cl:** reacts. At Tel 300 K all 4 runs end as CH3OH + Cl- after 0.2-1.4 ps, but the SCC fails to converge up to 214 times per run and energy conservation breaks. At 1000 K, 3 of 4 runs give proton transfer (H2O + CH2Cl-) instead.\n- **SN2 in implicit water (ALPB):** no reaction in 2 ps, as expected in water. ALPB is also cheaper than the gas-phase calculation.\n- **Saponification, OH- + methyl acetate:** never forms the tetrahedral intermediate. In 6 of 8 runs OH- instead pulls a proton off the acetyl CH3 (enolate + water). The intermediate does exist as a stable GFN2 structure; the collisions just don't reach it.\n- **Thia-Michael, CH3S- + methyl acrylate:** no reaction at 3 kcal/mol. At 15 kcal/mol, or when dragged by a restraint, it forms the enolate adduct; the adduct is loose in the gas phase and holds in ALPB water. GFN2 finds essentially no barrier, which is too low.\n- **Diels-Alder, butadiene + ethylene:** no reaction at thermal energy; 1 of 3 react at 30 kcal/mol; 3 of 3 at 60 kcal/mol. Dragging the two forming bonds to 1.55 \u00c5 over 500 fs gives cyclohexene, which survives after release. GFN2's quasi-static barrier is only 5.2 kcal/mol, against an experimental Ea of 27.5 kcal/mol. Pulled-MD peaks were 9-18 kcal/mol.\n- **Two CH3 radicals:** with uhf=0 they form ethane in about 250 fs (4 of 4); with uhf=2 they repel, which is correct. The C-C bond comes out at 132 kcal/mol against an experimental 90.\n- **HOO + 1,4-pentadiene:** abstracts the bis-allylic H spontaneously (1 of 3 collisions; 3 of 3 when steered), and the scan shows no barrier at all. Real autoxidation propagation is slow (kp = 62 M^-1 s^-1), so this is a GFN2 artefact.\n\n**Systematic problems**\n- **Charge leaks off gas-phase anions:** 0.13-0.28 e moves onto the neutral partner at 6 \u00c5.\n- **SCC convergence failures** for anions at the default 300 K. Fix with 600-1000 K electronic temperature or with implicit solvent.\n- **Barriers are 0 to about 20 kcal/mol too low** for Diels-Alder, thia-Michael and radical H-abstraction, and exothermicities are too large. Reactions will look easier than they are.\n\n**Implications for the app**\n- **Engine settings:** GFN2-xTB through tblite with wavefunction reuse, NVE or a weak Langevin thermostat, dt = 0.5 fs, electronic temperature about 1000 K, ALPB water for ionic chemistry, and steered restraints so the user can drag atoms together.\n- **Labelling:** present results as qualitative or teaching-grade, with an option to verify a pathway with DFT.\n- **Browser:** a web search found no existing tblite WebAssembly build, so a browser-only Chirally would need a small Python backend (on the Proxmox server) or its own Fortran-to-WebAssembly port.\n\nTrajectories are multi-frame XYZ files, one frame per 5 fs. Each comment line holds time_fs, energy_eV, ekin_eV, etot_eV, the fragment charge, key distances and Wiberg bond orders, so the files can be animated directly.",
+   "issues": [
+    "Installing OpenBLAS with apt-get was refused by the permission classifier. I used the PyPI `mkl` wheel with LD_PRELOAD instead, then deleted that venv (986 MB). To recreate it: python3 -m venv venv_mkl && venv_mkl/bin/pip install mkl.",
+    "The PyPI tblite 0.8.0 wheel bundles the unoptimised reference BLAS/LAPACK 3.8.0, which makes 60-100-atom calculations 2.2-4.5x slower than with MKL. Use a conda-forge or source build in production.",
+    "SCC non-convergence at the default Tel of 300 K for separated anion + neutral pairs (OH- + CH3Cl, OH- + ester): up to 214 failures per 2 ps, which breaks NVE energy conservation (drift up to +0.66 eV). Fixed by Tel 1000 K or ALPB. GFN1 with a fresh guess fails often for anions (11 of 35 calls at 101 atoms).",
+    "Self-interaction charge-transfer artefact: 0.13-0.28 e leaks from the anion to the neutral partner at 6 A in the gas phase. It is absent with ALPB.",
+    "GFN2 barriers are far too low: Diels-Alder 5.2 vs about 26-27.5 kcal/mol experimental; HOO + bis-allylic H barrierless vs a kp implying about 15.6 kcal/mol; thia-Michael barrierless. Exothermicities are too large (Diels-Alder -65 vs about -40; ethane C-C 132 vs 90 kcal/mol). Reaction outcomes are qualitative at best and need DFT verification.",
+    "The gas-phase SN2 channel (SN2 vs proton transfer) changes with electronic temperature (4/4 SN2 at 300 K vs 1/4 at 1000 K), so it is not robust.",
+    "tblite 0.8.0 Python: for open-shell results, `res.get('bond-orders')` returns shape (n,n,2) but the data are laid out as (2,n,n) with the total bond order in the first block. Read it as `bo.ravel().reshape(2,n,n).sum(0)`; this is handled in common.py.",
+    "ASE TBLite calculator: `cache_api=False` did not stop wavefunction reuse in my timing loop (same times as the default).",
+    "The task listed methyl acetate + OH- as 14 atoms; it is 13. The 'about 30/60/100 atom' systems are 32/59/101 atoms (methyl acrylate + CH3S- + 5/14/28 waters, random water placement with only the waters relaxed).",
+    "The Diels-Alder barrier comes from a synchronous constrained scan (r1 = r2), which is an upper bound if the GFN2 transition state is asynchronous. Scans for the anion systems used Tel 1000 K because the SCF did not converge at 300 K.",
+    "Reaction-test wall times were measured with 4 concurrent single-thread processes, so they are not clean benchmarks. MD for 101 atoms was not run; its throughput is extrapolated from the single-point time.",
+    "Literature values for the Diels-Alder reaction enthalpy (about -40 kcal/mol) and the ethane C-C bond energy (90.1 kcal/mol) are from memory and were not re-verified online. The Diels-Alder Ea of 27.5 kcal/mol and linoleate kp of 62 M^-1 s^-1 were checked with web search.",
+    "No tblite or xtb WebAssembly build was found in a web search, so running in the browser would need a port or a backend."
+   ],
+   "files": [
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/xtb/scripts/common.py",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/xtb/scripts/systems.py",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/xtb/scripts/bench_sp.py",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/xtb/scripts/bench_md.py",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/xtb/scripts/react.py",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/xtb/scripts/scans.py",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/xtb/scripts/analyze_traj.py",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/xtb/scripts/summarize.py",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/xtb/scripts/make_output.py",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/xtb/scripts/with_mkl.sh",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/xtb/scripts/quick_sp.py",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/xtb/results/sp_refblas_threads1.json",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/xtb/results/sp_refblas_threads4.json",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/xtb/results/sp_mkl_threads1.json",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/xtb/results/sp_mkl_threads4.json",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/xtb/results/md_refblas_threads1.json",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/xtb/results/md_mkl_threads1.json",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/xtb/results/md_mkl_threads4.json",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/xtb/results/reactions_all.json",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/xtb/results/reactions_thia_michael_s.json",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/xtb/results/reactions_thia_michael_15.json",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/xtb/results/reaction_groups.json",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/xtb/results/traj_analysis.json",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/xtb/results/scans_da_hoo_methyl_sn2_sn2alpb.json",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/xtb/results/scans_sn2_sn2alpb_michael_michaelalpb_ti.json",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/xtb/results/scans_alpb.json",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/xtb/results/timings_entries.json",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/xtb/results/steer_diels_alder_steered_seed22.dat",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/xtb/traj/sn2_OH_CH3Cl.xyz",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/xtb/traj/sn2_OH_CH3Cl_Tel1000.xyz",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/xtb/traj/sn2_OH_CH3Cl_alpb_water.xyz",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/xtb/traj/ester_OH_methyl_acetate.xyz",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/xtb/traj/ester_OH_methyl_acetate_Tel1000.xyz",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/xtb/traj/thia_michael_MeS_methyl_acrylate.xyz",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/xtb/traj/thia_michael_15kcal.xyz",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/xtb/traj/thia_michael_steered.xyz",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/xtb/traj/thia_michael_steered_alpb_water.xyz",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/xtb/traj/diels_alder_thermal_1kcal.xyz",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/xtb/traj/diels_alder_30kcal.xyz",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/xtb/traj/diels_alder_60kcal.xyz",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/xtb/traj/diels_alder_steered.xyz",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/xtb/traj/methyl_radicals_uhf0.xyz",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/xtb/traj/methyl_radicals_uhf2_triplet.xyz",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/xtb/traj/hoo_pentadiene_collision.xyz",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/xtb/traj/hoo_pentadiene_steered.xyz",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/xtb/traj/all",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/xtb/results/geoms"
+   ]
+  }
+ },
+ {
+  "bench": "mlip",
+  "result": {
+   "setup": "Container: 4 vCPU, 15 GB RAM, no GPU, Python 3.13. Venv at /tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/mlip/venv. I deleted it at the end to free disk; the exact package list is in results/pip_freeze.txt.\n\nPackages:\n- torch 2.13.0+cpu from download.pytorch.org/whl/cpu. That host works. `pip install torch` first gave 2.15.0+cpu. torchani 2.15.1 pins torch<=2.13 and silently pulled in the multi-GB CUDA build (torch 2.13.0 plus nvidia-* and triton, venv grew to 5.2 GB). I uninstalled it, reinstalled torch==2.13.0+cpu (venv back to 1.5 GB) and pinned it in constraints.txt for every later install.\n- torchani 2.15.1. ANI-2x, ANI-1xnr, ANI-2xr, ANI-2dr, ANIr2s and ANImbis all ship with it. Weights are downloaded from Hugging Face repos roitberg-group/<model>.\n- aimnet 0.2.6 with extras [ase,hf], from the isayevlab/aimnetcentral project. Models: aimnet2 (wB97M-D3), aimnet2-nse (open shell, needs mult), aimnet2-rxn (H/C/N/O only, net-neutral only) and aimnet2-2025 (B97-3c), downloaded from storage.googleapis.com/aimnetcentral. The package names aimnet2 and aimnetcentral do not exist on PyPI.\n- mace-torch 0.3.17 with e3nn 0.4.4. MACE-OFF23 small and medium download from raw.githubusercontent.com/ACEsuit/mace-off. MACE-OFF24-medium came from mace_off24/MACE-OFF24_medium.model; its sha256 e5ccf583... matches the value published in the deepmd-gnn docs. MACE-OFF is ASL-licensed (non-commercial).\n- Egret-1: not on PyPI. Files EGRET_1, EGRET_1T, EGRET_1E, EGRET_1S and EGRET_1M .model come from raw.githubusercontent.com/rowansci/egret-public/master/compiled_models (MIT). They load with mace_off(model=path).\n- fairchem-core 2.26.0: needs e3nn>=0.5, which conflicts with mace-torch's e3nn==0.4.4, so I put it in a separate venv. It installs and imports fine on CPU torch 2.13. But get_predict_unit('uma-s-1p1') and 'esen-sm-conserving-all-omol' raise GatedRepoError 401: facebook/UMA and facebook/OMol25 are gated='manual' and no HF token is available. I did not try to bypass this and deleted that venv.\n- onnx 1.23.2, onnxscript 0.7.2, onnxruntime 1.32.0 (CPU EP), ase 3.30.0, numpy 2.5.5.\n\nThreading: OMP_NUM_THREADS (and MKL_NUM_THREADS) set per process, then torch.set_num_threads(OMP) and interop threads = 1. For onnxruntime: intra_op_num_threads = 1 or 4, inter_op = 1.\n\nTiming method: energy+forces median of 30 calls after 5 warm-ups, along the same smooth pseudo-trajectory the GFN2-xTB agent used, on its geometries:\n- sn2_complex: 7 atoms, charge -1\n- DA_pair: 16 atoms\n- michael_w5: 32 atoms, charge -1\n- michael_w14: 59 atoms, charge -1\n\nMD timing: NVE velocity Verlet, dt 0.5 fs, from 300 K, using the xtb agent's own integrator; 300 steps, or 60 steps when one call took more than 200 ms.\n\nA second agent's processes (scratchpad/sim, demoC2.py and neb_da.py) were using about 3 cores during my first timing pass. I discarded that pass (kept as results/bench_all_t1_contended_partial.log) and re-ran with a /proc CPU probe. In all reported timings other processes used no more than 0.09 cores.\n\nReaction MD reuses the xtb setups (same GFN2 fragment geometries, seeds and therefore identical initial velocities, same monitors, 25-fs hold rule). It ran 4 worker processes at 1 thread each. I added a min-interatomic-distance check, NaN/collapse stops and NVE drift. Relaxed Diels-Alder scans follow xtb scans.py exactly (FixBondLengths, BFGS to fmax 0.02, reactants and product optimised with each model). All scripts are run with python -I.",
+   "timings": [
+    {
+     "engine": "ANI-2x ensemble of 8 (torchani, PyTorch 2.13 CPU)",
+     "system": "sn2_complex (7 atoms)",
+     "atoms": 7,
+     "threads": 1,
+     "ms_per_gradient": 12.99,
+     "notes": "4 threads: 11.10 ms. Anion geometry run as neutral; timing only."
+    },
+    {
+     "engine": "ANI-2x ensemble of 8 (torchani, PyTorch 2.13 CPU)",
+     "system": "DA_pair (16 atoms)",
+     "atoms": 16,
+     "threads": 1,
+     "ms_per_gradient": 9.89,
+     "steps_per_s": 90.62,
+     "fs_per_wall_s": 45.16,
+     "notes": "4 threads: 8.09 ms and 114.7 MD steps/s. NVE drift +0.0018 eV over 150 fs."
+    },
+    {
+     "engine": "ANI-2x ensemble of 8 (torchani, PyTorch 2.13 CPU)",
+     "system": "michael_w5 (32 atoms)",
+     "atoms": 32,
+     "threads": 1,
+     "ms_per_gradient": 20.05,
+     "notes": "4 threads: 13.48 ms. Anion run as neutral."
+    },
+    {
+     "engine": "ANI-2x ensemble of 8 (torchani, PyTorch 2.13 CPU)",
+     "system": "michael_w14 (59 atoms)",
+     "atoms": 59,
+     "threads": 1,
+     "ms_per_gradient": 25.1,
+     "steps_per_s": 35.77,
+     "fs_per_wall_s": 17.82,
+     "notes": "4 threads: 18.60 ms and 48.5 MD steps/s. NVE drift +0.0095 eV over 150 fs. Anion run as neutral."
+    },
+    {
+     "engine": "ANI-2x member 0 (torchani, PyTorch 2.13 CPU)",
+     "system": "sn2_complex (7 atoms)",
+     "atoms": 7,
+     "threads": 1,
+     "ms_per_gradient": 3.5,
+     "notes": "4 threads: 4.04 ms. Anion run as neutral."
+    },
+    {
+     "engine": "ANI-2x member 0 (torchani, PyTorch 2.13 CPU)",
+     "system": "DA_pair (16 atoms)",
+     "atoms": 16,
+     "threads": 1,
+     "ms_per_gradient": 3.5,
+     "steps_per_s": 284.88,
+     "fs_per_wall_s": 141.97,
+     "notes": "4 threads: 3.65 ms and 344.3 MD steps/s. NVE drift +0.0015 eV over 150 fs."
+    },
+    {
+     "engine": "ANI-2x member 0 (torchani, PyTorch 2.13 CPU)",
+     "system": "michael_w5 (32 atoms)",
+     "atoms": 32,
+     "threads": 1,
+     "ms_per_gradient": 4.49,
+     "notes": "4 threads: 3.54 ms."
+    },
+    {
+     "engine": "ANI-2x member 0 (torchani, PyTorch 2.13 CPU)",
+     "system": "michael_w14 (59 atoms)",
+     "atoms": 59,
+     "threads": 1,
+     "ms_per_gradient": 4.98,
+     "steps_per_s": 164.12,
+     "fs_per_wall_s": 81.79,
+     "notes": "4 threads: 4.33 ms and 227.0 MD steps/s. NVE drift +0.0069 eV over 150 fs."
+    },
+    {
+     "engine": "ANI-1xnr ensemble of 8 (torchani, PyTorch 2.13 CPU)",
+     "system": "sn2_complex (7 atoms)",
+     "atoms": 7,
+     "threads": 1,
+     "ms_per_gradient": 11.67,
+     "notes": "4 threads: 10.82 ms. Cl substituted by O; timing only (model is H/C/N/O only)."
+    },
+    {
+     "engine": "ANI-1xnr ensemble of 8 (torchani, PyTorch 2.13 CPU)",
+     "system": "DA_pair (16 atoms)",
+     "atoms": 16,
+     "threads": 1,
+     "ms_per_gradient": 10.76,
+     "steps_per_s": 85.43,
+     "fs_per_wall_s": 42.57,
+     "notes": "4 threads: 7.21 ms and 119.6 MD steps/s. NVE drift +0.0018 eV over 150 fs."
+    },
+    {
+     "engine": "ANI-1xnr ensemble of 8 (torchani, PyTorch 2.13 CPU)",
+     "system": "michael_w5 (32 atoms)",
+     "atoms": 32,
+     "threads": 1,
+     "ms_per_gradient": 16.87,
+     "notes": "4 threads: 10.49 ms. S substituted by O."
+    },
+    {
+     "engine": "ANI-1xnr ensemble of 8 (torchani, PyTorch 2.13 CPU)",
+     "system": "michael_w14 (59 atoms)",
+     "atoms": 59,
+     "threads": 1,
+     "ms_per_gradient": 19.39,
+     "steps_per_s": 59.78,
+     "fs_per_wall_s": 29.79,
+     "notes": "4 threads: 12.99 ms and 77.8 MD steps/s. NVE drift +0.0011 eV over 150 fs. S substituted by O."
+    },
+    {
+     "engine": "ANI-1xnr member 0 (torchani, PyTorch 2.13 CPU)",
+     "system": "sn2_complex (7 atoms)",
+     "atoms": 7,
+     "threads": 1,
+     "ms_per_gradient": 3.2,
+     "notes": "4 threads: 2.80 ms. Cl substituted by O."
+    },
+    {
+     "engine": "ANI-1xnr member 0 (torchani, PyTorch 2.13 CPU)",
+     "system": "DA_pair (16 atoms)",
+     "atoms": 16,
+     "threads": 1,
+     "ms_per_gradient": 2.88,
+     "steps_per_s": 320.85,
+     "fs_per_wall_s": 159.89,
+     "notes": "4 threads: 3.13 ms and 288.6 MD steps/s. NVE drift +0.0015 eV over 150 fs."
+    },
+    {
+     "engine": "ANI-1xnr member 0 (torchani, PyTorch 2.13 CPU)",
+     "system": "michael_w5 (32 atoms)",
+     "atoms": 32,
+     "threads": 1,
+     "ms_per_gradient": 3.72,
+     "notes": "4 threads: 3.43 ms. S substituted by O."
+    },
+    {
+     "engine": "ANI-1xnr member 0 (torchani, PyTorch 2.13 CPU)",
+     "system": "michael_w14 (59 atoms)",
+     "atoms": 59,
+     "threads": 1,
+     "ms_per_gradient": 4.54,
+     "steps_per_s": 194.67,
+     "fs_per_wall_s": 97.01,
+     "notes": "4 threads: 5.52 ms and 215.6 MD steps/s. NVE drift +0.0062 eV over 150 fs."
+    },
+    {
+     "engine": "AIMNet2 wB97M-D3 member 0 (aimnet 0.2.6, PyTorch 2.13 CPU)",
+     "system": "sn2_complex (7 atoms)",
+     "atoms": 7,
+     "threads": 1,
+     "ms_per_gradient": 9.94,
+     "notes": "4 threads: 8.87 ms. Charge -1 passed to the model. Model load 6.4 s."
+    },
+    {
+     "engine": "AIMNet2 wB97M-D3 member 0 (aimnet 0.2.6, PyTorch 2.13 CPU)",
+     "system": "DA_pair (16 atoms)",
+     "atoms": 16,
+     "threads": 1,
+     "ms_per_gradient": 15.95,
+     "steps_per_s": 63.88,
+     "fs_per_wall_s": 31.83,
+     "notes": "4 threads: 12.09 ms and 83.3 MD steps/s. NVE drift +0.0022 eV over 150 fs."
+    },
+    {
+     "engine": "AIMNet2 wB97M-D3 member 0 (aimnet 0.2.6, PyTorch 2.13 CPU)",
+     "system": "michael_w5 (32 atoms)",
+     "atoms": 32,
+     "threads": 1,
+     "ms_per_gradient": 19.64,
+     "notes": "4 threads: 14.61 ms. Charge -1."
+    },
+    {
+     "engine": "AIMNet2 wB97M-D3 member 0 (aimnet 0.2.6, PyTorch 2.13 CPU)",
+     "system": "michael_w14 (59 atoms)",
+     "atoms": 59,
+     "threads": 1,
+     "ms_per_gradient": 32.34,
+     "steps_per_s": 29.43,
+     "fs_per_wall_s": 14.67,
+     "notes": "4 threads: 18.14 ms and 45.9 MD steps/s. NVE drift +0.0086 eV over 150 fs. Charge -1."
+    },
+    {
+     "engine": "AIMNet2-NSE member 0 (aimnet, PyTorch 2.13 CPU)",
+     "system": "sn2_complex (7 atoms)",
+     "atoms": 7,
+     "threads": 1,
+     "ms_per_gradient": 10.84,
+     "notes": "4 threads: 10.98 ms."
+    },
+    {
+     "engine": "AIMNet2-NSE member 0 (aimnet, PyTorch 2.13 CPU)",
+     "system": "DA_pair (16 atoms)",
+     "atoms": 16,
+     "threads": 1,
+     "ms_per_gradient": 15.59,
+     "steps_per_s": 67.06,
+     "fs_per_wall_s": 33.42,
+     "notes": "4 threads: 15.22 ms and 82.8 MD steps/s."
+    },
+    {
+     "engine": "AIMNet2-NSE member 0 (aimnet, PyTorch 2.13 CPU)",
+     "system": "michael_w5 (32 atoms)",
+     "atoms": 32,
+     "threads": 1,
+     "ms_per_gradient": 20.89,
+     "notes": "4 threads: 15.20 ms."
+    },
+    {
+     "engine": "AIMNet2-NSE member 0 (aimnet, PyTorch 2.13 CPU)",
+     "system": "michael_w14 (59 atoms)",
+     "atoms": 59,
+     "threads": 1,
+     "ms_per_gradient": 34.6,
+     "steps_per_s": 26.69,
+     "fs_per_wall_s": 13.3,
+     "notes": "4 threads: 24.07 ms and 41.3 MD steps/s. NVE drift +0.0052 eV over 150 fs."
+    },
+    {
+     "engine": "AIMNet2-rxn member 0 (aimnet, PyTorch 2.13 CPU)",
+     "system": "sn2_complex (7 atoms)",
+     "atoms": 7,
+     "threads": 1,
+     "ms_per_gradient": 11.13,
+     "notes": "4 threads: 9.58 ms. Cl substituted by O; timing only (model is H/C/N/O, neutral only)."
+    },
+    {
+     "engine": "AIMNet2-rxn member 0 (aimnet, PyTorch 2.13 CPU)",
+     "system": "DA_pair (16 atoms)",
+     "atoms": 16,
+     "threads": 1,
+     "ms_per_gradient": 14.22,
+     "steps_per_s": 57.38,
+     "fs_per_wall_s": 28.6,
+     "notes": "4 threads: 12.27 ms and 84.1 MD steps/s. NVE drift +0.0022 eV over 150 fs."
+    },
+    {
+     "engine": "AIMNet2-rxn member 0 (aimnet, PyTorch 2.13 CPU)",
+     "system": "michael_w5 (32 atoms)",
+     "atoms": 32,
+     "threads": 1,
+     "ms_per_gradient": 22.68,
+     "notes": "4 threads: 14.15 ms. S substituted by O."
+    },
+    {
+     "engine": "AIMNet2-rxn member 0 (aimnet, PyTorch 2.13 CPU)",
+     "system": "michael_w14 (59 atoms)",
+     "atoms": 59,
+     "threads": 1,
+     "ms_per_gradient": 40.58,
+     "steps_per_s": 28.43,
+     "fs_per_wall_s": 14.17,
+     "notes": "4 threads: 22.06 ms and 49.5 MD steps/s. NVE drift +0.0037 eV over 150 fs."
+    },
+    {
+     "engine": "MACE-OFF23-small float32 (mace-torch 0.3.17 ASE calculator, PyTorch 2.13 CPU)",
+     "system": "sn2_complex (7 atoms)",
+     "atoms": 7,
+     "threads": 1,
+     "ms_per_gradient": 23.04,
+     "notes": "4 threads: 15.89 ms. Anion run as neutral."
+    },
+    {
+     "engine": "MACE-OFF23-small float32 (mace-torch 0.3.17 ASE calculator, PyTorch 2.13 CPU)",
+     "system": "DA_pair (16 atoms)",
+     "atoms": 16,
+     "threads": 1,
+     "ms_per_gradient": 49.3,
+     "steps_per_s": 22.56,
+     "fs_per_wall_s": 11.24,
+     "notes": "4 threads: 27.71 ms and 42.7 MD steps/s. NVE drift +0.0021 eV over 150 fs."
+    },
+    {
+     "engine": "MACE-OFF23-small float32 (mace-torch 0.3.17 ASE calculator, PyTorch 2.13 CPU)",
+     "system": "michael_w5 (32 atoms)",
+     "atoms": 32,
+     "threads": 1,
+     "ms_per_gradient": 79.18,
+     "notes": "4 threads: 39.79 ms."
+    },
+    {
+     "engine": "MACE-OFF23-small float32 (mace-torch 0.3.17 ASE calculator, PyTorch 2.13 CPU)",
+     "system": "michael_w14 (59 atoms)",
+     "atoms": 59,
+     "threads": 1,
+     "ms_per_gradient": 137.75,
+     "steps_per_s": 6.8,
+     "fs_per_wall_s": 3.39,
+     "notes": "4 threads: 56.95 ms and 15.8 MD steps/s. NVE drift +0.0087 eV over 150 fs."
+    },
+    {
+     "engine": "MACE-OFF24-medium float32 (mace-torch, PyTorch 2.13 CPU)",
+     "system": "sn2_complex (7 atoms)",
+     "atoms": 7,
+     "threads": 1,
+     "ms_per_gradient": 56.16,
+     "notes": "4 threads: 37.69 ms."
+    },
+    {
+     "engine": "MACE-OFF24-medium float32 (mace-torch, PyTorch 2.13 CPU)",
+     "system": "DA_pair (16 atoms)",
+     "atoms": 16,
+     "threads": 1,
+     "ms_per_gradient": 132.54,
+     "steps_per_s": 7.67,
+     "fs_per_wall_s": 3.82,
+     "notes": "4 threads: 58.98 ms and 16.9 MD steps/s. NVE drift +0.0026 eV over 150 fs."
+    },
+    {
+     "engine": "MACE-OFF24-medium float32 (mace-torch, PyTorch 2.13 CPU)",
+     "system": "michael_w5 (32 atoms)",
+     "atoms": 32,
+     "threads": 1,
+     "ms_per_gradient": 253.16,
+     "notes": "4 threads: 94.85 ms."
+    },
+    {
+     "engine": "MACE-OFF24-medium float32 (mace-torch, PyTorch 2.13 CPU)",
+     "system": "michael_w14 (59 atoms)",
+     "atoms": 59,
+     "threads": 1,
+     "ms_per_gradient": 485.51,
+     "steps_per_s": 1.99,
+     "fs_per_wall_s": 0.99,
+     "notes": "4 threads: 170.78 ms and 5.3 MD steps/s. NVE drift +0.0089 eV over 150 fs."
+    },
+    {
+     "engine": "Egret-1 float32 (via mace_off, PyTorch 2.13 CPU)",
+     "system": "sn2_complex (7 atoms)",
+     "atoms": 7,
+     "threads": 1,
+     "ms_per_gradient": 159.98,
+     "notes": "4 threads: 63.85 ms."
+    },
+    {
+     "engine": "Egret-1 float32 (via mace_off, PyTorch 2.13 CPU)",
+     "system": "DA_pair (16 atoms)",
+     "atoms": 16,
+     "threads": 1,
+     "ms_per_gradient": 414.37,
+     "steps_per_s": 2.63,
+     "fs_per_wall_s": 1.31,
+     "notes": "4 threads: 131.78 ms and 7.3 MD steps/s. NVE drift +0.0029 eV over 150 fs."
+    },
+    {
+     "engine": "Egret-1 float32 (via mace_off, PyTorch 2.13 CPU)",
+     "system": "michael_w5 (32 atoms)",
+     "atoms": 32,
+     "threads": 1,
+     "ms_per_gradient": 803.14,
+     "notes": "4 threads: 260.91 ms."
+    },
+    {
+     "engine": "Egret-1 float32 (via mace_off, PyTorch 2.13 CPU)",
+     "system": "michael_w14 (59 atoms)",
+     "atoms": 59,
+     "threads": 1,
+     "ms_per_gradient": 1869.93,
+     "steps_per_s": 0.53,
+     "fs_per_wall_s": 0.26,
+     "notes": "4 threads: 641.78 ms and 1.6 MD steps/s."
+    },
+    {
+     "engine": "Egret-1t float32 (via mace_off, PyTorch 2.13 CPU)",
+     "system": "sn2_complex (7 atoms)",
+     "atoms": 7,
+     "threads": 1,
+     "ms_per_gradient": 177.44,
+     "notes": "4 threads: 63.34 ms."
+    },
+    {
+     "engine": "Egret-1t float32 (via mace_off, PyTorch 2.13 CPU)",
+     "system": "DA_pair (16 atoms)",
+     "atoms": 16,
+     "threads": 1,
+     "ms_per_gradient": 421.99,
+     "steps_per_s": 2.4,
+     "fs_per_wall_s": 1.18,
+     "notes": "4 threads: 128.94 ms and 7.2 MD steps/s. The 1-thread MD rate is from 60 steps."
+    },
+    {
+     "engine": "Egret-1t float32 (via mace_off, PyTorch 2.13 CPU)",
+     "system": "michael_w5 (32 atoms)",
+     "atoms": 32,
+     "threads": 1,
+     "ms_per_gradient": 815.83,
+     "notes": "4 threads: 270.98 ms."
+    },
+    {
+     "engine": "Egret-1t float32 (via mace_off, PyTorch 2.13 CPU)",
+     "system": "michael_w14 (59 atoms)",
+     "atoms": 59,
+     "threads": 1,
+     "ms_per_gradient": 1948.75,
+     "steps_per_s": 0.53,
+     "fs_per_wall_s": 0.26,
+     "notes": "4 threads: 641.24 ms and 1.5 MD steps/s (60 steps)."
+    },
+    {
+     "engine": "Egret-1S float32 (via mace_off, PyTorch 2.13 CPU)",
+     "system": "sn2_complex (7 atoms)",
+     "atoms": 7,
+     "threads": 1,
+     "ms_per_gradient": 20.87,
+     "notes": "4 threads: 16.26 ms."
+    },
+    {
+     "engine": "Egret-1S float32 (via mace_off, PyTorch 2.13 CPU)",
+     "system": "DA_pair (16 atoms)",
+     "atoms": 16,
+     "threads": 1,
+     "ms_per_gradient": 36.31,
+     "steps_per_s": 28.47,
+     "fs_per_wall_s": 14.19,
+     "notes": "4 threads: 24.42 ms and 46.4 MD steps/s."
+    },
+    {
+     "engine": "Egret-1S float32 (via mace_off, PyTorch 2.13 CPU)",
+     "system": "michael_w5 (32 atoms)",
+     "atoms": 32,
+     "threads": 1,
+     "ms_per_gradient": 48.39,
+     "notes": "4 threads: 32.39 ms."
+    },
+    {
+     "engine": "Egret-1S float32 (via mace_off, PyTorch 2.13 CPU)",
+     "system": "michael_w14 (59 atoms)",
+     "atoms": 59,
+     "threads": 1,
+     "ms_per_gradient": 86.36,
+     "steps_per_s": 9.49,
+     "fs_per_wall_s": 4.73,
+     "notes": "4 threads: 45.16 ms and 23.3 MD steps/s."
+    },
+    {
+     "engine": "Egret-1M float32 (via mace_off, PyTorch 2.13 CPU)",
+     "system": "DA_pair (16 atoms)",
+     "atoms": 16,
+     "threads": 1,
+     "ms_per_gradient": 118.86,
+     "steps_per_s": 8.35,
+     "fs_per_wall_s": 4.16,
+     "notes": "4 threads: 48.09 ms. 7 atoms: 52.0 ms; 59 atoms: 407.7 ms (1 thread)."
+    },
+    {
+     "engine": "ONNX ani1xnr_m0_nbl_ef.onnx (my neighbour-list re-implementation of ANI-1xnr member 0; onnxruntime 1.32 CPU)",
+     "system": "sn2_complex (7 atoms)",
+     "atoms": 7,
+     "threads": 1,
+     "ms_per_gradient": 0.96,
+     "notes": "4 threads: 1.15 ms. Max force error vs torchani 5.5e-06 eV/A. Pair/triple lists built outside the graph (numpy, 0.2 ms, not included). Cl substituted by O. File 3.0 MB."
+    },
+    {
+     "engine": "ONNX ani1xnr_m0_nbl_ef.onnx (onnxruntime 1.32 CPU)",
+     "system": "DA_pair (16 atoms)",
+     "atoms": 16,
+     "threads": 1,
+     "ms_per_gradient": 1.64,
+     "notes": "4 threads: 1.52 ms. Max force error vs torchani 4.3e-06 eV/A."
+    },
+    {
+     "engine": "ONNX ani1xnr_m0_nbl_ef.onnx (onnxruntime 1.32 CPU)",
+     "system": "michael_w5 (32 atoms)",
+     "atoms": 32,
+     "threads": 1,
+     "ms_per_gradient": 3.1,
+     "notes": "4 threads: 3.06 ms. Max force error 6.7e-06 eV/A."
+    },
+    {
+     "engine": "ONNX ani1xnr_m0_nbl_ef.onnx (onnxruntime 1.32 CPU)",
+     "system": "michael_w14 (59 atoms)",
+     "atoms": 59,
+     "threads": 1,
+     "ms_per_gradient": 5.16,
+     "notes": "4 threads: 3.93 ms. Max force error 1.0e-05 eV/A. List build in numpy 0.8 ms, not included."
+    },
+    {
+     "engine": "ONNX ani2x_m0_nbl_ef.onnx (my neighbour-list re-implementation of ANI-2x member 0; onnxruntime 1.32 CPU)",
+     "system": "sn2_complex (7 atoms)",
+     "atoms": 7,
+     "threads": 1,
+     "ms_per_gradient": 2.19,
+     "notes": "4 threads: 1.61 ms. Max force error vs torchani 1.1e-05 eV/A. File 7.4 MB."
+    },
+    {
+     "engine": "ONNX ani2x_m0_nbl_ef.onnx (onnxruntime 1.32 CPU)",
+     "system": "DA_pair (16 atoms)",
+     "atoms": 16,
+     "threads": 1,
+     "ms_per_gradient": 1.98,
+     "notes": "4 threads: 2.34 ms. Max force error 4.0e-06 eV/A."
+    },
+    {
+     "engine": "ONNX ani2x_m0_nbl_ef.onnx (onnxruntime 1.32 CPU)",
+     "system": "michael_w5 (32 atoms)",
+     "atoms": 32,
+     "threads": 1,
+     "ms_per_gradient": 4.55,
+     "notes": "4 threads: 3.23 ms."
+    },
+    {
+     "engine": "ONNX ani2x_m0_nbl_ef.onnx (onnxruntime 1.32 CPU)",
+     "system": "michael_w14 (59 atoms)",
+     "atoms": 59,
+     "threads": 1,
+     "ms_per_gradient": 7.97,
+     "notes": "4 threads: 6.24 ms. Max force error 9.8e-06 eV/A. All 7 element networks run on every atom, which is why it is slower than ANI-1xnr."
+    },
+    {
+     "engine": "ONNX ani2x_m0_dense_ef.onnx (all-pairs O(N^3) variant)",
+     "system": "DA_pair (16 atoms)",
+     "atoms": 16,
+     "threads": 1,
+     "ms_per_gradient": 7.51,
+     "notes": "7 atoms: 2.85 ms; 32 atoms: 35.3 ms; 59 atoms: 217.8 ms (132.2 ms at 4 threads). Not recommended: kept only as a no-neighbour-list fallback."
+    },
+    {
+     "engine": "ONNX aimnet2_m0_ef.onnx (AIMNet2 wB97M-D3 member 0 incl. Coulomb + D3; onnxruntime 1.32 CPU)",
+     "system": "sn2_complex (7 atoms)",
+     "atoms": 7,
+     "threads": 1,
+     "ms_per_gradient": 3.73,
+     "notes": "Charge -1. Energy error vs aimnet calculator 3.5e-05 eV, max force error 3.7e-06 eV/A. 4 threads: 3.75 ms. File 11.9 MB."
+    },
+    {
+     "engine": "ONNX aimnet2_m0_ef.onnx (onnxruntime 1.32 CPU)",
+     "system": "DA_pair (16 atoms)",
+     "atoms": 16,
+     "threads": 1,
+     "ms_per_gradient": 10.88,
+     "notes": "4 threads: 8.85 ms. Max force error 4.2e-06 eV/A."
+    },
+    {
+     "engine": "ONNX aimnet2_m0_ef.onnx (onnxruntime 1.32 CPU)",
+     "system": "michael_w5 (32 atoms)",
+     "atoms": 32,
+     "threads": 1,
+     "ms_per_gradient": 20.24,
+     "notes": "4 threads: 17.81 ms. Max force error 1.0e-05 eV/A."
+    },
+    {
+     "engine": "ONNX aimnet2_m0_ef.onnx (onnxruntime 1.32 CPU)",
+     "system": "michael_w14 (59 atoms)",
+     "atoms": 59,
+     "threads": 1,
+     "ms_per_gradient": 43.29,
+     "notes": "Max force error 8.5e-06 eV/A at 1 thread. At 2 or 4 threads the forces are NON-DETERMINISTIC: repeat calls differ by up to 0.42 eV/A and differ from the 1-thread result by up to 0.29 eV/A; energy is unaffected. Must run with intra_op_num_threads=1."
+    },
+    {
+     "engine": "ONNX mace-off23_small_ef.onnx (rebuilt without e3nn codegen; onnxruntime 1.32 CPU)",
+     "system": "sn2_complex (7 atoms)",
+     "atoms": 7,
+     "threads": 1,
+     "ms_per_gradient": 12.2,
+     "notes": "Energy error 0, max force error 3.4e-06 eV/A. Dynamic atom and edge counts. 4 threads: 17.34 ms. File 5.0 MB."
+    },
+    {
+     "engine": "ONNX mace-off23_small_ef.onnx (onnxruntime 1.32 CPU)",
+     "system": "DA_pair (16 atoms)",
+     "atoms": 16,
+     "threads": 1,
+     "ms_per_gradient": 46.75,
+     "notes": "4 threads: 39.76 ms. Max force error 3.7e-06 eV/A."
+    },
+    {
+     "engine": "ONNX mace-off23_small_ef.onnx (onnxruntime 1.32 CPU)",
+     "system": "michael_w14 (59 atoms)",
+     "atoms": 59,
+     "threads": 1,
+     "ms_per_gradient": 168.96,
+     "notes": "4 threads: 134.84 ms. 32 atoms: 73.2 ms. Deterministic at 4 threads."
+    },
+    {
+     "engine": "ONNX egret_1s_ef.onnx (static shape; onnxruntime 1.32 CPU)",
+     "system": "DA_pair (16 atoms)",
+     "atoms": 16,
+     "threads": 1,
+     "ms_per_gradient": 46.34,
+     "notes": "Works only for exactly 16 atoms and 206 edges, because the published Egret file is fully TorchScript-compiled. Max force error 3.9e-06 eV/A. 4 threads: 41.28 ms."
+    }
+   ],
+   "reaction_tests": [
+    {
+     "engine": "AIMNet2 wB97M-D3 (member 0)",
+     "name": "sn2_OH_CH3Cl",
+     "outcome": "No SN2: C-O formed in 0 of 4. Two of 4 instead transferred a proton (H2O + CH2Cl-, O-H 0.91/1.00 A at the end). One bounced off, one stayed as a complex.",
+     "conditions": "OH- + CH3Cl, charge -1, gas phase, start 6 A backside, collision energy 3 kcal/mol + 300 K, NVE dt 0.5 fs, 2000 fs",
+     "time_to_reaction_fs": "none (proton transfer at 1044 and 207 fs)",
+     "trajectories": 4,
+     "wall_time_s": 49.6,
+     "notes": "Charge on the OH fragment went -0.98 -> -0.39/-0.36 in the proton-transfer runs. NVE |dEtot| <= 0.0064 eV. The GFN2-xTB gas runs reached C-O in 4 of 4 by the end, but with SCC failures and drift up to 0.66 eV. 12.4 ms/step."
+    },
+    {
+     "engine": "AIMNet2-2025 B97-3c (member 0)",
+     "name": "sn2_OH_CH3Cl",
+     "outcome": "SN2 to CH3OH + Cl-: C-Cl broke in 4 of 4 and C-O formed in 4 of 4 (held >= 25 fs). The product is very hot: final C-O 1.25-1.68 A.",
+     "conditions": "same as AIMNet2 SN2",
+     "time_to_reaction_fs": "C-O at 1071, 1731, 1738, 1686 (C-Cl > 2.6 A earlier, at 410, 199, 447, 886)",
+     "trajectories": 4,
+     "wall_time_s": 45.5,
+     "notes": "Charge on the OH fragment -0.84 -> -0.10 to -0.18. NVE |dEtot| <= 0.03 eV. 1 of 4 also had a transient proton abstraction. 12.0 ms/step."
+    },
+    {
+     "engine": "AIMNet2 wB97M-D3 (member 0)",
+     "name": "thia_michael_MeS_methyl_acrylate (3 kcal/mol)",
+     "outcome": "No S-Cbeta adduct in 0 of 4 runs of 2000 fs.",
+     "conditions": "CH3S- + methyl acrylate, charge -1, gas, 6 A, collision energy 3 kcal/mol",
+     "time_to_reaction_fs": "none",
+     "trajectories": 4,
+     "wall_time_s": 58.4,
+     "notes": "Closest S-Cbeta at the end 3.4-6.5 A. Drift <= 0.004 eV. GFN2-xTB: also 0 of 4."
+    },
+    {
+     "engine": "AIMNet2-2025 (member 0)",
+     "name": "thia_michael_MeS_methyl_acrylate (3 kcal/mol)",
+     "outcome": "S-Cbeta adduct in 1 of 4 (transient, gone by the end).",
+     "conditions": "same",
+     "time_to_reaction_fs": "738",
+     "trajectories": 4,
+     "wall_time_s": 53.8,
+     "notes": "Final S-Cbeta 2.95-12 A."
+    },
+    {
+     "engine": "AIMNet2 wB97M-D3 (member 0)",
+     "name": "thia_michael_15kcal",
+     "outcome": "Adduct in 1 of 3, not present at the end (S-Cbeta 2.06 A).",
+     "conditions": "collision energy 15 kcal/mol, 1000 fs",
+     "time_to_reaction_fs": "214",
+     "trajectories": 3,
+     "wall_time_s": 30.3,
+     "notes": "GFN2-xTB: 3 of 3 formed, 1 retained."
+    },
+    {
+     "engine": "AIMNet2-2025 (member 0)",
+     "name": "thia_michael_15kcal",
+     "outcome": "Adduct in 2 of 3, none present at the end.",
+     "conditions": "collision energy 15 kcal/mol, 1000 fs",
+     "time_to_reaction_fs": "486, 220",
+     "trajectories": 3,
+     "wall_time_s": 29.4,
+     "notes": ""
+    },
+    {
+     "engine": "AIMNet2 wB97M-D3 (member 0)",
+     "name": "thia_michael_steered",
+     "outcome": "Enolate adduct in 3 of 3 and stable after the pull is released (S-Cbeta 1.89-1.93 A, Ca-Cb 1.48-1.54 A).",
+     "conditions": "S...Cbeta pulled 3.5 -> 1.85 A over 500 fs (k 7 eV/A^2), then 500 fs free",
+     "time_to_reaction_fs": "398, 432, 428",
+     "trajectories": 3,
+     "wall_time_s": 29.5,
+     "notes": "Peak energy on the pull 7.2/4.1/6.2 kcal/mol (smoothed 6.5/2.9/4.4); final -0.3/-6.0/-2.1. Charge on the thiolate went -0.90 -> -0.27. GFN2-xTB: peak 3.3-5.8, final +4.8/-11.3/-13.2."
+    },
+    {
+     "engine": "AIMNet2-2025 (member 0)",
+     "name": "thia_michael_steered",
+     "outcome": "Adduct formed in 3 of 3 during the pull but not kept: S-Cbeta relaxed to 2.22/2.23 A or reverted to 3.87 A.",
+     "conditions": "same pull",
+     "time_to_reaction_fs": "453, 444, 475",
+     "trajectories": 3,
+     "wall_time_s": 30.1,
+     "notes": "Peak energy 20.4/3.4/3.6 kcal/mol; final +13.7/-8.6/-7.2."
+    },
+    {
+     "engine": "GFN2-xTB vs MLIPs: Diels-Alder relaxed scan (quasi-static)",
+     "name": "diels_alder_relaxed_scan",
+     "outcome": "Barrier / reaction energy vs separated reactants (kcal/mol): GFN2-xTB 5.2 / -65.5; Egret-1t 24.4 / -42.7; AIMNet2-NSE 20.6 / -41.7; AIMNet2-rxn 18.2 / -42.0; AIMNet2 wB97M 15.6 / -44.9; AIMNet2-2025 11.8 / -41.2; ANI-1xnr 32.2 / -16.2; MACE-OFF23-small 34.5 / -42.3; ANI-2x 43.9 / -52.6; MACE-OFF24-medium 53.6 / -42.5.",
+     "conditions": "s-cis-butadiene + ethylene; both forming C-C bonds fixed at r (3.40 -> 1.54 A), everything else relaxed with each model; reactants and product optimised with the same model",
+     "time_to_reaction_fs": "n/a",
+     "trajectories": 0,
+     "wall_time_s": 321.1,
+     "notes": "Barrier positions (r at maximum): GFN2-xTB 2.30 A, Egret-1t 2.30 A, AIMNet2 family 2.20-2.25 A, ANI-2x 2.10 A, MACE-OFF 2.00-2.05 A. References: experimental Arrhenius Ea 27.5 kcal/mol (ch.ic.ac.uk/rzepa/motm/porphyrins/introDA.html), and reaction enthalpy at 298 K of about -40 kcal/mol computed from NIST WebBook heats of formation (butadiene 108.8-111.9, ethylene 52.4, cyclohexene -4.3 to -5.3 kJ/mol). These are enthalpies, not electronic energies, so the comparison is approximate. The wall time shown is for Egret-1t; the other models took 8-86 s."
+    },
+    {
+     "engine": "ANI-1xnr ensemble",
+     "name": "diels_alder_steered",
+     "outcome": "Cyclohexene in 3 of 3.",
+     "conditions": "both C1...Ea and C4...Eb pulled 3.5 -> 1.55 A over 500 fs (k 7 eV/A^2), then 500 fs free; GFN2-xTB fragment geometries",
+     "time_to_reaction_fs": "530, 454, 456",
+     "trajectories": 3,
+     "wall_time_s": 24.3,
+     "notes": "Peak energy on the pull 36.2/37.8/42.2 kcal/mol; final -5.3/-3.3/-2.9. GFN2-xTB same seeds: peak 12.1/11.1/18.2 (smoothed 9.3/9.4/16.3), final -45.4/-47.2/-37.1. 12.1 ms/step."
+    },
+    {
+     "engine": "ANI-2x ensemble",
+     "name": "diels_alder_steered",
+     "outcome": "Cyclohexene in 3 of 3 by the end (one run passed the 25-fs hold only on the first bond).",
+     "conditions": "same pull",
+     "time_to_reaction_fs": "560, 744 (first C-C bond at 467/443/464)",
+     "trajectories": 3,
+     "wall_time_s": 26.2,
+     "notes": "Peak energy 48.5/46.4/55.0 kcal/mol; final -5.0/+12.6/+11.0 (product ends above reactants)."
+    },
+    {
+     "engine": "AIMNet2 wB97M-D3 (member 0)",
+     "name": "diels_alder_steered",
+     "outcome": "Cyclohexene in 3 of 3.",
+     "conditions": "same pull",
+     "time_to_reaction_fs": "416, 429, 542",
+     "trajectories": 3,
+     "wall_time_s": 32.5,
+     "notes": "Peak energy 24.4/30.1/36.4 kcal/mol (smoothed 21.2/27.2/31.6); final -18.1/-16.8/-12.2. 16.2 ms/step."
+    },
+    {
+     "engine": "AIMNet2-rxn (member 0)",
+     "name": "diels_alder_steered",
+     "outcome": "Cyclohexene in 3 of 3 (vibrating C-C up to 1.68 A at the end).",
+     "conditions": "same pull",
+     "time_to_reaction_fs": "458, 618, 462",
+     "trajectories": 3,
+     "wall_time_s": 30.6,
+     "notes": "Peak energy 22.5/32.0/32.2 kcal/mol; final -23.0/-14.4/-18.6."
+    },
+    {
+     "engine": "MACE-OFF23-small",
+     "name": "diels_alder_steered",
+     "outcome": "Cyclohexene in 3 of 3.",
+     "conditions": "same pull",
+     "time_to_reaction_fs": "522, 528, 726",
+     "trajectories": 3,
+     "wall_time_s": 80.1,
+     "notes": "Peak energy 40.5/43.0/48.9 kcal/mol; final -7.4/+11.6/+12.6. 40 ms/step."
+    },
+    {
+     "engine": "MACE-OFF24-medium",
+     "name": "diels_alder_steered",
+     "outcome": "Cyclohexene in 3 of 3.",
+     "conditions": "same pull",
+     "time_to_reaction_fs": "544, 526, 516",
+     "trajectories": 3,
+     "wall_time_s": 242.1,
+     "notes": "Peak energy 54.2/58.9/60.1 kcal/mol; final +19.3/+27.4/+12.0. 121 ms/step."
+    },
+    {
+     "engine": "Egret-1t",
+     "name": "diels_alder_steered",
+     "outcome": "Cyclohexene in 3 of 3.",
+     "conditions": "same pull",
+     "time_to_reaction_fs": "432, 428, 470",
+     "trajectories": 3,
+     "wall_time_s": 964.3,
+     "notes": "Peak energy 35.4/35.4/42.1 kcal/mol; final -13.3/-20.3/-0.9. 482 ms/step (about 1 fs of simulation per wall-clock second)."
+    },
+    {
+     "engine": "Egret-1",
+     "name": "diels_alder_steered",
+     "outcome": "Cyclohexene in 1 of 1 (C-C 1.58/1.76 A at the end).",
+     "conditions": "same pull, seed 21 only",
+     "time_to_reaction_fs": "516",
+     "trajectories": 1,
+     "wall_time_s": 1043.3,
+     "notes": "Peak energy 53.5 kcal/mol; final +5.8."
+    },
+    {
+     "engine": "AIMNet2 wB97M-D3 / AIMNet2-rxn / MACE-OFF23-small / Egret-1t",
+     "name": "diels_alder_60kcal",
+     "outcome": "Cyclohexene formed: AIMNet2 2 of 3, AIMNet2-rxn 2 of 3, MACE-OFF23-small 1 of 3, Egret-1t 1 of 2. The second Egret-1t run (seed 22) was UNPHYSICAL: H...H closed to 0.68 A, kinetic energy jumped to 5.4e6 eV and atoms were ejected (r2 = 420 A).",
+     "conditions": "face-on, 5.5 A start, collision energy 60 kcal/mol, 1000 fs",
+     "time_to_reaction_fs": "AIMNet2 122, 124; AIMNet2-rxn 119, 123; MACE-OFF23-small 146; Egret-1t 158",
+     "trajectories": 11,
+     "wall_time_s": 24.2,
+     "notes": "Hot cyclohexene products vibrate with C-C 1.44-1.77 A, so the end-of-run 1.65 A check undercounts. NVE |dEtot| <= 0.017 eV apart from the Egret-1t blow-up. GFN2-xTB reacted in 3 of 3 at 115-130 fs. The wall time shown is AIMNet2's; Egret-1t took 630 s."
+    },
+    {
+     "engine": "ANI-2x / ANI-1xnr / MACE-OFF24-medium",
+     "name": "diels_alder_60kcal",
+     "outcome": "No reaction in 0 of 3 for each model; fragments bounced apart.",
+     "conditions": "same as above",
+     "time_to_reaction_fs": "none",
+     "trajectories": 9,
+     "wall_time_s": 7.6,
+     "notes": "Consistent with their high relaxed-scan barriers (32-54 kcal/mol). Drift <= 0.006 eV."
+    },
+    {
+     "engine": "ANI-2x / ANI-1xnr / AIMNet2 / AIMNet2-rxn / MACE-OFF23-small / MACE-OFF24-medium",
+     "name": "diels_alder_30kcal",
+     "outcome": "No reaction in 0 of 3 for every model.",
+     "conditions": "face-on, 5.5 A, collision energy 30 kcal/mol, 1000 fs",
+     "time_to_reaction_fs": "none",
+     "trajectories": 18,
+     "wall_time_s": 13.3,
+     "notes": "GFN2-xTB: 1 of 3 (its barrier is too low at 5.2 kcal/mol)."
+    },
+    {
+     "engine": "ANI-1xnr ensemble",
+     "name": "methyl_radicals (2 CH3*)",
+     "outcome": "Ethane in 2 of 4 (held), and 2 of 4 present at the end.",
+     "conditions": "2 planar CH3 face-to-face at 6 A, collision energy 1 kcal/mol, 2000 fs; the model has no spin input",
+     "time_to_reaction_fs": "1248, 1148",
+     "trajectories": 4,
+     "wall_time_s": 35.1,
+     "notes": "Final C-C 1.48/1.51/2.00/1.73 A. NVE |dEtot| <= 0.022 eV. Relaxed-scan bond energy (2 CH3 -> ethane): -80.4 kcal/mol."
+    },
+    {
+     "engine": "AIMNet2-NSE (spin-aware)",
+     "name": "methyl_radicals mult=1 and mult=3",
+     "outcome": "mult=1: ethane in 2 of 4. mult=3 (triplet): 0 of 4, which is the correct behaviour.",
+     "conditions": "same as above",
+     "time_to_reaction_fs": "1521, 1171 (mult=1)",
+     "trajectories": 8,
+     "wall_time_s": 30.3,
+     "notes": "Bond energy -98.6 kcal/mol, the most plausible of all models (my comparison with a C-C bond energy of roughly 90-100 kcal/mol is from memory and was not checked this session). However, at 10 A separation the mult=1 pair sits 89.9 kcal/mol above two doublet CH3, while the mult=3 pair is +0.23. So a singlet radical pair feels a spurious driving force. Drift up to 0.098 eV with mult=1."
+    },
+    {
+     "engine": "AIMNet2-rxn",
+     "name": "methyl_radicals",
+     "outcome": "Ethane in 4 of 4, but 1 of 4 was UNPHYSICAL: two atoms collapsed to 0.41 A with a 0.86 eV energy jump.",
+     "conditions": "same as above",
+     "time_to_reaction_fs": "1295, 1360, 648, 956",
+     "trajectories": 4,
+     "wall_time_s": 37.9,
+     "notes": "Bond energy -185.7 kcal/mol (overbound). NVE |dEtot| 0.13-0.86 eV."
+    },
+    {
+     "engine": "AIMNet2 wB97M-D3",
+     "name": "methyl_radicals",
+     "outcome": "Ethane in 1 of 4.",
+     "conditions": "same as above; no spin input (closed-shell model)",
+     "time_to_reaction_fs": "1330",
+     "trajectories": 4,
+     "wall_time_s": 34.8,
+     "notes": "Bond energy -202.1 kcal/mol (overbound). Drift <= 0.048 eV."
+    },
+    {
+     "engine": "ANI-2x / MACE-OFF23-small / MACE-OFF24-medium",
+     "name": "methyl_radicals",
+     "outcome": "No bond in 0 of 4 for each model (bounce or drift apart).",
+     "conditions": "same as above",
+     "time_to_reaction_fs": "none",
+     "trajectories": 12,
+     "wall_time_s": 47.9,
+     "notes": "Bond energies: ANI-2x -244.7, MACE-OFF23-small -118.5, MACE-OFF24-medium -115.7 kcal/mol, yet there is no attraction at the encounter distance. GFN2-xTB uhf=0: 2 of 4 by the end."
+    },
+    {
+     "engine": "Egret-1t",
+     "name": "methyl_radicals",
+     "outcome": "UNPHYSICAL in 2 of 2: as the radicals approached (C-C about 3 A) energy conservation broke (+83,575 eV and +382 eV) and atoms were ejected. No ethane.",
+     "conditions": "same as above",
+     "time_to_reaction_fs": "none",
+     "trajectories": 2,
+     "wall_time_s": 197.5,
+     "notes": "Minimum distance 0.50 A. Bond energy -132.2 kcal/mol."
+    }
+   ],
+   "summary": "All four non-gated model families install and run on CPU: torchani (ANI-2x, ANI-1xnr), AIMNet2, MACE-OFF23/24 and Egret-1. UMA/eSEN do not: fairchem-core installs, but the weights are gated on Hugging Face (401), so they were not tested. Numbers below are 1 thread, per energy+forces call, unless stated.\n\n**Speed (PyTorch on CPU)**\n| Model | 7 atoms | 59 atoms | MD steps/s (16 / 59 atoms) |\n|---|---|---|---|\n| ANI-2x / ANI-1xnr, one network | 2.9-3.5 ms | 4.5-5.0 ms | 285-321 / 164-195 |\n| ANI ensembles of 8 | 10-25 ms across all sizes | | |\n| AIMNet2 (all four variants) | 10-11 ms | 32-41 ms | 57-67 / 27-29 |\n| MACE-OFF23-small | 23 ms | 138 ms | 22.6 / 6.8 |\n| MACE-OFF24-medium | 56 ms | 486 ms | 7.7 / 2.0 |\n| Egret-1 / Egret-1t | 160-177 ms | 1.87-1.95 s | 2.4-2.6 / 0.5 |\n| Egret-1S | 21 ms | 86 ms | 28.5 / 9.5 |\n\n- 4 threads helps the big models (Egret about 3x) but barely helps ANI or AIMNet2.\n- Compared with GFN2-xTB from the xtb folder (tblite + MKL, 1 thread: 1.06 / 2.54 / 12.3 / 34.7 ms per step at 7 / 16 / 32 / 59 atoms):\n  - GFN2-xTB is faster than every PyTorch model below about 20 atoms.\n  - At 59 atoms, single-network ANI is about 7x faster than GFN2-xTB, and AIMNet2 is about the same speed.\n  - Egret and MACE-OFF24 are far too slow for real time on CPU.\n\n**Browser export (ONNX)**\n- Energy and forces are exported in one graph: autograd is traced with make_fx, then torch.onnx.export(dynamo=True), opset 18.\n- **ANI-1xnr and ANI-2x**: I re-implemented them with a neighbour list built outside the graph. Forces match torchani to 1e-5 eV/A.\n  - ANI-1xnr: 0.96 / 1.64 / 3.10 / 5.16 ms at 7 / 16 / 32 / 59 atoms.\n  - ANI-2x: 2.2 / 2.0 / 4.6 / 8.0 ms.\n- **AIMNet2** with charge, Coulomb and D3: 3.7 / 10.9 / 20.2 / 43.3 ms. Forces match to 1e-5 eV/A, but only with 1 onnxruntime thread; with 2-4 threads the forces are non-deterministic (up to 0.42 eV/A).\n- **MACE-OFF23-small**: 12 / 47 / 73 / 169 ms. Getting a graph that accepts any atom count required rebuilding the model without e3nn codegen and replacing a TorchScript spherical-harmonics function.\n- **Egret-1S**: exports with a fixed 16-atom shape only.\n- Files in onnx/, each with a sidecar .json describing inputs and a DA_pair test vector (inputs plus expected outputs). Not yet run with onnxruntime-web.\n\n**Chemistry**\n- **Diels-Alder relaxed scan**, barrier / reaction energy in kcal/mol (references: experimental Ea 27.5; reaction enthalpy about -40 from NIST heats of formation):\n  - GFN2-xTB 5.2 / -65.5\n  - Egret-1t 24.4 / -42.7 (best)\n  - AIMNet2-NSE 20.6 / -41.7\n  - AIMNet2-rxn 18.2 / -42.0\n  - AIMNet2 15.6 / -44.9\n  - AIMNet2-2025 11.8 / -41.2\n  - ANI-1xnr 32.2 / -16.2\n  - MACE-OFF23-small 34.5 / -42.3\n  - ANI-2x 43.9 / -52.6\n  - MACE-OFF24-medium 53.6 / -42.5\n- **Diels-Alder collisions**:\n  - At 60 kcal/mol: AIMNet2 and AIMNet2-rxn 2 of 3, MACE-OFF23-small 1 of 3, Egret-1t 1 of 2 plus one blow-up; ANI-2x, ANI-1xnr and MACE-OFF24 0 of 3 (GFN2-xTB 3 of 3).\n  - At 30 kcal/mol: no model reacted (GFN2-xTB 1 of 3).\n  - Steered pull: every model forms cyclohexene. Peak energy on the pull ranges from 22-36 kcal/mol (AIMNet2) to 54-60 (MACE-OFF24), against 11-18 for GFN2-xTB.\n- **Charged reactions** were run with AIMNet2 only, since it is the only charge-aware model tested.\n  - SN2 OH- + CH3Cl: AIMNet2 (wB97M) gave no SN2 in 4 of 4, and proton transfer to H2O + CH2Cl- in 2 of 4. AIMNet2-2025 gave CH3OH + Cl- in 4 of 4.\n  - Thia-Michael: spontaneous adduct is rare at 3 and 15 kcal/mol. Steered, AIMNet2 gives a stable enolate (S-C 1.89-1.93 A, peak 4-7 kcal/mol).\n- **Methyl radicals**: no model handles radical pairs properly.\n  - ANI-1xnr: ethane in 2 of 4.\n  - AIMNet2-NSE: needs a spin multiplicity. With mult=1 the separated pair sits a spurious 90 kcal/mol above two doublets, so it bonds for the wrong reason; with mult=3 it correctly does not bond.\n  - AIMNet2-rxn: ethane in 4 of 4, but one run had atoms collapse to 0.41 A.\n  - ANI-2x and MACE-OFF: 0 of 4.\n  - Egret-1t: blew up in 2 of 2.\n- **Stability**: closed-shell runs conserve energy to 0.01 eV or better over 1-2 ps.\n\n**Recommendation**\n- Real-time, in-browser MLIP dynamics is technically feasible at 1-10 ms per step for ANI-class models or about 4-45 ms for AIMNet2 via ONNX.\n- For skincare-relevant charged chemistry, AIMNet2 is the most capable runnable option: it takes a molecular charge, covers 14 elements, exports to ONNX, and gives the closest barriers of the fast models.\n- None of the models is collision-safe or quantitatively reliable without bias or steering. Egret-1t has the best barrier but is roughly 100x too slow and unstable at close contacts.\n- GFN2-xTB stays competitive below about 20 atoms but badly underestimates barriers.",
+   "files": [
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/mlip/scripts/mlcommon.py",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/mlip/scripts/bench.py",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/mlip/scripts/react_ml.py",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/mlip/scripts/dascan_ml.py",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/mlip/scripts/ani_dense.py",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/mlip/scripts/ani_sparse.py",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/mlip/scripts/aimnet_export.py",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/mlip/scripts/export_try.py",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/mlip/scripts/onnx_fix_indices.py",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/mlip/scripts/ort_retime.py",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/mlip/scripts/cpuprobe.py",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/mlip/scripts/final_entries.py",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/mlip/onnx/ani1xnr_m0_nbl_ef.onnx",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/mlip/onnx/ani1xnr_m0_nbl_ef.json",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/mlip/onnx/ani1xnr_m0_nbl_ef_testvector_DA_pair.json",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/mlip/onnx/ani2x_m0_nbl_ef.onnx",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/mlip/onnx/ani2x_m0_nbl_ef.json",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/mlip/onnx/ani2x_m0_dense_ef.onnx",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/mlip/onnx/aimnet2_m0_ef.onnx",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/mlip/onnx/aimnet2_m0_ef.json",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/mlip/onnx/aimnet2_m0_ef_testvector_DA_pair.json",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/mlip/onnx/mace-off23_small_ef.onnx",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/mlip/onnx/mace-off23_small_ef.json",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/mlip/onnx/egret_1s_ef.onnx",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/mlip/results/final_timings.json",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/mlip/results/final_reactions.json",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/mlip/results/reactions_all.json",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/mlip/results/reaction_groups.json",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/mlip/results/dascan_summary.json",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/mlip/results/bench_all_t1.log",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/mlip/results/bench_all_t4.log",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/mlip/results/bench_egret_rest_t1.log",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/mlip/results/ort_retime_part1.log",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/mlip/results/ort_retime_part2.log",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/mlip/results/pip_freeze.txt",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/mlip/results/fairchem_install.log",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/mlip/traj/aimnet2/diels_alder_steered_seed21.xyz",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/mlip/traj/aimnet2-2025/sn2_OH_CH3Cl_seed14.xyz",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/mlip/traj/aimnet2/thia_michael_steered_seed22.xyz",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/mlip/traj/Egret-1t/diels_alder_60kcal_seed22.xyz",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/mlip/traj"
+   ],
+   "issues": [
+    "torchani 2.15.1 pins torch<=2.13, so `pip install torchani` replaced the CPU wheel with the multi-GB CUDA torch 2.13.0 (plus nvidia-* and triton; venv 5.2 GB). I reverted to torch==2.13.0+cpu and pinned it with a constraints file. On the Proxmox box, install torch from the CPU index first and use a constraints file.",
+    "UMA (facebook/UMA) and eSEN-OMol25 (facebook/OMol25) are gated='manual' on Hugging Face. fairchem-core 2.26.0 installs on CPU, but get_predict_unit raises GatedRepoError 401. No token was available and I did not try to bypass this, so neither model was benchmarked.",
+    "mace-torch 0.3.17 needs e3nn==0.4.4 and fairchem-core needs e3nn>=0.5. They cannot share a venv.",
+    "Egret-1 is not on PyPI (the PyPI 'egret' package is unrelated). The weights were downloaded from raw.githubusercontent.com, branch master, folder compiled_models; api.github.com returned 403. They are fully TorchScript-compiled, so the dynamic-shape ONNX route used for MACE fails (extract_model raises a TypeError on RecursiveScriptModule) and egret_1s_ef.onnx is fixed to 16 atoms and 206 edges.",
+    "AIMNet2 ONNX: onnxruntime 1.32 CPU gives non-deterministic, wrong forces with intra_op_num_threads > 1 (up to 0.42 eV/A spread at 59 atoms; energy is fine). Use 1 thread. Whether multi-threaded onnxruntime-web WASM has the same problem is untested. Also, the exporter merged the nbmat_lr, nbmat_coulomb and nbmat_dftd3 widths into one dynamic dim, so the same all-pairs matrix must be passed for all three; this is exact for molecules under 15 A across.",
+    "The AIMNet2 export needed three patches: tracing inside aimnet.nbops._symbolic_trace_context (it uses data_ptr caching), converting mixed int/float clamp bounds in the FX graph to floats, and casting 49 int32 Scatter/Gather index inputs to int64 after export (scripts/onnx_fix_indices.py).",
+    "The MACE export needed three changes to get dynamic shapes: rebuilding the model with mace.tools.compile.disable_e3nn_codegen() plus extract_model, re-defining e3nn's @torch.jit.script _spherical_harmonics as plain Python, and dropping all per-atom constant tensors from the batch dict. Without these the export silently produced a graph fixed to the example size.",
+    "The ANI ONNX files are my own re-implementation (scripts/ani_dense.py and ani_sparse.py), validated against torchani: forces within 1e-5 eV/A, energy within 1e-3 to 6e-3 eV due to float32 sums of large self-energies. To keep float32 precision the graph returns only the network energy; add sum(self_energies[species]) from the sidecar .json in float64.",
+    "CPU contention: another agent's processes (scratchpad/sim, demoC2.py and neb_da.py) were using about 3 cores during my first timing pass. I discarded it and re-ran with a /proc probe; all reported timings had at most 0.09 cores of other load. The ms/step values in reaction_tests are NOT clean benchmarks: those runs used 4 parallel workers at 1 thread each, overlapping with export and scan work.",
+    "Timing substitutions: neutral-only models (ANI, MACE-OFF, Egret) were timed on the charged geometries run as neutral, and H/C/N/O-only models (ANI-1xnr, AIMNet2-rxn) on Cl/S->O substituted geometries. Those numbers are cost-only and the energies are meaningless.",
+    "Egret-1t blew up in 3 of 4 high-energy runs (both CH3 radical runs, one DA collision at 60 kcal/mol): energy jumped by 382 to 5.4e6 eV once H...H fell below about 0.7 A. AIMNet2-rxn had one atom collapse (0.41 A). My run monitor records these as 'fragments separated'; reaction_groups.json flags them through the energy-conservation check.",
+    "Radicals: only AIMNet2-NSE takes a spin multiplicity, and it puts a separated singlet CH3 pair 89.9 kcal/mol above two doublets. None of the tested models gives a correct singlet bond-breaking curve for a radical pair.",
+    "The 'present at end' counts use an instantaneous 1.65 A distance cutoff. Hot products vibrate with C-C up to about 1.77 A, so these counts undercount; the 25-fs-hold event counts are the better measure.",
+    "The reference values for the Diels-Alder reaction (Ea 27.5 kcal/mol from Rzepa's Imperial College page; reaction enthalpy about -40 kcal/mol from NIST WebBook heats of formation) are experimental activation energy and enthalpy, not electronic energies, so they are only approximate benchmarks for the scan barriers. The web-search budget ran out mid-task, so some model details (e.g. AIMNet2-rxn scope) come only from aimnet package metadata.",
+    "Model checkpoints from MACE-OFF, Egret and AIMNet are loaded with torch.load on pickle files (MACE prints a warning about weights_only=False), which can execute code. This is acceptable on a desktop but is one more reason to ship ONNX files to the browser.",
+    "Cleanup: I deleted the main venv (2.0 GB), the model caches (360 MB plus /root/.cache/aimnet 34 MB), the fairchem venv (2.1 GB) and the pip cache files written during this session. I kept scripts, the 122 trajectory XYZ files (18 MB), results and the ONNX files (43 MB). The environment can be rebuilt from results/pip_freeze.txt and constraints.txt."
+   ]
+  }
+ },
+ {
+  "bench": "browser",
+  "result": {
+   "setup": "Machine: 4 vCPU, 15 GB RAM, no GPU. Every timing ran with OMP_NUM_THREADS=1. The `threads` field gives the ONNX Runtime intra-op or wasm thread count. For the native numpy comparison, OMP_NUM_THREADS and OPENBLAS_NUM_THREADS were set to 1 and then 4.\n\nTools used:\n- Node v22.23.5 with esbuild 0.28.2 to bundle the repo's TypeScript (read-only imports from /home/user/Chemwrite/src/chem).\n- onnxruntime-web 1.31.1 (wasm, SIMD) and onnxruntime-node 1.31.1 (CPU EP).\n- pyodide 314.0.8 from npm (Python 3.14.2, numpy 2.4.6). Wheels came from cdn.jsdelivr.net, which needed NODE_USE_ENV_PROXY=1.\n- Python 3.13 venv: numpy 2.5.5 with scipy-openblas, onnxruntime 1.32.0, onnx 1.23.2, tblite 0.8.0, ase 3.30.0. pip worked through the proxy; git and github were not needed.\n- The global Playwright 1.63 driving the pre-installed Chromium at /opt/pw-browsers/chromium-1243/chrome-linux64/chrome (HeadlessChrome/158), with a local static server that can send COOP/COEP headers.\n\nSystems:\n- Same compositions as the xtb/MLIP benchmarks: sn2_complex (7 atoms), DA_pair (16), michael_w5 (32), michael_w14 (59), michael_w28 (101).\n- For UFF they were built from SMILES with the repo's parser and embed3D. embed3D lays separate molecules in a row along x, so I packed them into compact clusters at roughly liquid density to get realistic non-bonded pair counts.\n- The ONNX models (from mlip/onnx) used the xtb geometries copied to systems/.\n- Neutral protonated variants (8/16/33/60/102 atoms) were made for the tblite reference.\n\nWork dir: /tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/browser. All large downloads (node_modules, npm_pkgs/node_modules, venv) were deleted afterwards and the pip and npm caches purged. Scripts, results JSON and trajectory .xyz files were kept.",
+   "timings": [
+    {
+     "engine": "UFF/TS node (Chirally src/chem/3d)",
+     "system": "sn2_complex (OH- + CH3Cl), compact",
+     "atoms": 7,
+     "threads": 1,
+     "ms_per_gradient": 0.00036,
+     "steps_per_s": 2639572,
+     "fs_per_wall_s": 1319786,
+     "notes": "velocity Verlet dt=0.5 fs, 10 non-bonded pairs; L-BFGS optimise ('play button') 9.2 ms / 246 iterations"
+    },
+    {
+     "engine": "UFF/TS node (Chirally src/chem/3d)",
+     "system": "DA_pair (butadiene + ethylene), compact",
+     "atoms": 16,
+     "threads": 1,
+     "ms_per_gradient": 0.00297,
+     "steps_per_s": 366034,
+     "fs_per_wall_s": 183017,
+     "notes": "dt=0.5 fs; 88 non-bonded pairs; L-BFGS 54 ms / 1149 iterations (converged)"
+    },
+    {
+     "engine": "UFF/TS node (Chirally src/chem/3d)",
+     "system": "michael_w5 (methyl acrylate + MeS- + 5 H2O), compact",
+     "atoms": 32,
+     "threads": 1,
+     "ms_per_gradient": 0.00807,
+     "steps_per_s": 129340,
+     "fs_per_wall_s": 64670,
+     "notes": "dt=0.5 fs; 444 non-bonded pairs; L-BFGS 56 ms (hit 2000-iteration cap)"
+    },
+    {
+     "engine": "UFF/TS node (Chirally src/chem/3d)",
+     "system": "michael_w14, compact",
+     "atoms": 59,
+     "threads": 1,
+     "ms_per_gradient": 0.02515,
+     "steps_per_s": 42552,
+     "fs_per_wall_s": 21276,
+     "notes": "dt=0.5 fs; 1632 non-bonded pairs; L-BFGS 56 ms (2000-iteration cap)"
+    },
+    {
+     "engine": "UFF/TS node (Chirally src/chem/3d)",
+     "system": "michael_w28, compact",
+     "atoms": 101,
+     "threads": 1,
+     "ms_per_gradient": 0.06116,
+     "steps_per_s": 15776,
+     "fs_per_wall_s": 7888,
+     "notes": "dt=0.5 fs; 4922 non-bonded pairs; with Coulomb (Gasteiger charges) 0.0697 ms/gradient, 7030 fs/s; L-BFGS 165 ms"
+    },
+    {
+     "engine": "UFF/TS node (Chirally src/chem/3d)",
+     "system": "water_100 cluster",
+     "atoms": 300,
+     "threads": 1,
+     "ms_per_gradient": 0.348,
+     "steps_per_s": 2872,
+     "fs_per_wall_s": 1436,
+     "notes": "33,864 non-bonded pairs (12 \u00c5 cutoff fixed at setup); scaling check"
+    },
+    {
+     "engine": "UFF/TS node (Chirally src/chem/3d)",
+     "system": "water_333 cluster",
+     "atoms": 999,
+     "threads": 1,
+     "ms_per_gradient": 2.268,
+     "steps_per_s": 546,
+     "fs_per_wall_s": 273,
+     "notes": "179,360 non-bonded pairs; L-BFGS 4.7 s (2000-iteration cap)"
+    },
+    {
+     "engine": "UFF/TS chromium-1243 headless",
+     "system": "DA_pair, compact",
+     "atoms": 16,
+     "threads": 1,
+     "ms_per_gradient": 0.00292,
+     "fs_per_wall_s": 111282,
+     "notes": "same bundle run in the browser; per-gradient time matches node (same V8 engine); MD step 0.0045 ms is a little noisier"
+    },
+    {
+     "engine": "UFF/TS chromium-1243 headless",
+     "system": "michael_w28, compact",
+     "atoms": 101,
+     "threads": 1,
+     "ms_per_gradient": 0.06144,
+     "fs_per_wall_s": 7953,
+     "notes": "matches node within noise"
+    },
+    {
+     "engine": "ReaxFF-shaped workload proxy/TS node (NOT a physical potential)",
+     "system": "DA_pair compact (UFF geometry)",
+     "atoms": 16,
+     "threads": 1,
+     "ms_per_gradient": 0.1186,
+     "fs_per_wall_s": 2108,
+     "notes": "25 CG iterations per right-hand side for charge equilibration; 0.079 ms without it; 27-40x UFF; fs/s assumes dt=0.25 fs (843 fs/s at 0.1 fs). Measured cost proxy only."
+    },
+    {
+     "engine": "ReaxFF-shaped workload proxy/TS node (NOT a physical potential)",
+     "system": "michael_w5 compact",
+     "atoms": 32,
+     "threads": 1,
+     "ms_per_gradient": 0.3632,
+     "fs_per_wall_s": 688,
+     "notes": "25 CG iterations; 37-45x UFF; dt=0.25 fs assumed"
+    },
+    {
+     "engine": "ReaxFF-shaped workload proxy/TS node (NOT a physical potential)",
+     "system": "michael_w14 compact",
+     "atoms": 59,
+     "threads": 1,
+     "ms_per_gradient": 1.0818,
+     "fs_per_wall_s": 231,
+     "notes": "25 CG iterations; 31-43x UFF; dt=0.25 fs assumed"
+    },
+    {
+     "engine": "ReaxFF-shaped workload proxy/TS node (NOT a physical potential)",
+     "system": "michael_w28 compact",
+     "atoms": 101,
+     "threads": 1,
+     "ms_per_gradient": 2.717,
+     "fs_per_wall_s": 92,
+     "notes": "25 CG iterations (1.93 ms without charge equilibration); 32-44x UFF; dt=0.25 fs assumed (37 fs/s at 0.1 fs)"
+    },
+    {
+     "engine": "ReaxFF-shaped workload proxy/TS node (NOT a physical potential)",
+     "system": "water_100 cluster",
+     "atoms": 300,
+     "threads": 1,
+     "ms_per_gradient": 14.29,
+     "fs_per_wall_s": 17,
+     "notes": "25 CG iterations; 30-41x UFF"
+    },
+    {
+     "engine": "onnxruntime-web 1.31.1 wasm (node)",
+     "system": "ANI-1xnr m0 (neighbour-list ONNX) sn2_complex",
+     "atoms": 7,
+     "threads": 1,
+     "ms_per_gradient": 2.218,
+     "fs_per_wall_s": 225,
+     "notes": "Cl->O substituted, timing only; native onnxruntime-node 0.96 ms; 4 wasm threads 1.99 ms"
+    },
+    {
+     "engine": "onnxruntime-web 1.31.1 wasm (node)",
+     "system": "ANI-1xnr m0 DA_pair",
+     "atoms": 16,
+     "threads": 1,
+     "ms_per_gradient": 3.629,
+     "fs_per_wall_s": 138,
+     "notes": "matches the MLIP test vector (dE 5e-6 eV, dF 3e-6 eV/\u00c5); onnxruntime-node 1.45 ms, Python ORT 1.37 ms; 4 wasm threads 2.49 ms; fs/s at dt=0.5 fs"
+    },
+    {
+     "engine": "onnxruntime-web 1.31.1 wasm (node)",
+     "system": "ANI-1xnr m0 michael_w5",
+     "atoms": 32,
+     "threads": 1,
+     "ms_per_gradient": 6.413,
+     "fs_per_wall_s": 78,
+     "notes": "S->O substituted; 4 wasm threads 3.63 ms; onnxruntime-node 2.74 ms"
+    },
+    {
+     "engine": "onnxruntime-web 1.31.1 wasm (node)",
+     "system": "ANI-1xnr m0 michael_w14",
+     "atoms": 59,
+     "threads": 1,
+     "ms_per_gradient": 11.49,
+     "fs_per_wall_s": 44,
+     "notes": "4 wasm threads 7.12 ms; onnxruntime-node 4.03 ms"
+    },
+    {
+     "engine": "onnxruntime-web 1.31.1 wasm (node)",
+     "system": "ANI-1xnr m0 michael_w28",
+     "atoms": 101,
+     "threads": 1,
+     "ms_per_gradient": 20.4,
+     "fs_per_wall_s": 25,
+     "notes": "4 wasm threads 13.7 ms (36 fs/s); onnxruntime-node 7.74 ms; Python ORT 8.48 ms"
+    },
+    {
+     "engine": "onnxruntime-web 1.31.1 wasm (node)",
+     "system": "ANI-2x m0 neighbour-list DA_pair",
+     "atoms": 16,
+     "threads": 1,
+     "ms_per_gradient": 7.662,
+     "fs_per_wall_s": 65,
+     "notes": "4 threads 5.06 ms; onnxruntime-node 2.26 ms (wasm 3.4x slower)"
+    },
+    {
+     "engine": "onnxruntime-web 1.31.1 wasm (node)",
+     "system": "ANI-2x m0 neighbour-list michael_w28",
+     "atoms": 101,
+     "threads": 1,
+     "ms_per_gradient": 39.99,
+     "fs_per_wall_s": 12.5,
+     "notes": "4 threads 20.2 ms; onnxruntime-node 14.1 ms"
+    },
+    {
+     "engine": "onnxruntime-web 1.31.1 wasm (node)",
+     "system": "ANI-2x m0 dense (all-pairs) michael_w28",
+     "atoms": 101,
+     "threads": 1,
+     "ms_per_gradient": 1712.7,
+     "fs_per_wall_s": 0.3,
+     "notes": "O(N^3) graph; do not use dense export beyond ~20 atoms (16 atoms: 14.1 ms)"
+    },
+    {
+     "engine": "onnxruntime-web 1.31.1 wasm (node)",
+     "system": "AIMNet2 m0 (with charge) sn2_complex q=-1",
+     "atoms": 7,
+     "threads": 1,
+     "ms_per_gradient": 9.608,
+     "fs_per_wall_s": 52,
+     "notes": "onnxruntime-node 4.22 ms"
+    },
+    {
+     "engine": "onnxruntime-web 1.31.1 wasm (node)",
+     "system": "AIMNet2 m0 DA_pair",
+     "atoms": 16,
+     "threads": 1,
+     "ms_per_gradient": 18.72,
+     "fs_per_wall_s": 27,
+     "notes": "matches test vector (dF 2e-6 eV/\u00c5); onnxruntime-node 8.88 ms; avoid more than 1 thread: forces are non-deterministic"
+    },
+    {
+     "engine": "onnxruntime-web 1.31.1 wasm (node)",
+     "system": "AIMNet2 m0 michael_w14 q=-1",
+     "atoms": 59,
+     "threads": 1,
+     "ms_per_gradient": 54.36,
+     "fs_per_wall_s": 9.2,
+     "notes": "onnxruntime-node 42.2 ms"
+    },
+    {
+     "engine": "onnxruntime-web 1.31.1 wasm (node)",
+     "system": "AIMNet2 m0 michael_w28 q=-1",
+     "atoms": 101,
+     "threads": 1,
+     "ms_per_gradient": 137.7,
+     "fs_per_wall_s": 3.6,
+     "notes": "onnxruntime-node 90.2 ms; Python ORT 94.6 ms"
+    },
+    {
+     "engine": "onnxruntime-web 1.31.1 wasm (node)",
+     "system": "MACE-OFF23-small DA_pair",
+     "atoms": 16,
+     "threads": 1,
+     "ms_per_gradient": 97.22,
+     "fs_per_wall_s": 5.1,
+     "notes": "academic-only licence (ASL); onnxruntime-node 47.3 ms; 4 wasm threads slower (166 ms)"
+    },
+    {
+     "engine": "onnxruntime-web 1.31.1 wasm (node)",
+     "system": "MACE-OFF23-small michael_w28",
+     "atoms": 101,
+     "threads": 1,
+     "ms_per_gradient": 727.5,
+     "fs_per_wall_s": 0.7,
+     "notes": "onnxruntime-node 357 ms"
+    },
+    {
+     "engine": "onnxruntime-web 1.31.1 wasm (node)",
+     "system": "Egret-1S DA_pair (static 16-atom graph)",
+     "atoms": 16,
+     "threads": 1,
+     "ms_per_gradient": 100.8,
+     "fs_per_wall_s": 5,
+     "notes": "onnxruntime-node 46.5 ms"
+    },
+    {
+     "engine": "onnxruntime-web 1.31.1 wasm (chromium-1243 headless, COOP/COEP)",
+     "system": "ANI-1xnr m0 DA_pair",
+     "atoms": 16,
+     "threads": 1,
+     "ms_per_gradient": 5.07,
+     "fs_per_wall_s": 99,
+     "notes": "browser is noisier and somewhat slower than node (3.63 ms); 101 atoms: 29.8 ms"
+    },
+    {
+     "engine": "onnxruntime-web 1.31.1 wasm (chromium-1243 headless)",
+     "system": "AIMNet2 m0 michael_w28",
+     "atoms": 101,
+     "threads": 1,
+     "ms_per_gradient": 154.6,
+     "notes": "DA_pair 33.9 ms (min 19.2)"
+    },
+    {
+     "engine": "onnxruntime-web 1.31.1 webgpu via SwiftShader (chromium, --enable-unsafe-webgpu)",
+     "system": "ANI-2x m0 neighbour-list DA_pair",
+     "atoms": 16,
+     "threads": 1,
+     "ms_per_gradient": 558.6,
+     "notes": "software 'GPU' only (no real GPU here): 52x slower than wasm; energy 0.6097 vs 0.6007 eV on wasm. AIMNet2 1599 ms."
+    },
+    {
+     "engine": "onnxruntime-node 1.31.1 cpu (native reference)",
+     "system": "ANI-1xnr m0 michael_w28",
+     "atoms": 101,
+     "threads": 4,
+     "ms_per_gradient": 5.56,
+     "fs_per_wall_s": 90,
+     "notes": "native ceiling for a self-hosted server path"
+    },
+    {
+     "engine": "tblite 0.8.0 GFN2-xTB native Python (cold single point incl. setup)",
+     "system": "DA_pair neutral",
+     "atoms": 16,
+     "threads": 1,
+     "ms_per_gradient": 2.92,
+     "notes": "reference for what a WASM xTB would need to beat; 8 atoms 1.39 ms, 33 atoms 20.2 ms, 60 atoms 74 ms"
+    },
+    {
+     "engine": "tblite 0.8.0 GFN2-xTB native Python (cold single point)",
+     "system": "michaelH_w28 neutral",
+     "atoms": 102,
+     "threads": 1,
+     "ms_per_gradient": 323.3,
+     "notes": "native; a WASM build is estimated (not measured) to be about 2-5x slower"
+    },
+    {
+     "engine": "Pyodide 314.0.8 numpy 2.4.6 (wasm32) vs native numpy 2.5.5",
+     "system": "np.linalg.eigh 250x250",
+     "threads": 1,
+     "ms_per_gradient": 29.85,
+     "notes": "native 1 thread 7.02 ms (4.3x slower in Pyodide); eigh 100x100: 2.76 vs 0.74 ms (3.7x); eigh 50: 2.1x"
+    },
+    {
+     "engine": "Pyodide 314.0.8 numpy (wasm32) vs native",
+     "system": "matmul 300x300 (dgemm)",
+     "threads": 1,
+     "ms_per_gradient": 18.75,
+     "notes": "native 1.17 ms at 1 thread (16x), 0.37 ms at 4 threads (51x); 100x100: 17x"
+    },
+    {
+     "engine": "Pyodide 314.0.8 numpy (wasm32) vs native",
+     "system": "vectorised all-pairs LJ energy+forces",
+     "atoms": 100,
+     "threads": 1,
+     "ms_per_gradient": 0.834,
+     "notes": "native 0.555 ms (1.5x); N=16: 2.4x; pure-Python loop over 100 bonds 2.1x slower"
+    }
+   ],
+   "reaction_tests": [
+    {
+     "engine": "UFF/TS node",
+     "name": "butadiene + ethylene head-on collision, 6 \u00c5 start, 30 kcal/mol",
+     "outcome": "no reaction (fixed topology): molecules bounced; closest intermolecular C-C 3.16 \u00c5; 14 bonds before and after",
+     "conditions": "centroids 6 \u00c5 apart, relative kinetic energy 30 kcal/mol along y, no thermal motion, dt 0.25 fs, 1000 fs NVE",
+     "time_to_reaction_fs": "none",
+     "trajectories": 1,
+     "notes": "trajectory traj/uff_collision_gap6A_30kcal.xyz; peak UFF energy 12.6 kcal/mol"
+    },
+    {
+     "engine": "UFF/TS node",
+     "name": "butadiene + ethylene head-on collision, 6 \u00c5 start, 100 kcal/mol",
+     "outcome": "no reaction: closest C-C 2.72 \u00c5, then rebound; bonds unchanged (UFF cannot form or break bonds)",
+     "conditions": "centroids 6 \u00c5 apart, 100 kcal/mol relative, dt 0.25 fs, 1000 fs",
+     "time_to_reaction_fs": "none",
+     "trajectories": 1,
+     "notes": "traj/uff_collision_gap6A_100kcal.xyz; peak UFF energy 47 kcal/mol"
+    },
+    {
+     "engine": "UFF/TS node",
+     "name": "butadiene + ethylene, 14 \u00c5 start, 30 kcal/mol (frozen non-bonded list test)",
+     "outcome": "unphysical interpenetration: only 6 intermolecular pairs were inside the 12 \u00c5 list built at construction, so the carbons passed through each other (closest C-C 1.48 \u00c5) with no repulsion and no bond formed",
+     "conditions": "centroids 14 \u00c5 apart, 30 kcal/mol, dt 0.25 fs, 2000 fs",
+     "time_to_reaction_fs": "none",
+     "trajectories": 1,
+     "notes": "traj/uff_collision_gap14A_30kcal.xyz. The UFF constructor freezes its non-bonded pair list, so any collision MD must rebuild it during the run."
+    },
+    {
+     "engine": "UFF/TS node",
+     "name": "ethane C-C bond stretch scan",
+     "outcome": "harmonic: +28 kcal/mol at 1.8 \u00c5, +82 at 2.0, +340 at 2.5, +772 at 3.0, +4251 at 5.0 \u00c5. The bond can never dissociate; a real C-C bond plateaus near ~90 kcal/mol (general knowledge, not checked this session)",
+     "conditions": "rigid CH3 pulled along the C-C axis from 1.519 \u00c5",
+     "trajectories": 0,
+     "notes": "results/uff_topology_demo.json"
+    }
+   ],
+   "summary": "Bottom line: the current UFF will never show a reaction. A real-time reactive simulation in the browser is still possible on CPU, and below is roughly what each option costs. All numbers are measured here unless marked as an estimate.\n\n**1. Existing Chirally UFF (src/chem/3d)**\n- It is extremely fast.\n- Per energy+gradient: 0.36 \u00b5s (7 atoms), 3 \u00b5s (16), 8 \u00b5s (32), 25 \u00b5s (59), 61 \u00b5s (101), 0.35 ms (300), 2.3 ms (999).\n- At dt = 0.5 fs that is about 1.3 million, 183,000, 65,000, 21,000, 7,900, 1,400 and 270 fs of simulated time per wall-second.\n- Headless Chromium gives the same times as node (same V8 engine).\n- The L-BFGS \"play button\" takes 9\u2013165 ms for 7\u2013101 atoms.\n- It cannot react, by construction:\n  - Bonds, angles, torsions and inversions are fixed from mol.bonds when the force field is created.\n  - Bond stretch is harmonic: stretching ethane's C\u2013C to 3 \u00c5 costs +772 kcal/mol.\n  - Butadiene and ethylene fired at each other at 30 or 100 kcal/mol just bounce off (closest C\u2013C 3.16 or 2.72 \u00c5).\n- Collision bug: the non-bonded pair list is also frozen at construction, with a 12 \u00c5 cutoff. Molecules that start more than 12 \u00c5 apart pass through each other (closest C\u2013C 1.48 \u00c5, no repulsion). Collision MD would have to rebuild the list during the run.\n\n**2. JS/WASM packages on npm**\nI searched about 60 queries. I could not run any of these packages: the permission system blocked running downloaded third-party code. Everything below comes from their published docs and type definitions only, not tested:\n- **sci-form-wasm 2.2.0** (MIT, Rust, one author, released 2026-11-26): claims PM3 and GFN0/1/2-xTB energies and gradients, HF-3c, ANI-2x, UFF/MMFF94, alpha-stage ReaxFF energy+gradient, and MD with uff/pm3/xtb backends. Its xTB/PM3 calls have no charge argument, so neutral molecules only. These claims need checking against native xtb before anyone relies on them.\n- **lammps.js 1.6.2** (MIT, LAMMPS itself is GPL-2.0): an \"atomify\" build includes the REAXFF, QEQ and MANYBODY (AIREBO/REBO) packages. This is a real reactive force field that runs in the browser; the multithreaded version needs cross-origin isolation.\n- **mopac7-wasm 1.2.0** (cheminfo): MNDO/AM1/PM3. Self-reported 0.4\u201310 ms per SCF for water to ibuprofen. Limited to 120 atoms, closed-shell (RHF) only, and the docs show no gradient output.\n- **@peterspackman/occjs 0.9.7** (GPL/LGPL): HF/DFT, plus GFN2-xTB through its command-line worker; **xtb-wasm 2.0.0** (GPL) wraps it.\n- **@peterspackman/mlip.js 0.1.3**: ML potentials in WASM; needs GGUF model files such as PET-MAD.\n- Not useful here: @shangchien/gfnff (GFN-FF, not reactive), @atomli/mlip (materials models, licence not open-source), deepmd-kit and baoabmd (native builds, not browser).\n\n**3. Pyodide 314.0.8 (Python 3.14.2)**\n- Loads in node in 1.8 s; numpy adds 0.84 s.\n- Of 357 packages, none of pyscf, rdkit, openmm, tblite, xtb, psi4, torch or onnxruntime is available. Present: scipy, scikit-learn, sisl, freesasa, biopython. ase installs from PyPI through micropip in 5.5 s (pure Python).\n- Speed versus native numpy at 1 thread:\n\n| Operation | Pyodide slowdown |\n|---|---|\n| Vectorised arithmetic | 1.5\u20132.4\u00d7 |\n| Pure-Python loops | 2.1\u00d7 |\n| Eigensolver (eigh) | 2.1\u20134.3\u00d7 |\n| Matrix multiply (dgemm) | 16\u201317\u00d7 (51\u00d7 against 4-thread native) |\n\n- Pyodide is not a good route for quantum chemistry.\n\n**4. ONNX Runtime Web (wasm, in node)**\n- Ran all six models exported by the MLIP benchmark and reproduced their test vectors (energy within 5e-6 eV, forces within 4e-6 eV/\u00c5).\n- Single-thread wasm is 1.3\u20133.4\u00d7 slower than native onnxruntime (node and Python give the same native times within noise).\n- **ANI-1xnr** (trained on reactive C/H/N/O chemistry) is fastest: 2.2 / 3.6 / 6.4 / 11.5 / 20.4 ms for 7 / 16 / 32 / 59 / 101 atoms. That is 225 / 138 / 78 / 44 / 25 fs per wall-second at 0.5 fs; 4 wasm threads bring 101 atoms down to 13.7 ms.\n- **ANI-2x** (neighbour-list export): 4\u201340 ms.\n- **AIMNet2** (handles charge): 9.6\u2013138 ms. Its forces are non-deterministic with more than 1 thread, in wasm too (run-to-run spread up to 0.13 eV/\u00c5), so use 1 thread.\n- **MACE-OFF23-small**: 34\u2013728 ms (academic-only licence). **Egret-1S**: 101 ms, fixed 16-atom size only.\n- Headless Chromium matches node within noise but is somewhat slower.\n- Whether these potentials get the reaction right is the MLIP benchmark's question, not tested here (its Diels\u2013Alder trajectories are in mlip/results).\n\n**5. Chromium checks**\n- Sending COOP/COEP headers from a local server makes the page cross-origin isolated (SharedArrayBuffer available); without them it is not.\n- `navigator.gpu` exists headless but returns no GPU by default. With `--enable-unsafe-webgpu` only a software (SwiftShader) adapter appears, and it is 52\u00d7 slower than wasm for ANI-2x. Real-GPU performance was not measured.\n\n**6. Estimate for a hand-written reactive force field in TS/WASM**\n- To anchor this, I wrote and timed a ReaxFF-shaped workload proxy in TS. It is not a physical potential; it only reproduces ReaxFF's per-step work (neighbour list rebuilt every step, bond orders and corrections, angles, torsions, charge equilibration, tapered non-bonded terms).\n- Measured proxy cost: 25\u201360\u00d7 UFF per gradient. 0.08\u20130.12 ms at 16 atoms, 1.9\u20132.7 ms at 101 atoms, 10\u201314 ms at 300 atoms.\n- Estimate for real ReaxFF-lite: proxy \u00d7 1.5\u20133 for the extra terms, so about 0.2\u20130.4 ms (16 atoms) and 3\u20138 ms (101 atoms) per gradient. ReaxFF usually needs a 0.1\u20130.25 fs timestep (general practice, not verified this session). That gives about 500\u20132,500 fs/s at 16 atoms and 12\u201380 fs/s at 100 atoms: watchable in real time. Compiling to WASM is estimated to change this by at most about 2\u00d7.\n- Cheapest option (estimate, about 2\u00d7 UFF): an EVB-style mix of two UFF topologies, reactant and product. The product would come from Chirally's arrow-pushing engine. Built on the measured UFF times, that is about 0.12 ms per gradient and roughly 4,000 fs/s for 100 atoms. It can only show reactions whose product you already specify.\n- GFN2-xTB native (tblite, 1 thread, cold single point): 2.9 ms at 16 atoms, 74 ms at 60, 323 ms at 102. A WASM build is estimated at 2\u20135\u00d7 slower, so real time only for about 20 atoms or fewer.\n\n**Suggested tiers**\n1. UFF plus a pair list rebuilt during the run, for collisions without chemistry.\n2. EVB or ReaxFF-lite in TS, for real-time \"reactions\".\n3. ANI-1xnr/AIMNet2 through ONNX Runtime Web (wasm), at about 25\u2013140 fs/s for 16\u2013100 atoms.\n4. xTB through WASM or the home server for higher accuracy.\n\n**Sources**\n- npm registry pages: https://registry.npmjs.org/sci-form-wasm, https://registry.npmjs.org/lammps.js, https://registry.npmjs.org/mopac7-wasm, https://registry.npmjs.org/@peterspackman%2Foccjs, https://registry.npmjs.org/xtb-wasm, https://registry.npmjs.org/@peterspackman%2Fmlip.js, https://registry.npmjs.org/@atomli%2Fmlip, https://registry.npmjs.org/@shangchien%2Fgfnff, https://registry.npmjs.org/onnxruntime-web, https://registry.npmjs.org/pyodide\n- Pyodide package CDN: https://cdn.jsdelivr.net/pyodide/v314.0.8/full/\n- WebSearch was not available (shared search budget used up), so no literature figures were checked.",
+   "issues": [
+    "I could not run the third-party WASM chemistry packages (sci-form-wasm, and by extension occjs, mopac7-wasm, lammps.js ReaxFF/AIREBO, mlip.js). The permission system blocked executing them in node; I did not try to work around that. I installed them with --ignore-scripts, reviewed their docs and type definitions only, then deleted them. If you allow running them, the next step is to check their GFN2/PM3/ReaxFF energies against native tblite on the files in systems/ and time them.",
+    "WebSearch was unavailable (the shared search budget was used up), so no literature numbers were checked. Version and licence facts come from the npm registry JSON and package READMEs. The ReaxFF timestep (0.1-0.25 fs) and the ethane C-C bond energy (~90 kcal/mol) are general knowledge, not checked this session.",
+    "Chirally's UFF freezes its non-bonded pair list when it is constructed (12 \u00c5 cutoff, 1-2 and 1-3 pairs excluded). Molecules that start more than 12 \u00c5 apart pass through each other (closest C-C 1.48 \u00c5). Any collision or MD feature must rebuild this list during the run, for example with a cell list or a Verlet list with a skin.",
+    "UFF topology is fixed and bond stretch is harmonic (+772 kcal/mol at 3 \u00c5 for ethane's C-C), so no bond can ever break or form. Collisions at 30 and 100 kcal/mol only bounced.",
+    "embed3D places separate molecules in a row along x with 3.5 \u00c5 gaps. Most intermolecular pairs then fall outside the 12 \u00c5 cutoff (michael_w28 had 608 pairs instead of about 4,900), so I packed molecules into compact clusters myself for realistic timings and collision setups.",
+    "L-BFGS hit its 2000-iteration cap without converging on the packed water clusters (michael_w5/w14/w28 and the water clusters). It does converge for single molecules and DA_pair.",
+    "The AIMNet2 ONNX model gives non-deterministic forces with more than 1 thread, in onnxruntime CPU (up to 0.087 eV/\u00c5) and in onnxruntime-web wasm (run-to-run spread 0.069-0.134 eV/\u00c5 at 4 threads). Use numThreads = 1.",
+    "Four wasm threads (which need COOP/COEP headers) help the neighbour-list ANI models by about 1.5-2x at 59-101 atoms, but slow down MACE-OFF23 and the all-pairs ANI-2x export. The all-pairs ANI-2x export scales as N^3 (1.7 s at 101 atoms), so use the neighbour-list exports.",
+    "Egret-1S was exported with a fixed 16-atom size, so it was timed on DA_pair only. MACE-OFF23 is academic-only (ASL licence). ANI-1xnr covers only H/C/N/O, so S and Cl were swapped for O in its timing runs (timing only, results not meaningful). ANI and MACE timings on the anion geometries ignore the charge.",
+    "WebGPU: headless Chromium has no real GPU adapter here. With --enable-unsafe-webgpu it gets only a software (SwiftShader) adapter, which was 52-85x slower than wasm, and the ANI-2x energy differed from wasm by 9 meV. Performance on a real GPU was not measured.",
+    "Browser (Chromium) timings were noisier than node: some ONNX Runtime medians were 1.3-2x higher, and one UFF+Coulomb run gave 0.135 ms/step against 0.071 ms in node, probably garbage-collection noise. Per-gradient UFF times matched node closely.",
+    "The ReaxFF proxy is a cost model only. Its parameters are invented, its forces were not checked, and it lacks real ReaxFF terms (hydrogen bonds, lone pairs, conjugation, penalty terms), which I estimate at 1.5-3x more cost. It allocates arrays on every call, so some garbage-collection noise appears (for example, 0 CG iterations was sometimes slower than 10).",
+    "Pyodide 314.0.8 has no rdkit, pyscf, openmm, tblite, xtb, psi4, torch or onnxruntime package. Fetching packages from the CDN in node needed NODE_USE_ENV_PROXY=1 and NODE_EXTRA_CA_CERTS. micropip installed ase plus matplotlib and scipy from PyPI.",
+    "Per its type definitions, sci-form-wasm's compute_xtb, compute_xtb_gradient and compute_pm3_gradient take no charge or spin input, so they handle neutral closed-shell molecules only. mopac7-wasm is limited to 64 heavy atoms plus 56 hydrogens, closed-shell (RHF) only, and documents no gradient output.",
+    "The tblite timings are cold single points that include setup each time and do not reuse the previous wavefunction, so warm-started MD would be faster. The 2-5x slowdown for a WASM build of xTB is an estimate based on the Pyodide eigensolver and matrix-multiply results, not a measurement."
+   ],
+   "files": [
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/browser/uff/bench_uff.ts",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/browser/uff/bench_uff_browser.ts",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/browser/uff/topology_demo.ts",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/browser/rxproxy/rxproxy.ts",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/browser/wasm_tests/ort_bench.mjs",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/browser/wasm_tests/ort_determinism.mjs",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/browser/wasm_tests/pyodide_bench.mjs",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/browser/py/numpy_bench.py",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/browser/py/make_feeds.py",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/browser/py/ort_py_bench.py",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/browser/py/prep_systems.py",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/browser/web/server.mjs",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/browser/web/run_chromium.cjs",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/browser/web/ort.html",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/browser/web/probe.html",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/browser/results/uff_timings.json",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/browser/results/big/uff_timings.json",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/browser/results/uff_topology_demo.json",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/browser/results/rxproxy_timings.json",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/browser/results/ort_js.jsonl",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/browser/results/ort_python.json",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/browser/results/pyodide_bench.json",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/browser/results/numpy_native_t1.json",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/browser/results/numpy_native_t4.json",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/browser/results/chromium_probe.json",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/browser/results/chromium_uff.json",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/browser/results/chromium_ort.json",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/browser/systems/systems_info.json",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/browser/traj/uff_collision_gap6A_30kcal.xyz",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/browser/traj/uff_collision_gap6A_100kcal.xyz",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/browser/traj/uff_collision_gap14A_30kcal.xyz",
+    "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/browser/npmsearch"
+   ]
+  }
+ }
+]

@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>probe</title>
+<script type="module">
+const r = { crossOriginIsolated: self.crossOriginIsolated, sab: typeof SharedArrayBuffer !== 'undefined', hw: navigator.hardwareConcurrency, ua: navigator.userAgent, gpu: !!navigator.gpu };
+if (navigator.gpu) {
+  try {
+    const a = await navigator.gpu.requestAdapter();
+    r.adapter = a ? { info: a.info ? { vendor: a.info.vendor, architecture: a.info.architecture, description: a.info.description, isFallback: a.info.isFallbackAdapter } : null, features: [...a.features].slice(0, 20), maxBuffer: a.limits.maxBufferSize } : null;
+    if (a) { const d = await a.requestDevice(); r.device = !!d; }
+  } catch (e) { r.adapterError = String(e); }
+}
+window.PROBE = r;
+</script>

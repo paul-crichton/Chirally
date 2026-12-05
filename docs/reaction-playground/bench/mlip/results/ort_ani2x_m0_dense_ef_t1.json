@@ -1,0 +1,54 @@
+[
+ {
+  "engine": "ONNX:ani2x_m0_dense_ef.onnx",
+  "system": "sn2_complex",
+  "atoms": 7,
+  "threads": "1",
+  "ort_version": "1.32.0",
+  "median_ms": 2.0473565000429517,
+  "min_ms": 1.8954050010506762,
+  "dE_vs_ref_eV": -0.0024369566799578024,
+  "max_dF_vs_ref": 8.926330557379458e-06,
+  "load_s": 0.05,
+  "onnx_MB": 7.45
+ },
+ {
+  "engine": "ONNX:ani2x_m0_dense_ef.onnx",
+  "system": "DA_pair",
+  "atoms": 16,
+  "threads": "1",
+  "ort_version": "1.32.0",
+  "median_ms": 6.031506999534031,
+  "min_ms": 5.67380499887804,
+  "dE_vs_ref_eV": -0.001161778164714633,
+  "max_dF_vs_ref": 3.4826380731489692e-06,
+  "load_s": 0.05,
+  "onnx_MB": 7.45
+ },
+ {
+  "engine": "ONNX:ani2x_m0_dense_ef.onnx",
+  "system": "michael_w5",
+  "atoms": 32,
+  "threads": "1",
+  "ort_version": "1.32.0",
+  "median_ms": 35.51872950083634,
+  "min_ms": 34.83043199958047,
+  "dE_vs_ref_eV": 0.0014382383778865915,
+  "max_dF_vs_ref": 6.467602771204062e-06,
+  "load_s": 0.05,
+  "onnx_MB": 7.45
+ },
+ {
+  "engine": "ONNX:ani2x_m0_dense_ef.onnx",
+  "system": "michael_w14",
+  "atoms": 59,
+  "threads": "1",
+  "ort_version": "1.32.0",
+  "median_ms": 219.23379950021626,
+  "min_ms": 201.43386000017927,
+  "dE_vs_ref_eV": -0.00636686912184814,
+  "max_dF_vs_ref": 8.64042636006257e-06,
+  "load_s": 0.05,
+  "onnx_MB": 7.45
+ }
+]

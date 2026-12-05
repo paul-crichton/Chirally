@@ -1,0 +1,13 @@
+{
+ "solvation_cost": {
+  "threads": "1",
+  "sn2_complex_gas_median_ms": 1.337,
+  "sn2_complex_alpb_median_ms": 1.089,
+  "sn2_complex_gbsa_median_ms": 1.09,
+  "sn2_complex_cpcm_median_ms": 46.18,
+  "michael_w14_gas_median_ms": 103.518,
+  "michael_w14_alpb_median_ms": 71.682,
+  "michael_w14_gbsa_median_ms": 67.69,
+  "michael_w14_cpcm_median_ms": 652.821
+ }
+}

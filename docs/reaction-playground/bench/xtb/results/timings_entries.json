@@ -1,0 +1,506 @@
+[
+{
+"engine": "GFN2-xTB/tblite 0.8.0 (refBLAS)",
+"system": "water",
+"atoms": 3,
+"threads": 1,
+"ms_per_gradient": 0.14,
+"notes": "energy+gradient, median of 30 after 5 warm-up; wfn reuse; fresh SAD guess: 0.19 ms; BLAS=reference netlib (as shipped in PyPI wheel); ASE TBLite calculator: 0.57 ms"
+},
+{
+"engine": "GFN2-xTB/tblite 0.8.0 (refBLAS)",
+"system": "water",
+"atoms": 3,
+"threads": 4,
+"ms_per_gradient": 0.67,
+"notes": "energy+gradient, median of 30 after 5 warm-up; wfn reuse; fresh SAD guess: 0.88 ms; BLAS=reference netlib (as shipped in PyPI wheel)"
+},
+{
+"engine": "GFN2-xTB/tblite 0.8.0 (MKL)",
+"system": "water",
+"atoms": 3,
+"threads": 1,
+"ms_per_gradient": 0.2,
+"notes": "energy+gradient, median of 30 after 5 warm-up; wfn reuse; fresh SAD guess: 0.26 ms; BLAS=Intel MKL 2026.2 LD_PRELOADed"
+},
+{
+"engine": "GFN2-xTB/tblite 0.8.0 (MKL)",
+"system": "water",
+"atoms": 3,
+"threads": 4,
+"ms_per_gradient": 0.5,
+"notes": "energy+gradient, median of 30 after 5 warm-up; wfn reuse; fresh SAD guess: 0.74 ms; BLAS=Intel MKL 2026.2 LD_PRELOADed"
+},
+{
+"engine": "GFN1-xTB/tblite 0.8.0 (refBLAS)",
+"system": "water",
+"atoms": 3,
+"threads": 1,
+"ms_per_gradient": 0.2,
+"notes": "energy+gradient, median of 30 after 5 warm-up; wfn reuse; fresh SAD guess: 0.26 ms; BLAS=reference netlib (as shipped in PyPI wheel)"
+},
+{
+"engine": "GFN1-xTB/tblite 0.8.0 (MKL)",
+"system": "water",
+"atoms": 3,
+"threads": 4,
+"ms_per_gradient": 0.38,
+"notes": "energy+gradient, median of 30 after 5 warm-up; wfn reuse; fresh SAD guess: 0.58 ms; BLAS=Intel MKL 2026.2 LD_PRELOADed"
+},
+{
+"engine": "GFN2-xTB/tblite 0.8.0 (refBLAS)",
+"system": "methanol",
+"atoms": 6,
+"threads": 1,
+"ms_per_gradient": 0.43,
+"notes": "energy+gradient, median of 30 after 5 warm-up; wfn reuse; fresh SAD guess: 0.61 ms; BLAS=reference netlib (as shipped in PyPI wheel); ASE TBLite calculator: 0.95 ms"
+},
+{
+"engine": "GFN2-xTB/tblite 0.8.0 (refBLAS)",
+"system": "methanol",
+"atoms": 6,
+"threads": 4,
+"ms_per_gradient": 1.04,
+"notes": "energy+gradient, median of 30 after 5 warm-up; wfn reuse; fresh SAD guess: 1.46 ms; BLAS=reference netlib (as shipped in PyPI wheel)"
+},
+{
+"engine": "GFN2-xTB/tblite 0.8.0 (MKL)",
+"system": "methanol",
+"atoms": 6,
+"threads": 1,
+"ms_per_gradient": 0.46,
+"notes": "energy+gradient, median of 30 after 5 warm-up; wfn reuse; fresh SAD guess: 0.90 ms; BLAS=Intel MKL 2026.2 LD_PRELOADed"
+},
+{
+"engine": "GFN2-xTB/tblite 0.8.0 (MKL)",
+"system": "methanol",
+"atoms": 6,
+"threads": 4,
+"ms_per_gradient": 0.75,
+"notes": "energy+gradient, median of 30 after 5 warm-up; wfn reuse; fresh SAD guess: 1.12 ms; BLAS=Intel MKL 2026.2 LD_PRELOADed"
+},
+{
+"engine": "GFN1-xTB/tblite 0.8.0 (refBLAS)",
+"system": "methanol",
+"atoms": 6,
+"threads": 1,
+"ms_per_gradient": 0.65,
+"notes": "energy+gradient, median of 30 after 5 warm-up; wfn reuse; fresh SAD guess: 0.89 ms; BLAS=reference netlib (as shipped in PyPI wheel)"
+},
+{
+"engine": "GFN1-xTB/tblite 0.8.0 (MKL)",
+"system": "methanol",
+"atoms": 6,
+"threads": 4,
+"ms_per_gradient": 0.66,
+"notes": "energy+gradient, median of 30 after 5 warm-up; wfn reuse; fresh SAD guess: 1.02 ms; BLAS=Intel MKL 2026.2 LD_PRELOADed"
+},
+{
+"engine": "GFN2-xTB/tblite 0.8.0 (refBLAS)",
+"system": "[OH-...CH3Cl] (q=-1)",
+"atoms": 7,
+"threads": 1,
+"ms_per_gradient": 1.43,
+"notes": "energy+gradient, median of 30 after 5 warm-up; wfn reuse; fresh SAD guess: 2.81 ms; BLAS=reference netlib (as shipped in PyPI wheel); ASE TBLite calculator: 1.94 ms"
+},
+{
+"engine": "GFN2-xTB/tblite 0.8.0 (refBLAS)",
+"system": "[OH-...CH3Cl] (q=-1)",
+"atoms": 7,
+"threads": 4,
+"ms_per_gradient": 1.68,
+"notes": "energy+gradient, median of 30 after 5 warm-up; wfn reuse; fresh SAD guess: 4.03 ms; BLAS=reference netlib (as shipped in PyPI wheel)"
+},
+{
+"engine": "GFN2-xTB/tblite 0.8.0 (MKL)",
+"system": "[OH-...CH3Cl] (q=-1)",
+"atoms": 7,
+"threads": 1,
+"ms_per_gradient": 1.06,
+"notes": "energy+gradient, median of 30 after 5 warm-up; wfn reuse; fresh SAD guess: 3.41 ms; BLAS=Intel MKL 2026.2 LD_PRELOADed"
+},
+{
+"engine": "GFN2-xTB/tblite 0.8.0 (MKL)",
+"system": "[OH-...CH3Cl] (q=-1)",
+"atoms": 7,
+"threads": 4,
+"ms_per_gradient": 1.66,
+"notes": "energy+gradient, median of 30 after 5 warm-up; wfn reuse; fresh SAD guess: 3.92 ms; BLAS=Intel MKL 2026.2 LD_PRELOADed"
+},
+{
+"engine": "GFN1-xTB/tblite 0.8.0 (refBLAS)",
+"system": "[OH-...CH3Cl] (q=-1)",
+"atoms": 7,
+"threads": 1,
+"ms_per_gradient": 1.48,
+"notes": "energy+gradient, median of 30 after 5 warm-up; wfn reuse; fresh SAD guess: 2.94 ms; BLAS=reference netlib (as shipped in PyPI wheel)"
+},
+{
+"engine": "GFN1-xTB/tblite 0.8.0 (MKL)",
+"system": "[OH-...CH3Cl] (q=-1)",
+"atoms": 7,
+"threads": 4,
+"ms_per_gradient": 1.23,
+"notes": "energy+gradient, median of 30 after 5 warm-up; wfn reuse; fresh SAD guess: 2.46 ms; BLAS=Intel MKL 2026.2 LD_PRELOADed"
+},
+{
+"engine": "GFN2-xTB/tblite 0.8.0 (refBLAS)",
+"system": "methyl acetate + OH- (q=-1)",
+"atoms": 13,
+"threads": 1,
+"ms_per_gradient": 2.55,
+"notes": "energy+gradient, median of 30 after 5 warm-up; wfn reuse; fresh SAD guess: 4.63 ms; BLAS=reference netlib (as shipped in PyPI wheel); ASE TBLite calculator: 3.09 ms"
+},
+{
+"engine": "GFN2-xTB/tblite 0.8.0 (refBLAS)",
+"system": "methyl acetate + OH- (q=-1)",
+"atoms": 13,
+"threads": 4,
+"ms_per_gradient": 2.5,
+"notes": "energy+gradient, median of 30 after 5 warm-up; wfn reuse; fresh SAD guess: 6.21 ms; BLAS=reference netlib (as shipped in PyPI wheel)"
+},
+{
+"engine": "GFN2-xTB/tblite 0.8.0 (MKL)",
+"system": "methyl acetate + OH- (q=-1)",
+"atoms": 13,
+"threads": 1,
+"ms_per_gradient": 2.47,
+"notes": "energy+gradient, median of 30 after 5 warm-up; wfn reuse; fresh SAD guess: 3.75 ms; BLAS=Intel MKL 2026.2 LD_PRELOADed"
+},
+{
+"engine": "GFN2-xTB/tblite 0.8.0 (MKL)",
+"system": "methyl acetate + OH- (q=-1)",
+"atoms": 13,
+"threads": 4,
+"ms_per_gradient": 2.41,
+"notes": "energy+gradient, median of 30 after 5 warm-up; wfn reuse; fresh SAD guess: 6.44 ms; BLAS=Intel MKL 2026.2 LD_PRELOADed"
+},
+{
+"engine": "GFN1-xTB/tblite 0.8.0 (refBLAS)",
+"system": "methyl acetate + OH- (q=-1)",
+"atoms": 13,
+"threads": 1,
+"ms_per_gradient": 4.1,
+"notes": "energy+gradient, median of 30 after 5 warm-up; wfn reuse; fresh SAD guess: 18.04 ms (5 SCC failures/35 with fresh guess); BLAS=reference netlib (as shipped in PyPI wheel)"
+},
+{
+"engine": "GFN1-xTB/tblite 0.8.0 (MKL)",
+"system": "methyl acetate + OH- (q=-1)",
+"atoms": 13,
+"threads": 4,
+"ms_per_gradient": 2.64,
+"notes": "energy+gradient, median of 30 after 5 warm-up; wfn reuse; fresh SAD guess: 16.55 ms (4 SCC failures/35 with fresh guess); BLAS=Intel MKL 2026.2 LD_PRELOADed"
+},
+{
+"engine": "GFN2-xTB/tblite 0.8.0 (refBLAS)",
+"system": "s-cis-butadiene + ethylene",
+"atoms": 16,
+"threads": 1,
+"ms_per_gradient": 3.11,
+"notes": "energy+gradient, median of 30 after 5 warm-up; wfn reuse; fresh SAD guess: 3.21 ms; BLAS=reference netlib (as shipped in PyPI wheel); ASE TBLite calculator: 3.15 ms"
+},
+{
+"engine": "GFN2-xTB/tblite 0.8.0 (refBLAS)",
+"system": "s-cis-butadiene + ethylene",
+"atoms": 16,
+"threads": 4,
+"ms_per_gradient": 3.83,
+"notes": "energy+gradient, median of 30 after 5 warm-up; wfn reuse; fresh SAD guess: 5.38 ms; BLAS=reference netlib (as shipped in PyPI wheel)"
+},
+{
+"engine": "GFN2-xTB/tblite 0.8.0 (MKL)",
+"system": "s-cis-butadiene + ethylene",
+"atoms": 16,
+"threads": 1,
+"ms_per_gradient": 2.47,
+"notes": "energy+gradient, median of 30 after 5 warm-up; wfn reuse; fresh SAD guess: 4.33 ms; BLAS=Intel MKL 2026.2 LD_PRELOADed"
+},
+{
+"engine": "GFN2-xTB/tblite 0.8.0 (MKL)",
+"system": "s-cis-butadiene + ethylene",
+"atoms": 16,
+"threads": 4,
+"ms_per_gradient": 2.54,
+"notes": "energy+gradient, median of 30 after 5 warm-up; wfn reuse; fresh SAD guess: 3.84 ms; BLAS=Intel MKL 2026.2 LD_PRELOADed"
+},
+{
+"engine": "GFN1-xTB/tblite 0.8.0 (refBLAS)",
+"system": "s-cis-butadiene + ethylene",
+"atoms": 16,
+"threads": 1,
+"ms_per_gradient": 4.58,
+"notes": "energy+gradient, median of 30 after 5 warm-up; wfn reuse; fresh SAD guess: 5.53 ms; BLAS=reference netlib (as shipped in PyPI wheel)"
+},
+{
+"engine": "GFN1-xTB/tblite 0.8.0 (MKL)",
+"system": "s-cis-butadiene + ethylene",
+"atoms": 16,
+"threads": 4,
+"ms_per_gradient": 3.56,
+"notes": "energy+gradient, median of 30 after 5 warm-up; wfn reuse; fresh SAD guess: 3.94 ms; BLAS=Intel MKL 2026.2 LD_PRELOADed"
+},
+{
+"engine": "GFN2-xTB/tblite 0.8.0 (refBLAS)",
+"system": "methyl acrylate + CH3S- + 5 H2O (q=-1)",
+"atoms": 32,
+"threads": 1,
+"ms_per_gradient": 26.13,
+"notes": "energy+gradient, median of 30 after 5 warm-up; wfn reuse; fresh SAD guess: 49.75 ms (1 SCC failures/35 with fresh guess); BLAS=reference netlib (as shipped in PyPI wheel); ASE TBLite calculator: 21.78 ms"
+},
+{
+"engine": "GFN2-xTB/tblite 0.8.0 (refBLAS)",
+"system": "methyl acrylate + CH3S- + 5 H2O (q=-1)",
+"atoms": 32,
+"threads": 4,
+"ms_per_gradient": 23.96,
+"notes": "energy+gradient, median of 30 after 5 warm-up; wfn reuse; fresh SAD guess: 47.25 ms (1 SCC failures/35 with fresh guess); BLAS=reference netlib (as shipped in PyPI wheel)"
+},
+{
+"engine": "GFN2-xTB/tblite 0.8.0 (MKL)",
+"system": "methyl acrylate + CH3S- + 5 H2O (q=-1)",
+"atoms": 32,
+"threads": 1,
+"ms_per_gradient": 17.28,
+"notes": "energy+gradient, median of 30 after 5 warm-up; wfn reuse; fresh SAD guess: 24.93 ms (1 SCC failures/35 with fresh guess); BLAS=Intel MKL 2026.2 LD_PRELOADed"
+},
+{
+"engine": "GFN2-xTB/tblite 0.8.0 (MKL)",
+"system": "methyl acrylate + CH3S- + 5 H2O (q=-1)",
+"atoms": 32,
+"threads": 4,
+"ms_per_gradient": 11.47,
+"notes": "energy+gradient, median of 30 after 5 warm-up; wfn reuse; fresh SAD guess: 20.95 ms (1 SCC failures/35 with fresh guess); BLAS=Intel MKL 2026.2 LD_PRELOADed"
+},
+{
+"engine": "GFN1-xTB/tblite 0.8.0 (refBLAS)",
+"system": "methyl acrylate + CH3S- + 5 H2O (q=-1)",
+"atoms": 32,
+"threads": 1,
+"ms_per_gradient": 40.6,
+"notes": "energy+gradient, median of 30 after 5 warm-up; wfn reuse; fresh SAD guess: 60.05 ms (2 SCC failures/35 with fresh guess); BLAS=reference netlib (as shipped in PyPI wheel)"
+},
+{
+"engine": "GFN1-xTB/tblite 0.8.0 (MKL)",
+"system": "methyl acrylate + CH3S- + 5 H2O (q=-1)",
+"atoms": 32,
+"threads": 4,
+"ms_per_gradient": 16.23,
+"notes": "energy+gradient, median of 30 after 5 warm-up; wfn reuse; fresh SAD guess: 31.55 ms (2 SCC failures/35 with fresh guess); BLAS=Intel MKL 2026.2 LD_PRELOADed"
+},
+{
+"engine": "GFN2-xTB/tblite 0.8.0 (refBLAS)",
+"system": "methyl acrylate + CH3S- + 14 H2O (q=-1)",
+"atoms": 59,
+"threads": 1,
+"ms_per_gradient": 94.38,
+"notes": "energy+gradient, median of 30 after 5 warm-up; wfn reuse; fresh SAD guess: 154.05 ms; BLAS=reference netlib (as shipped in PyPI wheel); ASE TBLite calculator: 93.07 ms"
+},
+{
+"engine": "GFN2-xTB/tblite 0.8.0 (refBLAS)",
+"system": "methyl acrylate + CH3S- + 14 H2O (q=-1)",
+"atoms": 59,
+"threads": 4,
+"ms_per_gradient": 95.15,
+"notes": "energy+gradient, median of 30 after 5 warm-up; wfn reuse; fresh SAD guess: 144.36 ms; BLAS=reference netlib (as shipped in PyPI wheel)"
+},
+{
+"engine": "GFN2-xTB/tblite 0.8.0 (MKL)",
+"system": "methyl acrylate + CH3S- + 14 H2O (q=-1)",
+"atoms": 59,
+"threads": 1,
+"ms_per_gradient": 42.67,
+"notes": "energy+gradient, median of 30 after 5 warm-up; wfn reuse; fresh SAD guess: 67.36 ms; BLAS=Intel MKL 2026.2 LD_PRELOADed"
+},
+{
+"engine": "GFN2-xTB/tblite 0.8.0 (MKL)",
+"system": "methyl acrylate + CH3S- + 14 H2O (q=-1)",
+"atoms": 59,
+"threads": 4,
+"ms_per_gradient": 30.85,
+"notes": "energy+gradient, median of 30 after 5 warm-up; wfn reuse; fresh SAD guess: 59.64 ms; BLAS=Intel MKL 2026.2 LD_PRELOADed"
+},
+{
+"engine": "GFN1-xTB/tblite 0.8.0 (refBLAS)",
+"system": "methyl acrylate + CH3S- + 14 H2O (q=-1)",
+"atoms": 59,
+"threads": 1,
+"ms_per_gradient": 134.55,
+"notes": "energy+gradient, median of 30 after 5 warm-up; wfn reuse; fresh SAD guess: 251.88 ms (1 SCC failures/35 with fresh guess); BLAS=reference netlib (as shipped in PyPI wheel)"
+},
+{
+"engine": "GFN1-xTB/tblite 0.8.0 (MKL)",
+"system": "methyl acrylate + CH3S- + 14 H2O (q=-1)",
+"atoms": 59,
+"threads": 4,
+"ms_per_gradient": 38.01,
+"notes": "energy+gradient, median of 30 after 5 warm-up; wfn reuse; fresh SAD guess: 63.68 ms (1 SCC failures/35 with fresh guess); BLAS=Intel MKL 2026.2 LD_PRELOADed"
+},
+{
+"engine": "GFN2-xTB/tblite 0.8.0 (refBLAS)",
+"system": "methyl acrylate + CH3S- + 28 H2O (q=-1)",
+"atoms": 101,
+"threads": 1,
+"ms_per_gradient": 260.38,
+"notes": "energy+gradient, median of 30 after 5 warm-up; wfn reuse; fresh SAD guess: 501.58 ms; BLAS=reference netlib (as shipped in PyPI wheel); ASE TBLite calculator: 251.15 ms"
+},
+{
+"engine": "GFN2-xTB/tblite 0.8.0 (refBLAS)",
+"system": "methyl acrylate + CH3S- + 28 H2O (q=-1)",
+"atoms": 101,
+"threads": 4,
+"ms_per_gradient": 232.14,
+"notes": "energy+gradient, median of 30 after 5 warm-up; wfn reuse; fresh SAD guess: 434.25 ms; BLAS=reference netlib (as shipped in PyPI wheel)"
+},
+{
+"engine": "GFN2-xTB/tblite 0.8.0 (MKL)",
+"system": "methyl acrylate + CH3S- + 28 H2O (q=-1)",
+"atoms": 101,
+"threads": 1,
+"ms_per_gradient": 104.3,
+"notes": "energy+gradient, median of 30 after 5 warm-up; wfn reuse; fresh SAD guess: 162.63 ms; BLAS=Intel MKL 2026.2 LD_PRELOADed"
+},
+{
+"engine": "GFN2-xTB/tblite 0.8.0 (MKL)",
+"system": "methyl acrylate + CH3S- + 28 H2O (q=-1)",
+"atoms": 101,
+"threads": 4,
+"ms_per_gradient": 58.36,
+"notes": "energy+gradient, median of 30 after 5 warm-up; wfn reuse; fresh SAD guess: 93.14 ms; BLAS=Intel MKL 2026.2 LD_PRELOADed"
+},
+{
+"engine": "GFN1-xTB/tblite 0.8.0 (refBLAS)",
+"system": "methyl acrylate + CH3S- + 28 H2O (q=-1)",
+"atoms": 101,
+"threads": 1,
+"ms_per_gradient": 511.85,
+"notes": "energy+gradient, median of 30 after 5 warm-up; wfn reuse; fresh SAD guess: 4661.78 ms (11 SCC failures/35 with fresh guess); BLAS=reference netlib (as shipped in PyPI wheel)"
+},
+{
+"engine": "GFN1-xTB/tblite 0.8.0 (MKL)",
+"system": "methyl acrylate + CH3S- + 28 H2O (q=-1)",
+"atoms": 101,
+"threads": 4,
+"ms_per_gradient": 80.67,
+"notes": "energy+gradient, median of 30 after 5 warm-up; wfn reuse; fresh SAD guess: 724.26 ms (11 SCC failures/35 with fresh guess); BLAS=Intel MKL 2026.2 LD_PRELOADed"
+},
+{
+"engine": "GFN2-xTB/tblite 0.8.0 (MKL)",
+"system": "MD sn2_complex",
+"atoms": 7,
+"threads": 1,
+"ms_per_gradient": 1.06,
+"steps_per_s": 946.7,
+"fs_per_wall_s": 472.9,
+"notes": "MD velocity Verlet NVE dt=0.5 fs, 1000 steps, 300 K start, wfn reuse; Etot drift -3.1 meV/500 fs; no reuse: 693.8 steps/s (346.6 fs/s); BAOAB Langevin (gamma 0.01/fs): 1053.8 steps/s; GFN1 NVE: 770.7 steps/s (385.0 fs/s); BLAS=mkl"
+},
+{
+"engine": "GFN2-xTB/tblite 0.8.0 (MKL)",
+"system": "MD DA_pair",
+"atoms": 16,
+"threads": 1,
+"ms_per_gradient": 2.54,
+"steps_per_s": 392.9,
+"fs_per_wall_s": 196.3,
+"notes": "MD velocity Verlet NVE dt=0.5 fs, 1000 steps, 300 K start, wfn reuse; Etot drift 1.4 meV/500 fs; no reuse: 302.2 steps/s (151.0 fs/s); BAOAB Langevin (gamma 0.01/fs): 314.4 steps/s; GFN1 NVE: 238.7 steps/s (119.2 fs/s); BLAS=mkl"
+},
+{
+"engine": "GFN2-xTB/tblite 0.8.0 (MKL)",
+"system": "MD michael_w5",
+"atoms": 32,
+"threads": 1,
+"ms_per_gradient": 12.28,
+"steps_per_s": 81.4,
+"fs_per_wall_s": 40.7,
+"notes": "MD velocity Verlet NVE dt=0.5 fs, 1000 steps, 300 K start, wfn reuse; Etot drift -0.3 meV/500 fs; no reuse: 55.8 steps/s (27.8 fs/s); BAOAB Langevin (gamma 0.01/fs): 83.2 steps/s; GFN1 NVE: 57.3 steps/s (28.6 fs/s); BLAS=mkl"
+},
+{
+"engine": "GFN2-xTB/tblite 0.8.0 (MKL)",
+"system": "MD michael_w14",
+"atoms": 59,
+"threads": 1,
+"ms_per_gradient": 34.73,
+"steps_per_s": 28.8,
+"fs_per_wall_s": 14.4,
+"notes": "MD velocity Verlet NVE dt=0.5 fs, 1000 steps, 300 K start, wfn reuse; Etot drift -0.3 meV/500 fs; no reuse: 18.6 steps/s (9.3 fs/s); BAOAB Langevin (gamma 0.01/fs): 25.5 steps/s; GFN1 NVE: 22.5 steps/s (11.3 fs/s); BLAS=mkl"
+},
+{
+"engine": "GFN2-xTB/tblite 0.8.0 (MKL)",
+"system": "MD sn2_complex",
+"atoms": 7,
+"threads": 4,
+"ms_per_gradient": 1.71,
+"steps_per_s": 585.1,
+"fs_per_wall_s": 292.3,
+"notes": "MD velocity Verlet NVE dt=0.5 fs, 1000 steps, 300 K start, wfn reuse; Etot drift -3.1 meV/500 fs; no reuse: 410.1 steps/s (204.8 fs/s); BAOAB Langevin (gamma 0.01/fs): 622.6 steps/s; GFN1 NVE: 749.1 steps/s (374.2 fs/s); BLAS=mkl"
+},
+{
+"engine": "GFN2-xTB/tblite 0.8.0 (MKL)",
+"system": "MD DA_pair",
+"atoms": 16,
+"threads": 4,
+"ms_per_gradient": 2.82,
+"steps_per_s": 354.8,
+"fs_per_wall_s": 177.2,
+"notes": "MD velocity Verlet NVE dt=0.5 fs, 1000 steps, 300 K start, wfn reuse; Etot drift 1.4 meV/500 fs; no reuse: 273.7 steps/s (136.7 fs/s); BAOAB Langevin (gamma 0.01/fs): 308.3 steps/s; GFN1 NVE: 301.4 steps/s (150.6 fs/s); BLAS=mkl"
+},
+{
+"engine": "GFN2-xTB/tblite 0.8.0 (MKL)",
+"system": "MD michael_w5",
+"atoms": 32,
+"threads": 4,
+"ms_per_gradient": 10.72,
+"steps_per_s": 93.3,
+"fs_per_wall_s": 46.6,
+"notes": "MD velocity Verlet NVE dt=0.5 fs, 1000 steps, 300 K start, wfn reuse; Etot drift -0.3 meV/500 fs; no reuse: 60.2 steps/s (30.1 fs/s); BAOAB Langevin (gamma 0.01/fs): 102.3 steps/s; GFN1 NVE: 81.0 steps/s (40.4 fs/s); BLAS=mkl"
+},
+{
+"engine": "GFN2-xTB/tblite 0.8.0 (MKL)",
+"system": "MD michael_w14",
+"atoms": 59,
+"threads": 4,
+"ms_per_gradient": 21.93,
+"steps_per_s": 45.6,
+"fs_per_wall_s": 22.8,
+"notes": "MD velocity Verlet NVE dt=0.5 fs, 1000 steps, 300 K start, wfn reuse; Etot drift -0.3 meV/500 fs; no reuse: 28.5 steps/s (14.2 fs/s); BAOAB Langevin (gamma 0.01/fs): 39.2 steps/s; GFN1 NVE: 38.3 steps/s (19.1 fs/s); BLAS=mkl"
+},
+{
+"engine": "GFN2-xTB/tblite 0.8.0 (refBLAS)",
+"system": "MD sn2_complex",
+"atoms": 7,
+"threads": 1,
+"ms_per_gradient": 1.06,
+"steps_per_s": 947.0,
+"fs_per_wall_s": 473.0,
+"notes": "MD velocity Verlet NVE dt=0.5 fs, 1000 steps, 300 K start, wfn reuse; Etot drift -3.1 meV/500 fs; no reuse: 508.9 steps/s (254.2 fs/s); BAOAB Langevin (gamma 0.01/fs): 899.0 steps/s; GFN1 NVE: 695.3 steps/s (347.3 fs/s); BLAS=refblas"
+},
+{
+"engine": "GFN2-xTB/tblite 0.8.0 (refBLAS)",
+"system": "MD DA_pair",
+"atoms": 16,
+"threads": 1,
+"ms_per_gradient": 3.07,
+"steps_per_s": 325.4,
+"fs_per_wall_s": 162.5,
+"notes": "MD velocity Verlet NVE dt=0.5 fs, 1000 steps, 300 K start, wfn reuse; Etot drift 1.4 meV/500 fs; no reuse: 278.2 steps/s (139.0 fs/s); BAOAB Langevin (gamma 0.01/fs): 317.1 steps/s; GFN1 NVE: 229.9 steps/s (114.8 fs/s); BLAS=refblas"
+},
+{
+"engine": "GFN2-xTB/tblite 0.8.0 (refBLAS)",
+"system": "MD michael_w5",
+"atoms": 32,
+"threads": 1,
+"ms_per_gradient": 18.91,
+"steps_per_s": 52.9,
+"fs_per_wall_s": 26.4,
+"notes": "MD velocity Verlet NVE dt=0.5 fs, 1000 steps, 300 K start, wfn reuse; Etot drift -0.3 meV/500 fs; no reuse: 32.7 steps/s (16.3 fs/s); BAOAB Langevin (gamma 0.01/fs): 54.5 steps/s; GFN1 NVE: 33.0 steps/s (16.5 fs/s); BLAS=refblas"
+},
+{
+"engine": "GFN2-xTB/tblite 0.8.0 (refBLAS)",
+"system": "MD michael_w14",
+"atoms": 59,
+"threads": 1,
+"ms_per_gradient": 68.62,
+"steps_per_s": 14.6,
+"fs_per_wall_s": 7.3,
+"notes": "MD velocity Verlet NVE dt=0.5 fs, 1000 steps, 300 K start, wfn reuse; Etot drift -0.3 meV/500 fs; no reuse: 9.3 steps/s (4.6 fs/s); BAOAB Langevin (gamma 0.01/fs): 13.5 steps/s; GFN1 NVE: 10.2 steps/s (5.1 fs/s); BLAS=refblas"
+}
+]

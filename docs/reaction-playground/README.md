@@ -1,0 +1,92 @@
+# Reaction Playground: handoff
+
+This folder holds the research, benchmarks and plan for adding a real-time "draw molecules, collide them, watch the reaction" mode to Chirally. Read this file first, then `decision.md`.
+
+Published version of the plan, with a replay of six benchmark collisions: https://claude.ai/artifact/3pRUSzfQubwbomXoHWWf6w (private to the owner until shared).
+
+## Where things stand
+
+- **Done:** research, three benchmark campaigns (xTB, ML potentials, in-browser engines), a reviewed decision document (`decision.md`, version 2) and the replay page (`page/`).
+- **Not started:** no Playground code exists in `src/` yet.
+- **Branch:** `claude/cool-noether-4yb04b`. All earlier Chirally work (the arrow-pushing simulator and its review fixes) is committed on it.
+
+## Decisions the user has made
+
+- **The engine runs on the M4 MacBook first**, at localhost. The i5-1240P box (8 GB) becomes the always-on server later. The in-browser engine comes last (Phase 6).
+- **Build order:** Phase 1 (fix the UFF pair-list bug), then Phase 2 (simulation core, Mac engine service, first presets). See section 7 of `decision.md`.
+
+## Open questions to ask the user
+
+- MacBook Air or Pro, and which macOS version? The tblite wheel needs macOS 15 or later.
+- Is the i5 the Proxmox host? LAN-only or public? Anyone besides the user?
+- Which reaction classes matter most (ester hydrolysis, Michael additions, autoxidation, antioxidants)?
+- Commercial use? It decides whether MACE-OFF can be used at all, and the licensing of any shipped WASM.
+
+## Next steps
+
+### Phase 0: measure on the Mac (about 1–2 days)
+
+Run the benchmark (needs macOS 15+, takes 1–2 minutes):
+
+```
+cd docs/reaction-playground/bench
+uv run --python 3.12 --with tblite==0.8.0 --with numpy chirally_sim_bench.py
+```
+
+Compare the output with `bench/reference_result_cloud_xeon.json`. The Mac wheel bundles OpenBLAS, so compare 32- and 59-atom results with the MKL columns in `decision.md` section 2a (12.3 and 34.7 ms per step), not the reference-BLAS ones. Also record `sysctl hw.model` and `sw_vers`. The other Phase 0 checks are listed in section 7.
+
+### Phase 1: UFF pair-list fix (own commit, about 2–4 days)
+
+- **Bug:** `src/chem/3d/uff.ts` builds the non-bonded pair list once, at construction (about lines 242–272; the 12 Å cutoff is at line 243). `energy()` never rebuilds it, and there is no force cap. Molecules that start more than 12 Å apart pass through each other.
+- **Related:** `src/chem/3d/embed.ts` (about line 64) lays separate molecules out in a row 3.5 Å apart.
+- **Fix:** a Verlet list with a 1–2 Å skin, rebuilt when any atom moves more than half the skin; a force cap; shifted Coulomb.
+- **Acceptance:** a vitest test. Two molecules started 14 Å apart and pushed together at 30 kcal/mol in a short test-harness UFF MD never get closer than 2.5 Å (C–C). All existing tests still pass.
+
+### Phase 2: core, Mac engine and first presets (about 2.5–3.5 weeks)
+
+- **Engine service** (Python): `tblite.interface` with wavefunction reuse; msgpack over WebSocket; bound to 127.0.0.1:8766; checks the Origin header and a session token.
+- **Development wiring:** proxy it from Vite with `server.proxy['/engine'] = { target: 'ws://127.0.0.1:8766', ws: true }`.
+- **TypeScript side:** an `Engine` interface and RemoteEngine. A Playground panel with Relax and Collide modes. The collision launcher: COM energy with thermal context, impact parameter, aimed shot, "start in contact", high-energy labels.
+- **Engine handling:** fixed electronic temperature per trajectory; ALPB by default for ions.
+- **Display:** live bonds from Wiberg bond orders; charge chip; energy plot with work and peak-restraint readout; honesty strip.
+- **Presets:** BH₃ + NH₃, thiolate + acrylate (gas and ALPB), Cl⁻ + CH₃Br, Diels–Alder as a labelled high-energy shot.
+- **Full acceptance tests:** `decision.md` section 7.
+
+## Technical rules already settled (details in `decision.md`)
+
+- **Engine:** GFN2-xTB through `tblite.interface`, passing the previous result back as the next guess.
+- **Electronic temperature: one per trajectory, never toggled step by step.** Switching injected up to 15 kcal/mol of heat. Use 300 K for neutral, radical and ALPB runs, and 1000 K for gas-phase hard anions such as OH⁻. Show the value in the bias label.
+- **ALPB implicit water by default for ion pairs.** Gas-phase anions leak charge between molecules (a thiolate keeps only about −0.7 e).
+- **MD:** dt 0.5 fs, real hydrogen masses, NVE until first contact, then a strong thermostat. Launch in the centre-of-mass frame.
+- **Bonds from Wiberg bond orders**, with a distance bound and a 3-frame moving average. The thresholds used by `page/player.js`:
+  - solid when the order is ≥ 0.75 and d < 1.3 × the sum of covalent radii;
+  - delocalised from 1.3, double from 1.55, triple from 2.5;
+  - dashed (forming or breaking) from 0.3 to 0.75 when d < 1.55 × the sum.
+- **Open-shell bond orders from tblite 0.8.0** must be read as `bo.ravel().reshape(2, n, n).sum(0)` (see `bench/xtb/scripts/common.py`, `XTB.bond_orders`).
+- **Every steered result is labelled** spontaneous, assisted or forced. Barrier numbers appear only after refinement with a better method.
+- **Never pin more than 1 thread per session** below about 30 atoms.
+
+## Folder map
+
+| Path | Contents |
+|---|---|
+| `decision.md` | Decision document v2: measurements, options, design, hardware, roadmap, risks |
+| `page/` | Replay page: `reaction-playground.html` (built), `trajectories.json`, and the sources `shell.html`, `player.js`, `build.py`, `make_traj.py`, `add_qm.py` |
+| `bench/chirally_sim_bench.py` | Standalone benchmark for the Mac or i5 |
+| `bench/xtb/` | Dedicated xTB benchmark: scripts, results (JSON), and the six trajectories shown on the page |
+| `bench/mlip/` | ML-potential benchmark: scripts and results. ONNX models and trajectories are not committed; regenerate them with the scripts |
+| `bench/browser/` | In-browser engine benchmark: UFF timing, onnxruntime-web, Chromium probe, Pyodide |
+| `evidence/` | Raw research and verification output, benchmark summaries, the v1 document and its critique |
+
+Data files may still mention the old cloud-session paths (`/tmp/claude-0/...`). Those are provenance only. `.log` files are ignored by git, so the JSON files carry the data.
+
+### Rebuilding the page
+
+```
+pip install markdown-it-py mdit-py-plugins
+python3 page/build.py <site-packages dir> decision.md page/reaction-playground.html page/shell.html
+```
+
+The first argument is the directory holding `markdown_it`. Serve `page/` over HTTP: the page fetches `trajectories.json`, so opening it as a file does not work.
+
+To regenerate `trajectories.json`, first run `make_traj.py` on the XYZ files, then run `add_qm.py`. `add_qm.py` recomputes bond orders and charges with tblite.

@@ -1,0 +1,317 @@
+[
+ {
+  "engine": "ReaxFF-shaped proxy/TS node",
+  "file": "uff_sn2_complex_opt.xyz",
+  "atoms": 7,
+  "qeq_cg_iters_per_rhs": 0,
+  "ms_per_gradient": 0.01577,
+  "counts": {
+   "bondCandidates": 21,
+   "bonded": 8,
+   "nonbondedPairs": 21
+  },
+  "finite": true,
+  "OMP_NUM_THREADS": "1",
+  "js_threads": 1
+ },
+ {
+  "engine": "ReaxFF-shaped proxy/TS node",
+  "file": "uff_sn2_complex_opt.xyz",
+  "atoms": 7,
+  "qeq_cg_iters_per_rhs": 10,
+  "ms_per_gradient": 0.02062,
+  "counts": {
+   "bondCandidates": 21,
+   "bonded": 8,
+   "nonbondedPairs": 21
+  },
+  "finite": true,
+  "OMP_NUM_THREADS": "1",
+  "js_threads": 1
+ },
+ {
+  "engine": "ReaxFF-shaped proxy/TS node",
+  "file": "uff_sn2_complex_opt.xyz",
+  "atoms": 7,
+  "qeq_cg_iters_per_rhs": 25,
+  "ms_per_gradient": 0.02149,
+  "counts": {
+   "bondCandidates": 21,
+   "bonded": 8,
+   "nonbondedPairs": 21
+  },
+  "finite": true,
+  "OMP_NUM_THREADS": "1",
+  "js_threads": 1
+ },
+ {
+  "engine": "ReaxFF-shaped proxy/TS node",
+  "file": "uff_DA_pair_opt.xyz",
+  "atoms": 16,
+  "qeq_cg_iters_per_rhs": 0,
+  "ms_per_gradient": 0.07914,
+  "counts": {
+   "bondCandidates": 115,
+   "bonded": 22,
+   "nonbondedPairs": 120
+  },
+  "finite": true,
+  "OMP_NUM_THREADS": "1",
+  "js_threads": 1
+ },
+ {
+  "engine": "ReaxFF-shaped proxy/TS node",
+  "file": "uff_DA_pair_opt.xyz",
+  "atoms": 16,
+  "qeq_cg_iters_per_rhs": 10,
+  "ms_per_gradient": 0.10221,
+  "counts": {
+   "bondCandidates": 115,
+   "bonded": 22,
+   "nonbondedPairs": 120
+  },
+  "finite": true,
+  "OMP_NUM_THREADS": "1",
+  "js_threads": 1
+ },
+ {
+  "engine": "ReaxFF-shaped proxy/TS node",
+  "file": "uff_DA_pair_opt.xyz",
+  "atoms": 16,
+  "qeq_cg_iters_per_rhs": 25,
+  "ms_per_gradient": 0.1186,
+  "counts": {
+   "bondCandidates": 115,
+   "bonded": 22,
+   "nonbondedPairs": 120
+  },
+  "finite": true,
+  "OMP_NUM_THREADS": "1",
+  "js_threads": 1
+ },
+ {
+  "engine": "ReaxFF-shaped proxy/TS node",
+  "file": "uff_michael_w5_opt.xyz",
+  "atoms": 32,
+  "qeq_cg_iters_per_rhs": 0,
+  "ms_per_gradient": 0.34772,
+  "counts": {
+   "bondCandidates": 311,
+   "bonded": 35,
+   "nonbondedPairs": 496
+  },
+  "finite": true,
+  "OMP_NUM_THREADS": "1",
+  "js_threads": 1
+ },
+ {
+  "engine": "ReaxFF-shaped proxy/TS node",
+  "file": "uff_michael_w5_opt.xyz",
+  "atoms": 32,
+  "qeq_cg_iters_per_rhs": 10,
+  "ms_per_gradient": 0.29949,
+  "counts": {
+   "bondCandidates": 311,
+   "bonded": 35,
+   "nonbondedPairs": 496
+  },
+  "finite": true,
+  "OMP_NUM_THREADS": "1",
+  "js_threads": 1
+ },
+ {
+  "engine": "ReaxFF-shaped proxy/TS node",
+  "file": "uff_michael_w5_opt.xyz",
+  "atoms": 32,
+  "qeq_cg_iters_per_rhs": 25,
+  "ms_per_gradient": 0.36316,
+  "counts": {
+   "bondCandidates": 311,
+   "bonded": 35,
+   "nonbondedPairs": 496
+  },
+  "finite": true,
+  "OMP_NUM_THREADS": "1",
+  "js_threads": 1
+ },
+ {
+  "engine": "ReaxFF-shaped proxy/TS node",
+  "file": "uff_michael_w14_opt.xyz",
+  "atoms": 59,
+  "qeq_cg_iters_per_rhs": 0,
+  "ms_per_gradient": 0.77705,
+  "counts": {
+   "bondCandidates": 712,
+   "bonded": 62,
+   "nonbondedPairs": 1702
+  },
+  "finite": true,
+  "OMP_NUM_THREADS": "1",
+  "js_threads": 1
+ },
+ {
+  "engine": "ReaxFF-shaped proxy/TS node",
+  "file": "uff_michael_w14_opt.xyz",
+  "atoms": 59,
+  "qeq_cg_iters_per_rhs": 10,
+  "ms_per_gradient": 0.96953,
+  "counts": {
+   "bondCandidates": 712,
+   "bonded": 62,
+   "nonbondedPairs": 1702
+  },
+  "finite": true,
+  "OMP_NUM_THREADS": "1",
+  "js_threads": 1
+ },
+ {
+  "engine": "ReaxFF-shaped proxy/TS node",
+  "file": "uff_michael_w14_opt.xyz",
+  "atoms": 59,
+  "qeq_cg_iters_per_rhs": 25,
+  "ms_per_gradient": 1.08181,
+  "counts": {
+   "bondCandidates": 712,
+   "bonded": 62,
+   "nonbondedPairs": 1702
+  },
+  "finite": true,
+  "OMP_NUM_THREADS": "1",
+  "js_threads": 1
+ },
+ {
+  "engine": "ReaxFF-shaped proxy/TS node",
+  "file": "uff_michael_w28_opt.xyz",
+  "atoms": 101,
+  "qeq_cg_iters_per_rhs": 0,
+  "ms_per_gradient": 1.93161,
+  "counts": {
+   "bondCandidates": 1393,
+   "bonded": 104,
+   "nonbondedPairs": 4679
+  },
+  "finite": true,
+  "OMP_NUM_THREADS": "1",
+  "js_threads": 1
+ },
+ {
+  "engine": "ReaxFF-shaped proxy/TS node",
+  "file": "uff_michael_w28_opt.xyz",
+  "atoms": 101,
+  "qeq_cg_iters_per_rhs": 10,
+  "ms_per_gradient": 2.03615,
+  "counts": {
+   "bondCandidates": 1393,
+   "bonded": 104,
+   "nonbondedPairs": 4679
+  },
+  "finite": true,
+  "OMP_NUM_THREADS": "1",
+  "js_threads": 1
+ },
+ {
+  "engine": "ReaxFF-shaped proxy/TS node",
+  "file": "uff_michael_w28_opt.xyz",
+  "atoms": 101,
+  "qeq_cg_iters_per_rhs": 25,
+  "ms_per_gradient": 2.71702,
+  "counts": {
+   "bondCandidates": 1393,
+   "bonded": 104,
+   "nonbondedPairs": 4679
+  },
+  "finite": true,
+  "OMP_NUM_THREADS": "1",
+  "js_threads": 1
+ },
+ {
+  "engine": "ReaxFF-shaped proxy/TS node",
+  "file": "uff_water_100_opt.xyz",
+  "atoms": 300,
+  "qeq_cg_iters_per_rhs": 0,
+  "ms_per_gradient": 10.26795,
+  "counts": {
+   "bondCandidates": 4980,
+   "bonded": 300,
+   "nonbondedPairs": 25496
+  },
+  "finite": true,
+  "OMP_NUM_THREADS": "1",
+  "js_threads": 1
+ },
+ {
+  "engine": "ReaxFF-shaped proxy/TS node",
+  "file": "uff_water_100_opt.xyz",
+  "atoms": 300,
+  "qeq_cg_iters_per_rhs": 10,
+  "ms_per_gradient": 11.82599,
+  "counts": {
+   "bondCandidates": 4980,
+   "bonded": 300,
+   "nonbondedPairs": 25496
+  },
+  "finite": true,
+  "OMP_NUM_THREADS": "1",
+  "js_threads": 1
+ },
+ {
+  "engine": "ReaxFF-shaped proxy/TS node",
+  "file": "uff_water_100_opt.xyz",
+  "atoms": 300,
+  "qeq_cg_iters_per_rhs": 25,
+  "ms_per_gradient": 14.28937,
+  "counts": {
+   "bondCandidates": 4980,
+   "bonded": 300,
+   "nonbondedPairs": 25496
+  },
+  "finite": true,
+  "OMP_NUM_THREADS": "1",
+  "js_threads": 1
+ },
+ {
+  "engine": "ReaxFF-shaped proxy/TS node",
+  "file": "uff_water_333_opt.xyz",
+  "atoms": 999,
+  "qeq_cg_iters_per_rhs": 0,
+  "ms_per_gradient": 61.21933,
+  "counts": {
+   "bondCandidates": 18667,
+   "bonded": 999,
+   "nonbondedPairs": 119314
+  },
+  "finite": true,
+  "OMP_NUM_THREADS": "1",
+  "js_threads": 1
+ },
+ {
+  "engine": "ReaxFF-shaped proxy/TS node",
+  "file": "uff_water_333_opt.xyz",
+  "atoms": 999,
+  "qeq_cg_iters_per_rhs": 10,
+  "ms_per_gradient": 55.74272,
+  "counts": {
+   "bondCandidates": 18667,
+   "bonded": 999,
+   "nonbondedPairs": 119314
+  },
+  "finite": true,
+  "OMP_NUM_THREADS": "1",
+  "js_threads": 1
+ },
+ {
+  "engine": "ReaxFF-shaped proxy/TS node",
+  "file": "uff_water_333_opt.xyz",
+  "atoms": 999,
+  "qeq_cg_iters_per_rhs": 25,
+  "ms_per_gradient": 62.03009,
+  "counts": {
+   "bondCandidates": 18667,
+   "bonded": 999,
+   "nonbondedPairs": 119314
+  },
+  "finite": true,
+  "OMP_NUM_THREADS": "1",
+  "js_threads": 1
+ }
+]

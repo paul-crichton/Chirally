@@ -1,0 +1,968 @@
+{
+ "diels_alder_30kcal": {
+  "n": 3,
+  "mean_wall_s": 3.86,
+  "mean_ms_per_step": 3.13,
+  "scc_failures": [
+   0,
+   0,
+   0
+  ],
+  "drift_eV": [
+   -0.0022,
+   0.0022,
+   0.0024
+  ],
+  "events": [
+   {
+    "first C-C bond (r1 or r2 < 1.65)": 143.0,
+    "cyclohexene (both C-C < 1.65)": 153.0
+   },
+   {},
+   {}
+  ],
+  "final": [
+   {
+    "first C-C bond (r1 or r2 < 1.65)": true,
+    "cyclohexene (both C-C < 1.65)": true
+   },
+   {},
+   {}
+  ],
+  "wbo": [
+   {
+    "C1-Ea": 0.996,
+    "C4-Eb": 1.009,
+    "C2-C3": 1.947
+   },
+   {
+    "C1-Ea": 0.0,
+    "C4-Eb": 0.0,
+    "C2-C3": 1.072
+   },
+   {
+    "C1-Ea": 0.0,
+    "C4-Eb": 0.0,
+    "C2-C3": 1.108
+   }
+  ]
+ },
+ "diels_alder_60kcal": {
+  "n": 3,
+  "mean_wall_s": 6.99,
+  "mean_ms_per_step": 3.49,
+  "scc_failures": [
+   0,
+   0,
+   0
+  ],
+  "drift_eV": [
+   -0.0014,
+   -0.0066,
+   0.0008
+  ],
+  "events": [
+   {
+    "first C-C bond (r1 or r2 < 1.65)": 114.5,
+    "cyclohexene (both C-C < 1.65)": 119.0
+   },
+   {
+    "first C-C bond (r1 or r2 < 1.65)": 116.0,
+    "cyclohexene (both C-C < 1.65)": 117.5
+   },
+   {
+    "first C-C bond (r1 or r2 < 1.65)": 124.5,
+    "cyclohexene (both C-C < 1.65)": 130.0
+   }
+  ],
+  "final": [
+   {
+    "first C-C bond (r1 or r2 < 1.65)": true,
+    "cyclohexene (both C-C < 1.65)": true
+   },
+   {
+    "first C-C bond (r1 or r2 < 1.65)": true,
+    "cyclohexene (both C-C < 1.65)": true
+   },
+   {
+    "first C-C bond (r1 or r2 < 1.65)": true,
+    "cyclohexene (both C-C < 1.65)": true
+   }
+  ],
+  "wbo": [
+   {
+    "C1-Ea": 1.015,
+    "C4-Eb": 1.004,
+    "C2-C3": 1.935
+   },
+   {
+    "C1-Ea": 1.041,
+    "C4-Eb": 1.018,
+    "C2-C3": 1.928
+   },
+   {
+    "C1-Ea": 0.975,
+    "C4-Eb": 1.009,
+    "C2-C3": 1.891
+   }
+  ]
+ },
+ "diels_alder_steered": {
+  "n": 3,
+  "mean_wall_s": 6.78,
+  "mean_ms_per_step": 3.39,
+  "scc_failures": [
+   0,
+   0,
+   0
+  ],
+  "drift_eV": [
+   null,
+   null,
+   null
+  ],
+  "events": [
+   {
+    "first C-C bond (r1 or r2 < 1.65)": 430.5,
+    "cyclohexene (both C-C < 1.65)": 431.5
+   },
+   {
+    "first C-C bond (r1 or r2 < 1.65)": 429.5,
+    "cyclohexene (both C-C < 1.65)": 435.5
+   },
+   {
+    "first C-C bond (r1 or r2 < 1.65)": 408.0,
+    "cyclohexene (both C-C < 1.65)": 412.5
+   }
+  ],
+  "final": [
+   {
+    "first C-C bond (r1 or r2 < 1.65)": true,
+    "cyclohexene (both C-C < 1.65)": true
+   },
+   {
+    "first C-C bond (r1 or r2 < 1.65)": true,
+    "cyclohexene (both C-C < 1.65)": true
+   },
+   {
+    "first C-C bond (r1 or r2 < 1.65)": true,
+    "cyclohexene (both C-C < 1.65)": true
+   }
+  ],
+  "wbo": [
+   {
+    "C1-Ea": 0.989,
+    "C4-Eb": 1.003,
+    "C2-C3": 1.952
+   },
+   {
+    "C1-Ea": 0.995,
+    "C4-Eb": 1.001,
+    "C2-C3": 1.922
+   },
+   {
+    "C1-Ea": 1.02,
+    "C4-Eb": 0.992,
+    "C2-C3": 1.935
+   }
+  ],
+  "epot_max_rel_kcal": [
+   12.12,
+   11.06,
+   18.2
+  ],
+  "epot_max_rel_smoothed_kcal": [
+   9.31,
+   9.39,
+   16.34
+  ],
+  "epot_final_rel_kcal": [
+   -45.39,
+   -47.15,
+   -37.12
+  ]
+ },
+ "diels_alder_thermal_1kcal": {
+  "n": 3,
+  "mean_wall_s": 13.16,
+  "mean_ms_per_step": 3.29,
+  "scc_failures": [
+   0,
+   0,
+   0
+  ],
+  "drift_eV": [
+   0.0003,
+   0.0029,
+   0.0016
+  ],
+  "events": [
+   {},
+   {},
+   {}
+  ],
+  "final": [
+   {},
+   {},
+   {}
+  ],
+  "wbo": [
+   {
+    "C1-Ea": 0.0,
+    "C4-Eb": 0.001,
+    "C2-C3": 1.083
+   },
+   {
+    "C1-Ea": 0.0,
+    "C4-Eb": 0.0,
+    "C2-C3": 1.112
+   },
+   {
+    "C1-Ea": 0.0,
+    "C4-Eb": 0.0,
+    "C2-C3": 1.092
+   }
+  ]
+ },
+ "ester_OH_methyl_acetate": {
+  "n": 4,
+  "mean_wall_s": 26.91,
+  "mean_ms_per_step": 6.72,
+  "scc_failures": [
+   30,
+   12,
+   15,
+   40
+  ],
+  "drift_eV": [
+   -0.0049,
+   -0.0031,
+   -0.0072,
+   -0.0082
+  ],
+  "events": [
+   {},
+   {
+    "alpha-deprotonation (enolate + H2O)": 295.0
+   },
+   {
+    "alpha-deprotonation (enolate + H2O)": 340.0
+   },
+   {
+    "alpha-deprotonation (enolate + H2O)": 229.0
+   }
+  ],
+  "final": [
+   {},
+   {
+    "alpha-deprotonation (enolate + H2O)": true
+   },
+   {
+    "alpha-deprotonation (enolate + H2O)": true
+   },
+   {
+    "alpha-deprotonation (enolate + H2O)": true
+   }
+  ],
+  "wbo": [
+   {
+    "C-Onuc": 0.032,
+    "C-Oester": 1.196,
+    "C=O": 1.669
+   },
+   {
+    "C-Onuc": 0.0,
+    "C-Oester": 0.812,
+    "C=O": 1.479
+   },
+   {
+    "C-Onuc": 0.001,
+    "C-Oester": 0.807,
+    "C=O": 1.495
+   },
+   {
+    "C-Onuc": 0.0,
+    "C-Oester": 0.882,
+    "C=O": 1.394
+   }
+  ]
+ },
+ "ester_OH_methyl_acetate_Tel1000": {
+  "n": 4,
+  "mean_wall_s": 10.79,
+  "mean_ms_per_step": 2.7,
+  "scc_failures": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "drift_eV": [
+   -0.0042,
+   -0.0038,
+   -0.0039,
+   -0.0087
+  ],
+  "events": [
+   {},
+   {
+    "alpha-deprotonation (enolate + H2O)": 374.0
+   },
+   {
+    "alpha-deprotonation (enolate + H2O)": 210.5
+   },
+   {
+    "alpha-deprotonation (enolate + H2O)": 277.5
+   }
+  ],
+  "final": [
+   {},
+   {
+    "alpha-deprotonation (enolate + H2O)": true
+   },
+   {
+    "alpha-deprotonation (enolate + H2O)": true
+   },
+   {
+    "alpha-deprotonation (enolate + H2O)": true
+   }
+  ],
+  "wbo": [
+   {
+    "C-Onuc": 0.027,
+    "C-Oester": 1.227,
+    "C=O": 1.637
+   },
+   {
+    "C-Onuc": 0.0,
+    "C-Oester": 0.815,
+    "C=O": 1.454
+   },
+   {
+    "C-Onuc": 0.0,
+    "C-Oester": 0.731,
+    "C=O": 1.537
+   },
+   {
+    "C-Onuc": 0.0,
+    "C-Oester": 0.71,
+    "C=O": 1.534
+   }
+  ]
+ },
+ "hoo_pentadiene_collision": {
+  "n": 3,
+  "mean_wall_s": 17.58,
+  "mean_ms_per_step": 4.39,
+  "scc_failures": [
+   0,
+   0,
+   0
+  ],
+  "drift_eV": [
+   0.001,
+   -0.0055,
+   -0.0034
+  ],
+  "events": [
+   {},
+   {
+    "bis-allylic H abstracted (HOOH + pentadienyl)": 468.0,
+    "any H abstracted by HOO": 468.0
+   },
+   {}
+  ],
+  "final": [
+   {},
+   {
+    "bis-allylic H abstracted (HOOH + pentadienyl)": true,
+    "any H abstracted by HOO": true
+   },
+   {}
+  ],
+  "wbo": [
+   {
+    "O-H": 0.0,
+    "C3-H": 0.963
+   },
+   {
+    "O-H": 0.89,
+    "C3-H": 0.0
+   },
+   {
+    "O-H": 0.0,
+    "C3-H": 0.982
+   }
+  ]
+ },
+ "hoo_pentadiene_steered": {
+  "n": 3,
+  "mean_wall_s": 8.79,
+  "mean_ms_per_step": 4.39,
+  "scc_failures": [
+   0,
+   0,
+   0
+  ],
+  "drift_eV": [
+   null,
+   null,
+   null
+  ],
+  "events": [
+   {
+    "bis-allylic H abstracted (HOOH + pentadienyl)": 414.5,
+    "any H abstracted by HOO": 414.5
+   },
+   {
+    "bis-allylic H abstracted (HOOH + pentadienyl)": 450.5,
+    "any H abstracted by HOO": 450.5
+   },
+   {
+    "bis-allylic H abstracted (HOOH + pentadienyl)": 400.0,
+    "any H abstracted by HOO": 400.0
+   }
+  ],
+  "final": [
+   {
+    "bis-allylic H abstracted (HOOH + pentadienyl)": true,
+    "any H abstracted by HOO": true
+   },
+   {
+    "bis-allylic H abstracted (HOOH + pentadienyl)": true,
+    "any H abstracted by HOO": true
+   },
+   {
+    "bis-allylic H abstracted (HOOH + pentadienyl)": true,
+    "any H abstracted by HOO": true
+   }
+  ],
+  "wbo": [
+   {
+    "O-H": 0.892,
+    "C3-H": 0.0
+   },
+   {
+    "O-H": 0.89,
+    "C3-H": 0.0
+   },
+   {
+    "O-H": 0.892,
+    "C3-H": 0.0
+   }
+  ],
+  "epot_max_rel_kcal": [
+   3.57,
+   4.14,
+   4.19
+  ],
+  "epot_max_rel_smoothed_kcal": [
+   2.31,
+   2.82,
+   1.62
+  ],
+  "epot_final_rel_kcal": [
+   -23.14,
+   -20.52,
+   -21.68
+  ]
+ },
+ "methyl_radicals_uhf0": {
+  "n": 4,
+  "mean_wall_s": 3.45,
+  "mean_ms_per_step": 0.86,
+  "scc_failures": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "drift_eV": [
+   0.0125,
+   -0.0089,
+   0.0,
+   -0.0105
+  ],
+  "events": [
+   {
+    "C-C formed (ethane)": 1913.0
+   },
+   {},
+   {},
+   {}
+  ],
+  "final": [
+   {
+    "C-C formed (ethane)": true
+   },
+   {
+    "C-C formed (ethane)": true
+   },
+   {},
+   {}
+  ],
+  "wbo": [
+   {
+    "C-C": 1.014
+   },
+   {
+    "C-C": 1.061
+   },
+   {
+    "C-C": 0.981
+   },
+   {
+    "C-C": 0.999
+   }
+  ]
+ },
+ "methyl_radicals_uhf2_triplet": {
+  "n": 3,
+  "mean_wall_s": 1.79,
+  "mean_ms_per_step": 0.6,
+  "scc_failures": [
+   0,
+   0,
+   0
+  ],
+  "drift_eV": [
+   0.0027,
+   0.0013,
+   0.0011
+  ],
+  "events": [
+   {},
+   {},
+   {}
+  ],
+  "final": [
+   {},
+   {},
+   {}
+  ],
+  "wbo": [
+   {
+    "C-C": 0.0
+   },
+   {
+    "C-C": 0.0
+   },
+   {
+    "C-C": 0.0
+   }
+  ]
+ },
+ "sn2_OH_CH3Cl": {
+  "n": 4,
+  "mean_wall_s": 60.43,
+  "mean_ms_per_step": 15.14,
+  "scc_failures": [
+   58,
+   214,
+   1,
+   47
+  ],
+  "drift_eV": [
+   0.2004,
+   0.6592,
+   -0.0152,
+   0.1098
+  ],
+  "events": [
+   {
+    "proton abstraction from CH3": 567.5,
+    "C-Cl broken (Cl- leaves)": 1302.5
+   },
+   {
+    "C-Cl broken (Cl- leaves)": 271.0
+   },
+   {
+    "proton abstraction from CH3": 308.0,
+    "C-Cl broken (Cl- leaves)": 1069.5,
+    "C-O formed": 1279.0
+   },
+   {
+    "proton abstraction from CH3": 820.5,
+    "C-Cl broken (Cl- leaves)": 1378.0
+   }
+  ],
+  "final": [
+   {
+    "C-O formed": true,
+    "C-Cl broken (Cl- leaves)": true
+   },
+   {
+    "C-O formed": true,
+    "C-Cl broken (Cl- leaves)": true
+   },
+   {
+    "C-O formed": true,
+    "C-Cl broken (Cl- leaves)": true
+   },
+   {
+    "C-O formed": true,
+    "C-Cl broken (Cl- leaves)": true,
+    "proton abstraction from CH3": true
+   }
+  ],
+  "wbo": [
+   {
+    "C-O": 0.962,
+    "C-Cl": 0.0
+   },
+   {
+    "C-O": 1.041,
+    "C-Cl": 0.0
+   },
+   {
+    "C-O": 0.973,
+    "C-Cl": 0.0
+   },
+   {
+    "C-O": 0.992,
+    "C-Cl": 0.0
+   }
+  ]
+ },
+ "sn2_OH_CH3Cl_Tel1000": {
+  "n": 4,
+  "mean_wall_s": 5.23,
+  "mean_ms_per_step": 1.45,
+  "scc_failures": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "drift_eV": [
+   0.0005,
+   -0.0034,
+   0.0014,
+   0.005
+  ],
+  "events": [
+   {
+    "proton abstraction from CH3": 356.0
+   },
+   {
+    "C-Cl broken (Cl- leaves)": 306.0,
+    "C-O formed": 695.5
+   },
+   {
+    "proton abstraction from CH3": 327.0
+   },
+   {
+    "proton abstraction from CH3": 483.5
+   }
+  ],
+  "final": [
+   {},
+   {
+    "C-O formed": true,
+    "C-Cl broken (Cl- leaves)": true
+   },
+   {
+    "proton abstraction from CH3": true
+   },
+   {
+    "proton abstraction from CH3": true
+   }
+  ],
+  "wbo": [
+   {
+    "C-O": 0.145,
+    "C-Cl": 0.923
+   },
+   {
+    "C-O": 0.98,
+    "C-Cl": 0.0
+   },
+   {
+    "C-O": 0.192,
+    "C-Cl": 0.766
+   },
+   {
+    "C-O": 0.004,
+    "C-Cl": 0.68
+   }
+  ]
+ },
+ "sn2_OH_CH3Cl_alpb_water": {
+  "n": 4,
+  "mean_wall_s": 4.71,
+  "mean_ms_per_step": 1.18,
+  "scc_failures": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "drift_eV": [
+   0.0008,
+   -0.0001,
+   0.0009,
+   0.002
+  ],
+  "events": [
+   {},
+   {},
+   {},
+   {}
+  ],
+  "final": [
+   {},
+   {},
+   {},
+   {}
+  ],
+  "wbo": [
+   {
+    "C-O": 0.012,
+    "C-Cl": 0.947
+   },
+   {
+    "C-O": 0.0,
+    "C-Cl": 0.927
+   },
+   {
+    "C-O": 0.0,
+    "C-Cl": 0.942
+   },
+   {
+    "C-O": 0.0,
+    "C-Cl": 0.932
+   }
+  ]
+ },
+ "thia_michael_15kcal": {
+  "n": 3,
+  "mean_wall_s": 13.85,
+  "mean_ms_per_step": 6.92,
+  "scc_failures": [
+   0,
+   0,
+   0
+  ],
+  "drift_eV": [
+   -0.0005,
+   0.0014,
+   0.0011
+  ],
+  "events": [
+   {
+    "S-Cbeta formed (enolate adduct)": 213.5
+   },
+   {
+    "S-Cbeta formed (enolate adduct)": 235.5
+   },
+   {
+    "S-Cbeta formed (enolate adduct)": 245.0
+   }
+  ],
+  "final": [
+   {},
+   {
+    "S-Cbeta formed (enolate adduct)": true
+   },
+   {}
+  ],
+  "wbo": [
+   {
+    "S-Cb": 0.63,
+    "Ca-Cb": 1.312,
+    "C1=O": 1.627
+   },
+   {
+    "S-Cb": 0.747,
+    "Ca-Cb": 1.212,
+    "C1=O": 1.576
+   },
+   {
+    "S-Cb": 0.541,
+    "Ca-Cb": 1.412,
+    "C1=O": 1.574
+   }
+  ]
+ },
+ "thia_michael_MeS_methyl_acrylate": {
+  "n": 4,
+  "mean_wall_s": 26.41,
+  "mean_ms_per_step": 8.36,
+  "scc_failures": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "drift_eV": [
+   0.0028,
+   0.0003,
+   0.0015,
+   0.0018
+  ],
+  "events": [
+   {},
+   {},
+   {},
+   {}
+  ],
+  "final": [
+   {},
+   {},
+   {},
+   {}
+  ],
+  "wbo": [
+   {
+    "S-Cb": 0.0,
+    "Ca-Cb": 1.751,
+    "C1=O": 1.636
+   },
+   {
+    "S-Cb": 0.0,
+    "Ca-Cb": 1.742,
+    "C1=O": 1.633
+   },
+   {
+    "S-Cb": 0.0,
+    "Ca-Cb": 1.779,
+    "C1=O": 1.666
+   },
+   {
+    "S-Cb": 0.0,
+    "Ca-Cb": 1.758,
+    "C1=O": 1.663
+   }
+  ]
+ },
+ "thia_michael_steered": {
+  "n": 3,
+  "mean_wall_s": 13.79,
+  "mean_ms_per_step": 6.89,
+  "scc_failures": [
+   0,
+   0,
+   0
+  ],
+  "drift_eV": [
+   null,
+   null,
+   null
+  ],
+  "events": [
+   {
+    "S-Cbeta formed (enolate adduct)": 479.0
+   },
+   {
+    "S-Cbeta formed (enolate adduct)": 482.5
+   },
+   {
+    "S-Cbeta formed (enolate adduct)": 458.0
+   }
+  ],
+  "final": [
+   {},
+   {},
+   {}
+  ],
+  "wbo": [
+   {
+    "S-Cb": 0.0,
+    "Ca-Cb": 1.708,
+    "C1=O": 1.609
+   },
+   {
+    "S-Cb": 0.675,
+    "Ca-Cb": 1.264,
+    "C1=O": 1.522
+   },
+   {
+    "S-Cb": 0.432,
+    "Ca-Cb": 1.51,
+    "C1=O": 1.636
+   }
+  ],
+  "epot_max_rel_kcal": [
+   5.81,
+   4.15,
+   3.33
+  ],
+  "epot_max_rel_smoothed_kcal": [
+   4.42,
+   2.1,
+   1.6
+  ],
+  "epot_final_rel_kcal": [
+   4.82,
+   -11.29,
+   -13.21
+  ]
+ },
+ "thia_michael_steered_alpb_water": {
+  "n": 3,
+  "mean_wall_s": 13.05,
+  "mean_ms_per_step": 6.52,
+  "scc_failures": [
+   0,
+   0,
+   0
+  ],
+  "drift_eV": [
+   null,
+   null,
+   null
+  ],
+  "events": [
+   {
+    "S-Cbeta formed (enolate adduct)": 424.5
+   },
+   {
+    "S-Cbeta formed (enolate adduct)": 431.5
+   },
+   {
+    "S-Cbeta formed (enolate adduct)": 428.5
+   }
+  ],
+  "final": [
+   {
+    "S-Cbeta formed (enolate adduct)": true
+   },
+   {
+    "S-Cbeta formed (enolate adduct)": true
+   },
+   {}
+  ],
+  "wbo": [
+   {
+    "S-Cb": 0.875,
+    "Ca-Cb": 1.1,
+    "C1=O": 1.449
+   },
+   {
+    "S-Cb": 0.92,
+    "Ca-Cb": 1.08,
+    "C1=O": 1.377
+   },
+   {
+    "S-Cb": 0.742,
+    "Ca-Cb": 1.226,
+    "C1=O": 1.488
+   }
+  ],
+  "epot_max_rel_kcal": [
+   6.04,
+   3.97,
+   4.07
+  ],
+  "epot_max_rel_smoothed_kcal": [
+   4.7,
+   2.32,
+   2.18
+  ],
+  "epot_final_rel_kcal": [
+   -4.8,
+   -14.25,
+   -8.12
+  ]
+ }
+}

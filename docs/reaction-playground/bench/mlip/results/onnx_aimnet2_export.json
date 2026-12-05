@@ -1,0 +1,230 @@
+{
+ "model": "aimnet2",
+ "eager_vs_calc_dE": 3.499736158119049e-05,
+ "eager_vs_calc_dF": 1.1920928955078125e-07,
+ "make_fx_s": 4.68,
+ "clamp_nodes_fixed": 2,
+ "fx_vs_eager_dE": 0.0,
+ "index_fix": "casts inserted: 49",
+ "export_s": 19.73,
+ "onnx_file": "/tmp/claude-0/-home-user-Chemwrite/5d5a62f8-33b9-5dba-bf45-031ea6b93f71/scratchpad/rt-bench/mlip/onnx/aimnet2_m0_ef.onnx",
+ "onnx_MB": 11.93,
+ "ort": [
+  {
+   "system": "sn2_complex",
+   "atoms": 7,
+   "threads": 1,
+   "nbmat_shapes": [
+    [
+     8,
+     6
+    ],
+    [
+     8,
+     6
+    ],
+    [
+     8,
+     6
+    ],
+    [
+     8,
+     6
+    ]
+   ],
+   "other_cpu_cores": 3.93,
+   "median_ms": 4.127296499973454,
+   "dE_vs_calc_eV": 3.499736158119049e-05,
+   "max_dF_vs_calc": 3.6656856536865234e-06
+  },
+  {
+   "system": "DA_pair",
+   "atoms": 16,
+   "threads": 1,
+   "nbmat_shapes": [
+    [
+     17,
+     15
+    ],
+    [
+     17,
+     15
+    ],
+    [
+     17,
+     15
+    ],
+    [
+     17,
+     15
+    ]
+   ],
+   "other_cpu_cores": 3.9,
+   "median_ms": 11.777511499531101,
+   "dE_vs_calc_eV": 9.128668170887977e-05,
+   "max_dF_vs_calc": 4.217028617858887e-06
+  },
+  {
+   "system": "michael_w5",
+   "atoms": 32,
+   "threads": 1,
+   "nbmat_shapes": [
+    [
+     33,
+     18
+    ],
+    [
+     33,
+     31
+    ],
+    [
+     33,
+     31
+    ],
+    [
+     33,
+     31
+    ]
+   ],
+   "other_cpu_cores": 3.95,
+   "median_ms": 22.705528500409855,
+   "dE_vs_calc_eV": -0.0006021378394507337,
+   "max_dF_vs_calc": 1.0415911674499512e-05
+  },
+  {
+   "system": "michael_w14",
+   "atoms": 59,
+   "threads": 1,
+   "nbmat_shapes": [
+    [
+     60,
+     26
+    ],
+    [
+     60,
+     58
+    ],
+    [
+     60,
+     58
+    ],
+    [
+     60,
+     58
+    ]
+   ],
+   "other_cpu_cores": 3.95,
+   "median_ms": 36.390612500326824,
+   "dE_vs_calc_eV": 0.0012413833974278532,
+   "max_dF_vs_calc": 8.463859558105469e-06
+  },
+  {
+   "system": "sn2_complex",
+   "atoms": 7,
+   "threads": 4,
+   "nbmat_shapes": [
+    [
+     8,
+     6
+    ],
+    [
+     8,
+     6
+    ],
+    [
+     8,
+     6
+    ],
+    [
+     8,
+     6
+    ]
+   ],
+   "other_cpu_cores": 3.75,
+   "median_ms": 4.649674499887624,
+   "dE_vs_calc_eV": 3.499736158119049e-05,
+   "max_dF_vs_calc": 3.6656856536865234e-06
+  },
+  {
+   "system": "DA_pair",
+   "atoms": 16,
+   "threads": 4,
+   "nbmat_shapes": [
+    [
+     17,
+     15
+    ],
+    [
+     17,
+     15
+    ],
+    [
+     17,
+     15
+    ],
+    [
+     17,
+     15
+    ]
+   ],
+   "other_cpu_cores": 3.92,
+   "median_ms": 22.681904500132077,
+   "dE_vs_calc_eV": 9.128668170887977e-05,
+   "max_dF_vs_calc": 4.217028617858887e-06
+  },
+  {
+   "system": "michael_w5",
+   "atoms": 32,
+   "threads": 4,
+   "nbmat_shapes": [
+    [
+     33,
+     18
+    ],
+    [
+     33,
+     31
+    ],
+    [
+     33,
+     31
+    ],
+    [
+     33,
+     31
+    ]
+   ],
+   "other_cpu_cores": 3.66,
+   "median_ms": 44.74980849863641,
+   "dE_vs_calc_eV": -0.0006021378394507337,
+   "max_dF_vs_calc": 1.0415911674499512e-05
+  },
+  {
+   "system": "michael_w14",
+   "atoms": 59,
+   "threads": 4,
+   "nbmat_shapes": [
+    [
+     60,
+     26
+    ],
+    [
+     60,
+     58
+    ],
+    [
+     60,
+     58
+    ],
+    [
+     60,
+     58
+    ]
+   ],
+   "other_cpu_cores": 3.81,
+   "median_ms": 90.5998059997728,
+   "dE_vs_calc_eV": 0.0012413833974278532,
+   "max_dF_vs_calc": 8.463859558105469e-06
+  }
+ ]
+}

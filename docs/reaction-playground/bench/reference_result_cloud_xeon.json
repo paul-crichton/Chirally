@@ -1,0 +1,141 @@
+{
+ "machine": {
+  "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "python": "3.13.18",
+  "cpu_count": 4,
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz"
+ },
+ "runs": [
+  {
+   "threads": "1",
+   "tblite": "?",
+   "numpy": "2.5.5",
+   "gradient_ms": {
+    "sn2_complex": 0.986,
+    "DA_pair": 2.316,
+    "michael_w5": 24.405,
+    "michael_w14": 100.011
+   },
+   "md": {
+    "sn2_complex": {
+     "ms_per_step": 1.2157909680333454,
+     "fs_per_s": 410.84406171275305,
+     "scc_failures": 0
+    },
+    "DA_pair": {
+     "ms_per_step": 2.9020852907070274,
+     "fs_per_s": 172.11778754400686,
+     "scc_failures": 0
+    },
+    "michael_w5": {
+     "ms_per_step": 19.330771083833405,
+     "fs_per_s": 25.813869185244577,
+     "scc_failures": 0
+    },
+    "michael_w14": {
+     "ms_per_step": 71.79728447176045,
+     "fs_per_s": 6.940915301997278,
+     "scc_failures": 0
+    }
+   },
+   "steered_da": [
+    {
+     "seed": 21,
+     "wall_s": 6.21,
+     "ms_per_step": 3.101,
+     "ring_formed_fs": 496.0,
+     "barrier_kcal": 10.24,
+     "scc_failures": 0
+    },
+    {
+     "seed": 22,
+     "wall_s": 5.75,
+     "ms_per_step": 2.874,
+     "ring_formed_fs": 435.0,
+     "barrier_kcal": 11.54,
+     "scc_failures": 0
+    },
+    {
+     "seed": 23,
+     "wall_s": 6.4,
+     "ms_per_step": 3.196,
+     "ring_formed_fs": 419.0,
+     "barrier_kcal": 23.69,
+     "scc_failures": 0
+    }
+   ]
+  },
+  {
+   "threads": "4",
+   "tblite": "?",
+   "numpy": "2.5.5",
+   "gradient_ms": {
+    "sn2_complex": 1.763,
+    "DA_pair": 2.883,
+    "michael_w5": 19.571,
+    "michael_w14": 89.506
+   },
+   "md": {
+    "sn2_complex": {
+     "ms_per_step": 1.7312102097896165,
+     "fs_per_s": 288.5267754752906,
+     "scc_failures": 0
+    },
+    "DA_pair": {
+     "ms_per_step": 2.996254567430999,
+     "fs_per_s": 166.70829806319603,
+     "scc_failures": 0
+    },
+    "michael_w5": {
+     "ms_per_step": 18.05940790419588,
+     "fs_per_s": 27.631138221981633,
+     "scc_failures": 0
+    },
+    "michael_w14": {
+     "ms_per_step": 62.059238611303186,
+     "fs_per_s": 8.03005131199158,
+     "scc_failures": 0
+    }
+   }
+  }
+ ],
+ "reference": {
+  "machine": "cloud container, Intel Xeon @ 2.1 GHz, 4 vCPU, tblite 0.8.0 wheel, 1 thread",
+  "gradient_ms": {
+   "sn2_complex": 1.43,
+   "DA_pair": 3.11,
+   "michael_w5": 26.13,
+   "michael_w14": 94.38
+  },
+  "md_ms_per_step": {
+   "sn2_complex": 1.06,
+   "DA_pair": 3.07,
+   "michael_w5": 18.91,
+   "michael_w14": 68.62
+  },
+  "md_fs_per_s": {
+   "sn2_complex": 473,
+   "DA_pair": 163,
+   "michael_w5": 26,
+   "michael_w14": 7
+  },
+  "steered_da": {
+   "wall_s": [
+    6.43,
+    7.06,
+    6.84
+   ],
+   "ring_formed_fs": [
+    431.5,
+    435.5,
+    412.5
+   ],
+   "barrier_kcal": [
+    12.12,
+    11.06,
+    18.2
+   ]
+  }
+ }
+}
