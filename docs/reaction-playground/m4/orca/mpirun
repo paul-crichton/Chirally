@@ -1,0 +1,4 @@
+#!/bin/bash
+# Set OMPI_ENV to a conda env with Open MPI 4.x, e.g. ~/miniforge3/envs/ompi
+export DYLD_LIBRARY_PATH="$OMPI_ENV/lib"
+exec "$OMPI_ENV/bin/mpirun" -x DYLD_LIBRARY_PATH "$@"

@@ -1,0 +1,2977 @@
+{
+ "nproc": 4,
+ "omp_num_threads": "1",
+ "total_wall_s": 130.38745804096106,
+ "results": [
+  {
+   "name": "diels_alder_30kcal",
+   "kind": "da",
+   "seed": 21,
+   "E_coll_kcal": 30.0,
+   "v_rel_A_per_fs": 0.03686385573495068,
+   "charge": 0,
+   "uhf": 0,
+   "solvation": null,
+   "etemp_K": 300.0,
+   "q_fragB_start": -0.0,
+   "q_fragB_min_max": [
+    -0.04,
+    0.051
+   ],
+   "steer": null,
+   "natoms": 16,
+   "t_end_fs": 1000.0,
+   "stop_reason": "tmax",
+   "first_event_fs": {
+    "first C-C bond (r1 or r2 < 1.65)": 143.0,
+    "cyclohexene (both C-C < 1.65)": 153.0
+   },
+   "final_state": {
+    "first C-C bond (r1 or r2 < 1.65)": true,
+    "cyclohexene (both C-C < 1.65)": true
+   },
+   "final_distances": {
+    "r1": 1.643,
+    "r2": 1.521,
+    "C2_C3": 1.304
+   },
+   "final_wiberg": {
+    "C1-Ea": 0.996,
+    "C4-Eb": 1.009,
+    "C2-C3": 1.947
+   },
+   "closest_approach_A": 1.251,
+   "wall_s": 3.71,
+   "steps": 2001,
+   "ms_per_step": 1.856,
+   "scc_failures": 0,
+   "scc_hard_failures": 0,
+   "traj": "/private/tmp/claude-501/-Users-paulcrichton-Chirally-Chirally/08ec063a-dd82-4397-b2ab-5bed27f8cccf/scratchpad/m4react/traj/all/diels_alder_30kcal_seed21.xyz",
+   "threads": "1",
+   "etot_drift_eV": -0.0022
+  },
+  {
+   "name": "diels_alder_30kcal",
+   "kind": "da",
+   "seed": 22,
+   "E_coll_kcal": 30.0,
+   "v_rel_A_per_fs": 0.03686385573495068,
+   "charge": 0,
+   "uhf": 0,
+   "solvation": null,
+   "etemp_K": 300.0,
+   "q_fragB_start": -0.0,
+   "q_fragB_min_max": [
+    -0.061,
+    0.009
+   ],
+   "steer": null,
+   "natoms": 16,
+   "t_end_fs": 420.0,
+   "stop_reason": "fragments separated",
+   "first_event_fs": {},
+   "final_state": {
+    "first C-C bond (r1 or r2 < 1.65)": false,
+    "cyclohexene (both C-C < 1.65)": false
+   },
+   "final_distances": {
+    "r1": 12.601,
+    "r2": 12.016,
+    "C2_C3": 1.454
+   },
+   "final_wiberg": {
+    "C1-Ea": 0.0,
+    "C4-Eb": 0.0,
+    "C2-C3": 1.072
+   },
+   "closest_approach_A": 2.274,
+   "wall_s": 1.48,
+   "steps": 847,
+   "ms_per_step": 1.752,
+   "scc_failures": 0,
+   "scc_hard_failures": 0,
+   "traj": "/private/tmp/claude-501/-Users-paulcrichton-Chirally-Chirally/08ec063a-dd82-4397-b2ab-5bed27f8cccf/scratchpad/m4react/traj/all/diels_alder_30kcal_seed22.xyz",
+   "threads": "1",
+   "etot_drift_eV": 0.0022
+  },
+  {
+   "name": "diels_alder_30kcal",
+   "kind": "da",
+   "seed": 23,
+   "E_coll_kcal": 30.0,
+   "v_rel_A_per_fs": 0.03686385573495068,
+   "charge": 0,
+   "uhf": 0,
+   "solvation": null,
+   "etemp_K": 300.0,
+   "q_fragB_start": -0.0,
+   "q_fragB_min_max": [
+    -0.028,
+    0.0
+   ],
+   "steer": null,
+   "natoms": 16,
+   "t_end_fs": 390.0,
+   "stop_reason": "fragments separated",
+   "first_event_fs": {},
+   "final_state": {
+    "first C-C bond (r1 or r2 < 1.65)": false,
+    "cyclohexene (both C-C < 1.65)": false
+   },
+   "final_distances": {
+    "r1": 12.012,
+    "r2": 12.392,
+    "C2_C3": 1.468
+   },
+   "final_wiberg": {
+    "C1-Ea": 0.0,
+    "C4-Eb": 0.0,
+    "C2-C3": 1.108
+   },
+   "closest_approach_A": 2.42,
+   "wall_s": 1.31,
+   "steps": 786,
+   "ms_per_step": 1.661,
+   "scc_failures": 0,
+   "scc_hard_failures": 0,
+   "traj": "/private/tmp/claude-501/-Users-paulcrichton-Chirally-Chirally/08ec063a-dd82-4397-b2ab-5bed27f8cccf/scratchpad/m4react/traj/all/diels_alder_30kcal_seed23.xyz",
+   "threads": "1",
+   "etot_drift_eV": 0.0024
+  },
+  {
+   "name": "diels_alder_60kcal",
+   "kind": "da",
+   "seed": 21,
+   "E_coll_kcal": 60.0,
+   "v_rel_A_per_fs": 0.05213336474173245,
+   "charge": 0,
+   "uhf": 0,
+   "solvation": null,
+   "etemp_K": 300.0,
+   "q_fragB_start": -0.0,
+   "q_fragB_min_max": [
+    -0.055,
+    0.057
+   ],
+   "steer": null,
+   "natoms": 16,
+   "t_end_fs": 1000.0,
+   "stop_reason": "tmax",
+   "first_event_fs": {
+    "first C-C bond (r1 or r2 < 1.65)": 114.5,
+    "cyclohexene (both C-C < 1.65)": 119.0
+   },
+   "final_state": {
+    "first C-C bond (r1 or r2 < 1.65)": true,
+    "cyclohexene (both C-C < 1.65)": true
+   },
+   "final_distances": {
+    "r1": 1.513,
+    "r2": 1.567,
+    "C2_C3": 1.344
+   },
+   "final_wiberg": {
+    "C1-Ea": 1.015,
+    "C4-Eb": 1.004,
+    "C2-C3": 1.935
+   },
+   "closest_approach_A": 1.283,
+   "wall_s": 3.76,
+   "steps": 2001,
+   "ms_per_step": 1.879,
+   "scc_failures": 0,
+   "scc_hard_failures": 0,
+   "traj": "/private/tmp/claude-501/-Users-paulcrichton-Chirally-Chirally/08ec063a-dd82-4397-b2ab-5bed27f8cccf/scratchpad/m4react/traj/all/diels_alder_60kcal_seed21.xyz",
+   "threads": "1",
+   "etot_drift_eV": -0.0014
+  },
+  {
+   "name": "diels_alder_60kcal",
+   "kind": "da",
+   "seed": 22,
+   "E_coll_kcal": 60.0,
+   "v_rel_A_per_fs": 0.05213336474173245,
+   "charge": 0,
+   "uhf": 0,
+   "solvation": null,
+   "etemp_K": 300.0,
+   "q_fragB_start": -0.0,
+   "q_fragB_min_max": [
+    -0.047,
+    0.059
+   ],
+   "steer": null,
+   "natoms": 16,
+   "t_end_fs": 1000.0,
+   "stop_reason": "tmax",
+   "first_event_fs": {
+    "first C-C bond (r1 or r2 < 1.65)": 116.0,
+    "cyclohexene (both C-C < 1.65)": 117.5
+   },
+   "final_state": {
+    "first C-C bond (r1 or r2 < 1.65)": true,
+    "cyclohexene (both C-C < 1.65)": true
+   },
+   "final_distances": {
+    "r1": 1.415,
+    "r2": 1.454,
+    "C2_C3": 1.31
+   },
+   "final_wiberg": {
+    "C1-Ea": 1.041,
+    "C4-Eb": 1.018,
+    "C2-C3": 1.928
+   },
+   "closest_approach_A": 1.305,
+   "wall_s": 3.81,
+   "steps": 2001,
+   "ms_per_step": 1.903,
+   "scc_failures": 0,
+   "scc_hard_failures": 0,
+   "traj": "/private/tmp/claude-501/-Users-paulcrichton-Chirally-Chirally/08ec063a-dd82-4397-b2ab-5bed27f8cccf/scratchpad/m4react/traj/all/diels_alder_60kcal_seed22.xyz",
+   "threads": "1",
+   "etot_drift_eV": -0.0066
+  },
+  {
+   "name": "diels_alder_60kcal",
+   "kind": "da",
+   "seed": 23,
+   "E_coll_kcal": 60.0,
+   "v_rel_A_per_fs": 0.05213336474173245,
+   "charge": 0,
+   "uhf": 0,
+   "solvation": null,
+   "etemp_K": 300.0,
+   "q_fragB_start": -0.0,
+   "q_fragB_min_max": [
+    -0.045,
+    0.06
+   ],
+   "steer": null,
+   "natoms": 16,
+   "t_end_fs": 1000.0,
+   "stop_reason": "tmax",
+   "first_event_fs": {
+    "first C-C bond (r1 or r2 < 1.65)": 124.5,
+    "cyclohexene (both C-C < 1.65)": 130.0
+   },
+   "final_state": {
+    "first C-C bond (r1 or r2 < 1.65)": true,
+    "cyclohexene (both C-C < 1.65)": true
+   },
+   "final_distances": {
+    "r1": 1.621,
+    "r2": 1.554,
+    "C2_C3": 1.319
+   },
+   "final_wiberg": {
+    "C1-Ea": 0.975,
+    "C4-Eb": 1.009,
+    "C2-C3": 1.891
+   },
+   "closest_approach_A": 1.324,
+   "wall_s": 3.94,
+   "steps": 2001,
+   "ms_per_step": 1.969,
+   "scc_failures": 0,
+   "scc_hard_failures": 0,
+   "traj": "/private/tmp/claude-501/-Users-paulcrichton-Chirally-Chirally/08ec063a-dd82-4397-b2ab-5bed27f8cccf/scratchpad/m4react/traj/all/diels_alder_60kcal_seed23.xyz",
+   "threads": "1",
+   "etot_drift_eV": 0.0008
+  },
+  {
+   "name": "diels_alder_steered",
+   "kind": "da",
+   "seed": 21,
+   "E_coll_kcal": 0.0,
+   "v_rel_A_per_fs": 0.0,
+   "charge": 0,
+   "uhf": 0,
+   "solvation": null,
+   "etemp_K": 300.0,
+   "q_fragB_start": -0.001,
+   "q_fragB_min_max": [
+    -0.019,
+    0.026
+   ],
+   "steer": {
+    "pairs": [
+     [
+      "C1",
+      "Ea"
+     ],
+     [
+      "C4",
+      "Eb"
+     ]
+    ],
+    "r_end": 1.55,
+    "t_pull": 500.0,
+    "k": 7.0
+   },
+   "natoms": 16,
+   "t_end_fs": 1000.0,
+   "stop_reason": "tmax",
+   "first_event_fs": {
+    "first C-C bond (r1 or r2 < 1.65)": 430.5,
+    "cyclohexene (both C-C < 1.65)": 431.5
+   },
+   "final_state": {
+    "first C-C bond (r1 or r2 < 1.65)": true,
+    "cyclohexene (both C-C < 1.65)": true
+   },
+   "final_distances": {
+    "r1": 1.601,
+    "r2": 1.536,
+    "C2_C3": 1.295
+   },
+   "final_wiberg": {
+    "C1-Ea": 0.989,
+    "C4-Eb": 1.003,
+    "C2-C3": 1.952
+   },
+   "closest_approach_A": 1.391,
+   "wall_s": 3.38,
+   "steps": 2001,
+   "ms_per_step": 1.69,
+   "scc_failures": 0,
+   "scc_hard_failures": 0,
+   "traj": "/private/tmp/claude-501/-Users-paulcrichton-Chirally-Chirally/08ec063a-dd82-4397-b2ab-5bed27f8cccf/scratchpad/m4react/traj/all/diels_alder_steered_seed21.xyz",
+   "threads": "1",
+   "steer_r_start": [
+    3.603,
+    3.603
+   ],
+   "epot_max_rel_kcal": 12.12,
+   "epot_max_rel_smoothed_kcal": 9.31,
+   "t_at_epot_max_fs": 320.0,
+   "dist_at_epot_max": {
+    "r1": 2.263,
+    "r2": 2.362
+   },
+   "epot_end_of_pull_rel_kcal": -50.57,
+   "epot_final_rel_kcal": -45.39
+  },
+  {
+   "name": "diels_alder_steered",
+   "kind": "da",
+   "seed": 22,
+   "E_coll_kcal": 0.0,
+   "v_rel_A_per_fs": 0.0,
+   "charge": 0,
+   "uhf": 0,
+   "solvation": null,
+   "etemp_K": 300.0,
+   "q_fragB_start": -0.001,
+   "q_fragB_min_max": [
+    -0.016,
+    0.027
+   ],
+   "steer": {
+    "pairs": [
+     [
+      "C1",
+      "Ea"
+     ],
+     [
+      "C4",
+      "Eb"
+     ]
+    ],
+    "r_end": 1.55,
+    "t_pull": 500.0,
+    "k": 7.0
+   },
+   "natoms": 16,
+   "t_end_fs": 1000.0,
+   "stop_reason": "tmax",
+   "first_event_fs": {
+    "first C-C bond (r1 or r2 < 1.65)": 429.5,
+    "cyclohexene (both C-C < 1.65)": 435.5
+   },
+   "final_state": {
+    "first C-C bond (r1 or r2 < 1.65)": true,
+    "cyclohexene (both C-C < 1.65)": true
+   },
+   "final_distances": {
+    "r1": 1.56,
+    "r2": 1.526,
+    "C2_C3": 1.313
+   },
+   "final_wiberg": {
+    "C1-Ea": 0.995,
+    "C4-Eb": 1.001,
+    "C2-C3": 1.922
+   },
+   "closest_approach_A": 1.4,
+   "wall_s": 3.59,
+   "steps": 2001,
+   "ms_per_step": 1.794,
+   "scc_failures": 0,
+   "scc_hard_failures": 0,
+   "traj": "/private/tmp/claude-501/-Users-paulcrichton-Chirally-Chirally/08ec063a-dd82-4397-b2ab-5bed27f8cccf/scratchpad/m4react/traj/all/diels_alder_steered_seed22.xyz",
+   "threads": "1",
+   "steer_r_start": [
+    3.603,
+    3.603
+   ],
+   "epot_max_rel_kcal": 11.06,
+   "epot_max_rel_smoothed_kcal": 9.39,
+   "t_at_epot_max_fs": 280.0,
+   "dist_at_epot_max": {
+    "r1": 2.548,
+    "r2": 2.498
+   },
+   "epot_end_of_pull_rel_kcal": -47.33,
+   "epot_final_rel_kcal": -47.15
+  },
+  {
+   "name": "diels_alder_steered",
+   "kind": "da",
+   "seed": 23,
+   "E_coll_kcal": 0.0,
+   "v_rel_A_per_fs": 0.0,
+   "charge": 0,
+   "uhf": 0,
+   "solvation": null,
+   "etemp_K": 300.0,
+   "q_fragB_start": -0.001,
+   "q_fragB_min_max": [
+    -0.015,
+    0.036
+   ],
+   "steer": {
+    "pairs": [
+     [
+      "C1",
+      "Ea"
+     ],
+     [
+      "C4",
+      "Eb"
+     ]
+    ],
+    "r_end": 1.55,
+    "t_pull": 500.0,
+    "k": 7.0
+   },
+   "natoms": 16,
+   "t_end_fs": 1000.0,
+   "stop_reason": "tmax",
+   "first_event_fs": {
+    "first C-C bond (r1 or r2 < 1.65)": 408.0,
+    "cyclohexene (both C-C < 1.65)": 412.5
+   },
+   "final_state": {
+    "first C-C bond (r1 or r2 < 1.65)": true,
+    "cyclohexene (both C-C < 1.65)": true
+   },
+   "final_distances": {
+    "r1": 1.511,
+    "r2": 1.615,
+    "C2_C3": 1.349
+   },
+   "final_wiberg": {
+    "C1-Ea": 1.02,
+    "C4-Eb": 0.992,
+    "C2-C3": 1.935
+   },
+   "closest_approach_A": 1.425,
+   "wall_s": 3.82,
+   "steps": 2001,
+   "ms_per_step": 1.909,
+   "scc_failures": 0,
+   "scc_hard_failures": 0,
+   "traj": "/private/tmp/claude-501/-Users-paulcrichton-Chirally-Chirally/08ec063a-dd82-4397-b2ab-5bed27f8cccf/scratchpad/m4react/traj/all/diels_alder_steered_seed23.xyz",
+   "threads": "1",
+   "steer_r_start": [
+    3.603,
+    3.603
+   ],
+   "epot_max_rel_kcal": 18.2,
+   "epot_max_rel_smoothed_kcal": 16.34,
+   "t_at_epot_max_fs": 350.0,
+   "dist_at_epot_max": {
+    "r1": 2.301,
+    "r2": 2.134
+   },
+   "epot_end_of_pull_rel_kcal": -42.23,
+   "epot_final_rel_kcal": -37.12
+  },
+  {
+   "name": "diels_alder_thermal_1kcal",
+   "kind": "da",
+   "seed": 21,
+   "E_coll_kcal": 1.0,
+   "v_rel_A_per_fs": 0.006730388447549557,
+   "charge": 0,
+   "uhf": 0,
+   "solvation": null,
+   "etemp_K": 300.0,
+   "q_fragB_start": -0.0,
+   "q_fragB_min_max": [
+    -0.009,
+    0.002
+   ],
+   "steer": null,
+   "natoms": 16,
+   "t_end_fs": 2000.0,
+   "stop_reason": "tmax",
+   "first_event_fs": {},
+   "final_state": {
+    "first C-C bond (r1 or r2 < 1.65)": false,
+    "cyclohexene (both C-C < 1.65)": false
+   },
+   "final_distances": {
+    "r1": 5.453,
+    "r2": 4.44,
+    "C2_C3": 1.485
+   },
+   "final_wiberg": {
+    "C1-Ea": 0.0,
+    "C4-Eb": 0.001,
+    "C2-C3": 1.083
+   },
+   "closest_approach_A": 3.231,
+   "wall_s": 6.74,
+   "steps": 4001,
+   "ms_per_step": 1.684,
+   "scc_failures": 0,
+   "scc_hard_failures": 0,
+   "traj": "/private/tmp/claude-501/-Users-paulcrichton-Chirally-Chirally/08ec063a-dd82-4397-b2ab-5bed27f8cccf/scratchpad/m4react/traj/all/diels_alder_thermal_1kcal_seed21.xyz",
+   "threads": "1",
+   "etot_drift_eV": 0.0003
+  },
+  {
+   "name": "diels_alder_thermal_1kcal",
+   "kind": "da",
+   "seed": 22,
+   "E_coll_kcal": 1.0,
+   "v_rel_A_per_fs": 0.006730388447549557,
+   "charge": 0,
+   "uhf": 0,
+   "solvation": null,
+   "etemp_K": 300.0,
+   "q_fragB_start": -0.0,
+   "q_fragB_min_max": [
+    -0.005,
+    0.001
+   ],
+   "steer": null,
+   "natoms": 16,
+   "t_end_fs": 2000.0,
+   "stop_reason": "tmax",
+   "first_event_fs": {},
+   "final_state": {
+    "first C-C bond (r1 or r2 < 1.65)": false,
+    "cyclohexene (both C-C < 1.65)": false
+   },
+   "final_distances": {
+    "r1": 11.555,
+    "r2": 9.912,
+    "C2_C3": 1.437
+   },
+   "final_wiberg": {
+    "C1-Ea": 0.0,
+    "C4-Eb": 0.0,
+    "C2-C3": 1.112
+   },
+   "closest_approach_A": 3.211,
+   "wall_s": 7.03,
+   "steps": 4001,
+   "ms_per_step": 1.756,
+   "scc_failures": 0,
+   "scc_hard_failures": 0,
+   "traj": "/private/tmp/claude-501/-Users-paulcrichton-Chirally-Chirally/08ec063a-dd82-4397-b2ab-5bed27f8cccf/scratchpad/m4react/traj/all/diels_alder_thermal_1kcal_seed22.xyz",
+   "threads": "1",
+   "etot_drift_eV": 0.0029
+  },
+  {
+   "name": "diels_alder_thermal_1kcal",
+   "kind": "da",
+   "seed": 23,
+   "E_coll_kcal": 1.0,
+   "v_rel_A_per_fs": 0.006730388447549557,
+   "charge": 0,
+   "uhf": 0,
+   "solvation": null,
+   "etemp_K": 300.0,
+   "q_fragB_start": -0.0,
+   "q_fragB_min_max": [
+    -0.003,
+    0.0
+   ],
+   "steer": null,
+   "natoms": 16,
+   "t_end_fs": 2000.0,
+   "stop_reason": "tmax",
+   "first_event_fs": {},
+   "final_state": {
+    "first C-C bond (r1 or r2 < 1.65)": false,
+    "cyclohexene (both C-C < 1.65)": false
+   },
+   "final_distances": {
+    "r1": 9.167,
+    "r2": 9.638,
+    "C2_C3": 1.469
+   },
+   "final_wiberg": {
+    "C1-Ea": 0.0,
+    "C4-Eb": 0.0,
+    "C2-C3": 1.092
+   },
+   "closest_approach_A": 3.49,
+   "wall_s": 7.07,
+   "steps": 4001,
+   "ms_per_step": 1.766,
+   "scc_failures": 0,
+   "scc_hard_failures": 0,
+   "traj": "/private/tmp/claude-501/-Users-paulcrichton-Chirally-Chirally/08ec063a-dd82-4397-b2ab-5bed27f8cccf/scratchpad/m4react/traj/all/diels_alder_thermal_1kcal_seed23.xyz",
+   "threads": "1",
+   "etot_drift_eV": 0.0016
+  },
+  {
+   "name": "ester_OH_methyl_acetate",
+   "kind": "ester",
+   "seed": 11,
+   "E_coll_kcal": 3.0,
+   "v_rel_A_per_fs": 0.013472117665825763,
+   "charge": -1,
+   "uhf": 0,
+   "solvation": null,
+   "etemp_K": 300.0,
+   "q_fragB_start": -0.787,
+   "q_fragB_min_max": [
+    -0.818,
+    -0.243
+   ],
+   "steer": null,
+   "natoms": 13,
+   "t_end_fs": 2000.0,
+   "stop_reason": "tmax",
+   "first_event_fs": {
+    "alpha-deprotonation (enolate + H2O)": 183.0
+   },
+   "final_state": {
+    "tetrahedral intermediate (C-OH formed)": false,
+    "methoxide expelled (C-OMe broken)": false,
+    "proton transfer OH -> OMe (acid/methoxide -> acetate+MeOH)": false,
+    "alpha-deprotonation (enolate + H2O)": true,
+    "SN2 at O-CH3 (BAL2: acetate + MeOH)": false
+   },
+   "final_distances": {
+    "C_Onuc": 6.323,
+    "C_Oester": 1.44,
+    "Onuc_CMe": 4.808,
+    "Onuc_Hacetyl_min": 1.024,
+    "Hnuc_Oester": 5.575,
+    "Hnuc_Onuc": 0.985
+   },
+   "final_wiberg": {
+    "C-Onuc": 0.0,
+    "C-Oester": 0.863,
+    "C=O": 1.438
+   },
+   "closest_approach_A": 1.334,
+   "wall_s": 15.15,
+   "steps": 4001,
+   "ms_per_step": 3.786,
+   "scc_failures": 21,
+   "scc_hard_failures": 0,
+   "traj": "/private/tmp/claude-501/-Users-paulcrichton-Chirally-Chirally/08ec063a-dd82-4397-b2ab-5bed27f8cccf/scratchpad/m4react/traj/all/ester_OH_methyl_acetate_seed11.xyz",
+   "threads": "1",
+   "etot_drift_eV": -0.0068
+  },
+  {
+   "name": "ester_OH_methyl_acetate",
+   "kind": "ester",
+   "seed": 12,
+   "E_coll_kcal": 3.0,
+   "v_rel_A_per_fs": 0.013472117665825763,
+   "charge": -1,
+   "uhf": 0,
+   "solvation": null,
+   "etemp_K": 300.0,
+   "q_fragB_start": -0.787,
+   "q_fragB_min_max": [
+    -0.818,
+    -0.253
+   ],
+   "steer": null,
+   "natoms": 13,
+   "t_end_fs": 2000.0,
+   "stop_reason": "tmax",
+   "first_event_fs": {
+    "alpha-deprotonation (enolate + H2O)": 331.5
+   },
+   "final_state": {
+    "tetrahedral intermediate (C-OH formed)": false,
+    "methoxide expelled (C-OMe broken)": false,
+    "proton transfer OH -> OMe (acid/methoxide -> acetate+MeOH)": false,
+    "alpha-deprotonation (enolate + H2O)": true,
+    "SN2 at O-CH3 (BAL2: acetate + MeOH)": false
+   },
+   "final_distances": {
+    "C_Onuc": 4.422,
+    "C_Oester": 1.466,
+    "Onuc_CMe": 3.218,
+    "Onuc_Hacetyl_min": 0.961,
+    "Hnuc_Oester": 3.24,
+    "Hnuc_Onuc": 1.047
+   },
+   "final_wiberg": {
+    "C-Onuc": 0.0,
+    "C-Oester": 0.842,
+    "C=O": 1.431
+   },
+   "closest_approach_A": 1.298,
+   "wall_s": 11.22,
+   "steps": 4001,
+   "ms_per_step": 2.806,
+   "scc_failures": 12,
+   "scc_hard_failures": 0,
+   "traj": "/private/tmp/claude-501/-Users-paulcrichton-Chirally-Chirally/08ec063a-dd82-4397-b2ab-5bed27f8cccf/scratchpad/m4react/traj/all/ester_OH_methyl_acetate_seed12.xyz",
+   "threads": "1",
+   "etot_drift_eV": -0.0074
+  },
+  {
+   "name": "ester_OH_methyl_acetate",
+   "kind": "ester",
+   "seed": 13,
+   "E_coll_kcal": 3.0,
+   "v_rel_A_per_fs": 0.013472117665825763,
+   "charge": -1,
+   "uhf": 0,
+   "solvation": null,
+   "etemp_K": 300.0,
+   "q_fragB_start": -0.787,
+   "q_fragB_min_max": [
+    -0.833,
+    -0.271
+   ],
+   "steer": null,
+   "natoms": 13,
+   "t_end_fs": 2000.0,
+   "stop_reason": "tmax",
+   "first_event_fs": {
+    "alpha-deprotonation (enolate + H2O)": 258.5
+   },
+   "final_state": {
+    "tetrahedral intermediate (C-OH formed)": false,
+    "methoxide expelled (C-OMe broken)": false,
+    "proton transfer OH -> OMe (acid/methoxide -> acetate+MeOH)": false,
+    "alpha-deprotonation (enolate + H2O)": true,
+    "SN2 at O-CH3 (BAL2: acetate + MeOH)": false
+   },
+   "final_distances": {
+    "C_Onuc": 23.033,
+    "C_Oester": 1.508,
+    "Onuc_CMe": 21.208,
+    "Onuc_Hacetyl_min": 0.939,
+    "Hnuc_Oester": 22.989,
+    "Hnuc_Onuc": 0.966
+   },
+   "final_wiberg": {
+    "C-Onuc": 0.0,
+    "C-Oester": 0.803,
+    "C=O": 1.478
+   },
+   "closest_approach_A": 1.324,
+   "wall_s": 12.55,
+   "steps": 4001,
+   "ms_per_step": 3.136,
+   "scc_failures": 12,
+   "scc_hard_failures": 3,
+   "traj": "/private/tmp/claude-501/-Users-paulcrichton-Chirally-Chirally/08ec063a-dd82-4397-b2ab-5bed27f8cccf/scratchpad/m4react/traj/all/ester_OH_methyl_acetate_seed13.xyz",
+   "threads": "1",
+   "etot_drift_eV": -0.0035
+  },
+  {
+   "name": "ester_OH_methyl_acetate",
+   "kind": "ester",
+   "seed": 14,
+   "E_coll_kcal": 3.0,
+   "v_rel_A_per_fs": 0.013472117665825763,
+   "charge": -1,
+   "uhf": 0,
+   "solvation": null,
+   "etemp_K": 300.0,
+   "q_fragB_start": -0.787,
+   "q_fragB_min_max": [
+    -0.833,
+    -0.266
+   ],
+   "steer": null,
+   "natoms": 13,
+   "t_end_fs": 2000.0,
+   "stop_reason": "tmax",
+   "first_event_fs": {
+    "alpha-deprotonation (enolate + H2O)": 243.0
+   },
+   "final_state": {
+    "tetrahedral intermediate (C-OH formed)": false,
+    "methoxide expelled (C-OMe broken)": false,
+    "proton transfer OH -> OMe (acid/methoxide -> acetate+MeOH)": false,
+    "alpha-deprotonation (enolate + H2O)": true,
+    "SN2 at O-CH3 (BAL2: acetate + MeOH)": false
+   },
+   "final_distances": {
+    "C_Onuc": 11.178,
+    "C_Oester": 1.448,
+    "Onuc_CMe": 9.803,
+    "Onuc_Hacetyl_min": 1.074,
+    "Hnuc_Oester": 8.902,
+    "Hnuc_Onuc": 0.994
+   },
+   "final_wiberg": {
+    "C-Onuc": 0.0,
+    "C-Oester": 0.852,
+    "C=O": 1.458
+   },
+   "closest_approach_A": 1.313,
+   "wall_s": 19.44,
+   "steps": 4001,
+   "ms_per_step": 4.859,
+   "scc_failures": 23,
+   "scc_hard_failures": 0,
+   "traj": "/private/tmp/claude-501/-Users-paulcrichton-Chirally-Chirally/08ec063a-dd82-4397-b2ab-5bed27f8cccf/scratchpad/m4react/traj/all/ester_OH_methyl_acetate_seed14.xyz",
+   "threads": "1",
+   "etot_drift_eV": -0.0042
+  },
+  {
+   "name": "ester_OH_methyl_acetate_Tel1000",
+   "kind": "ester",
+   "seed": 11,
+   "E_coll_kcal": 3.0,
+   "v_rel_A_per_fs": 0.013472117665825763,
+   "charge": -1,
+   "uhf": 0,
+   "solvation": null,
+   "etemp_K": 1000.0,
+   "q_fragB_start": -0.771,
+   "q_fragB_min_max": [
+    -0.804,
+    -0.257
+   ],
+   "steer": null,
+   "natoms": 13,
+   "t_end_fs": 2000.0,
+   "stop_reason": "tmax",
+   "first_event_fs": {
+    "alpha-deprotonation (enolate + H2O)": 174.0
+   },
+   "final_state": {
+    "tetrahedral intermediate (C-OH formed)": false,
+    "methoxide expelled (C-OMe broken)": false,
+    "proton transfer OH -> OMe (acid/methoxide -> acetate+MeOH)": false,
+    "alpha-deprotonation (enolate + H2O)": true,
+    "SN2 at O-CH3 (BAL2: acetate + MeOH)": false
+   },
+   "final_distances": {
+    "C_Onuc": 4.387,
+    "C_Oester": 1.422,
+    "Onuc_CMe": 5.023,
+    "Onuc_Hacetyl_min": 0.959,
+    "Hnuc_Oester": 4.33,
+    "Hnuc_Onuc": 1.059
+   },
+   "final_wiberg": {
+    "C-Onuc": 0.004,
+    "C-Oester": 0.872,
+    "C=O": 1.512
+   },
+   "closest_approach_A": 1.334,
+   "wall_s": 4.81,
+   "steps": 4001,
+   "ms_per_step": 1.203,
+   "scc_failures": 0,
+   "scc_hard_failures": 0,
+   "traj": "/private/tmp/claude-501/-Users-paulcrichton-Chirally-Chirally/08ec063a-dd82-4397-b2ab-5bed27f8cccf/scratchpad/m4react/traj/all/ester_OH_methyl_acetate_Tel1000_seed11.xyz",
+   "threads": "1",
+   "etot_drift_eV": -0.0093
+  },
+  {
+   "name": "ester_OH_methyl_acetate_Tel1000",
+   "kind": "ester",
+   "seed": 12,
+   "E_coll_kcal": 3.0,
+   "v_rel_A_per_fs": 0.013472117665825763,
+   "charge": -1,
+   "uhf": 0,
+   "solvation": null,
+   "etemp_K": 1000.0,
+   "q_fragB_start": -0.771,
+   "q_fragB_min_max": [
+    -0.821,
+    -0.268
+   ],
+   "steer": null,
+   "natoms": 13,
+   "t_end_fs": 2000.0,
+   "stop_reason": "tmax",
+   "first_event_fs": {
+    "alpha-deprotonation (enolate + H2O)": 257.0
+   },
+   "final_state": {
+    "tetrahedral intermediate (C-OH formed)": false,
+    "methoxide expelled (C-OMe broken)": false,
+    "proton transfer OH -> OMe (acid/methoxide -> acetate+MeOH)": false,
+    "alpha-deprotonation (enolate + H2O)": true,
+    "SN2 at O-CH3 (BAL2: acetate + MeOH)": false
+   },
+   "final_distances": {
+    "C_Onuc": 14.934,
+    "C_Oester": 1.489,
+    "Onuc_CMe": 13.324,
+    "Onuc_Hacetyl_min": 0.892,
+    "Hnuc_Oester": 13.983,
+    "Hnuc_Onuc": 0.942
+   },
+   "final_wiberg": {
+    "C-Onuc": 0.0,
+    "C-Oester": 0.798,
+    "C=O": 1.54
+   },
+   "closest_approach_A": 1.298,
+   "wall_s": 4.42,
+   "steps": 4001,
+   "ms_per_step": 1.104,
+   "scc_failures": 0,
+   "scc_hard_failures": 0,
+   "traj": "/private/tmp/claude-501/-Users-paulcrichton-Chirally-Chirally/08ec063a-dd82-4397-b2ab-5bed27f8cccf/scratchpad/m4react/traj/all/ester_OH_methyl_acetate_Tel1000_seed12.xyz",
+   "threads": "1",
+   "etot_drift_eV": -0.0084
+  },
+  {
+   "name": "ester_OH_methyl_acetate_Tel1000",
+   "kind": "ester",
+   "seed": 13,
+   "E_coll_kcal": 3.0,
+   "v_rel_A_per_fs": 0.013472117665825763,
+   "charge": -1,
+   "uhf": 0,
+   "solvation": null,
+   "etemp_K": 1000.0,
+   "q_fragB_start": -0.771,
+   "q_fragB_min_max": [
+    -0.813,
+    -0.264
+   ],
+   "steer": null,
+   "natoms": 13,
+   "t_end_fs": 2000.0,
+   "stop_reason": "tmax",
+   "first_event_fs": {
+    "alpha-deprotonation (enolate + H2O)": 284.5
+   },
+   "final_state": {
+    "tetrahedral intermediate (C-OH formed)": false,
+    "methoxide expelled (C-OMe broken)": false,
+    "proton transfer OH -> OMe (acid/methoxide -> acetate+MeOH)": false,
+    "alpha-deprotonation (enolate + H2O)": true,
+    "SN2 at O-CH3 (BAL2: acetate + MeOH)": false
+   },
+   "final_distances": {
+    "C_Onuc": 3.955,
+    "C_Oester": 1.48,
+    "Onuc_CMe": 3.729,
+    "Onuc_Hacetyl_min": 1.073,
+    "Hnuc_Oester": 4.481,
+    "Hnuc_Onuc": 0.941
+   },
+   "final_wiberg": {
+    "C-Onuc": 0.001,
+    "C-Oester": 0.869,
+    "C=O": 1.394
+   },
+   "closest_approach_A": 1.326,
+   "wall_s": 5.12,
+   "steps": 4001,
+   "ms_per_step": 1.279,
+   "scc_failures": 0,
+   "scc_hard_failures": 0,
+   "traj": "/private/tmp/claude-501/-Users-paulcrichton-Chirally-Chirally/08ec063a-dd82-4397-b2ab-5bed27f8cccf/scratchpad/m4react/traj/all/ester_OH_methyl_acetate_Tel1000_seed13.xyz",
+   "threads": "1",
+   "etot_drift_eV": -0.0075
+  },
+  {
+   "name": "ester_OH_methyl_acetate_Tel1000",
+   "kind": "ester",
+   "seed": 14,
+   "E_coll_kcal": 3.0,
+   "v_rel_A_per_fs": 0.013472117665825763,
+   "charge": -1,
+   "uhf": 0,
+   "solvation": null,
+   "etemp_K": 1000.0,
+   "q_fragB_start": -0.771,
+   "q_fragB_min_max": [
+    -0.806,
+    -0.266
+   ],
+   "steer": null,
+   "natoms": 13,
+   "t_end_fs": 2000.0,
+   "stop_reason": "tmax",
+   "first_event_fs": {
+    "alpha-deprotonation (enolate + H2O)": 245.5
+   },
+   "final_state": {
+    "tetrahedral intermediate (C-OH formed)": false,
+    "methoxide expelled (C-OMe broken)": false,
+    "proton transfer OH -> OMe (acid/methoxide -> acetate+MeOH)": false,
+    "alpha-deprotonation (enolate + H2O)": true,
+    "SN2 at O-CH3 (BAL2: acetate + MeOH)": false
+   },
+   "final_distances": {
+    "C_Onuc": 21.951,
+    "C_Oester": 1.53,
+    "Onuc_CMe": 19.703,
+    "Onuc_Hacetyl_min": 1.016,
+    "Hnuc_Oester": 20.767,
+    "Hnuc_Onuc": 0.987
+   },
+   "final_wiberg": {
+    "C-Onuc": 0.0,
+    "C-Oester": 0.788,
+    "C=O": 1.481
+   },
+   "closest_approach_A": 1.309,
+   "wall_s": 5.75,
+   "steps": 4001,
+   "ms_per_step": 1.438,
+   "scc_failures": 0,
+   "scc_hard_failures": 0,
+   "traj": "/private/tmp/claude-501/-Users-paulcrichton-Chirally-Chirally/08ec063a-dd82-4397-b2ab-5bed27f8cccf/scratchpad/m4react/traj/all/ester_OH_methyl_acetate_Tel1000_seed14.xyz",
+   "threads": "1",
+   "etot_drift_eV": -0.0027
+  },
+  {
+   "name": "hoo_pentadiene_collision",
+   "kind": "hoo",
+   "seed": 21,
+   "E_coll_kcal": 3.0,
+   "v_rel_A_per_fs": 0.010626008308345763,
+   "charge": 0,
+   "uhf": 1,
+   "solvation": null,
+   "etemp_K": 300.0,
+   "q_fragB_start": -0.085,
+   "q_fragB_min_max": [
+    -0.317,
+    -0.064
+   ],
+   "steer": null,
+   "natoms": 16,
+   "t_end_fs": 2000.0,
+   "stop_reason": "tmax",
+   "first_event_fs": {},
+   "final_state": {
+    "bis-allylic H abstracted (HOOH + pentadienyl)": false,
+    "any H abstracted by HOO": false
+   },
+   "final_distances": {
+    "Ot_H": 8.783,
+    "C3_H": 1.16,
+    "Ot_anyH_min": 5.311
+   },
+   "final_wiberg": {
+    "O-H": 0.0,
+    "C3-H": 0.962
+   },
+   "closest_approach_A": 1.028,
+   "wall_s": 9.67,
+   "steps": 4001,
+   "ms_per_step": 2.417,
+   "scc_failures": 0,
+   "scc_hard_failures": 0,
+   "traj": "/private/tmp/claude-501/-Users-paulcrichton-Chirally-Chirally/08ec063a-dd82-4397-b2ab-5bed27f8cccf/scratchpad/m4react/traj/all/hoo_pentadiene_collision_seed21.xyz",
+   "threads": "1",
+   "etot_drift_eV": 0.0008
+  },
+  {
+   "name": "hoo_pentadiene_collision",
+   "kind": "hoo",
+   "seed": 22,
+   "E_coll_kcal": 3.0,
+   "v_rel_A_per_fs": 0.010626008308345763,
+   "charge": 0,
+   "uhf": 1,
+   "solvation": null,
+   "etemp_K": 300.0,
+   "q_fragB_start": -0.085,
+   "q_fragB_min_max": [
+    -0.448,
+    -0.084
+   ],
+   "steer": null,
+   "natoms": 16,
+   "t_end_fs": 2000.0,
+   "stop_reason": "tmax",
+   "first_event_fs": {
+    "bis-allylic H abstracted (HOOH + pentadienyl)": 468.0,
+    "any H abstracted by HOO": 468.0
+   },
+   "final_state": {
+    "bis-allylic H abstracted (HOOH + pentadienyl)": true,
+    "any H abstracted by HOO": true
+   },
+   "final_distances": {
+    "Ot_H": 1.089,
+    "C3_H": 24.505,
+    "Ot_anyH_min": 1.089
+   },
+   "final_wiberg": {
+    "O-H": 0.89,
+    "C3-H": 0.0
+   },
+   "closest_approach_A": 0.866,
+   "wall_s": 8.37,
+   "steps": 4001,
+   "ms_per_step": 2.091,
+   "scc_failures": 0,
+   "scc_hard_failures": 0,
+   "traj": "/private/tmp/claude-501/-Users-paulcrichton-Chirally-Chirally/08ec063a-dd82-4397-b2ab-5bed27f8cccf/scratchpad/m4react/traj/all/hoo_pentadiene_collision_seed22.xyz",
+   "threads": "1",
+   "etot_drift_eV": -0.0055
+  },
+  {
+   "name": "hoo_pentadiene_collision",
+   "kind": "hoo",
+   "seed": 23,
+   "E_coll_kcal": 3.0,
+   "v_rel_A_per_fs": 0.010626008308345763,
+   "charge": 0,
+   "uhf": 1,
+   "solvation": null,
+   "etemp_K": 300.0,
+   "q_fragB_start": -0.085,
+   "q_fragB_min_max": [
+    -0.343,
+    -0.043
+   ],
+   "steer": null,
+   "natoms": 16,
+   "t_end_fs": 2000.0,
+   "stop_reason": "tmax",
+   "first_event_fs": {},
+   "final_state": {
+    "bis-allylic H abstracted (HOOH + pentadienyl)": false,
+    "any H abstracted by HOO": false
+   },
+   "final_distances": {
+    "Ot_H": 4.314,
+    "C3_H": 1.064,
+    "Ot_anyH_min": 2.009
+   },
+   "final_wiberg": {
+    "O-H": 0.0,
+    "C3-H": 0.984
+   },
+   "closest_approach_A": 1.037,
+   "wall_s": 7.52,
+   "steps": 4001,
+   "ms_per_step": 1.881,
+   "scc_failures": 0,
+   "scc_hard_failures": 0,
+   "traj": "/private/tmp/claude-501/-Users-paulcrichton-Chirally-Chirally/08ec063a-dd82-4397-b2ab-5bed27f8cccf/scratchpad/m4react/traj/all/hoo_pentadiene_collision_seed23.xyz",
+   "threads": "1",
+   "etot_drift_eV": -0.0056
+  },
+  {
+   "name": "hoo_pentadiene_steered",
+   "kind": "hoo",
+   "seed": 21,
+   "E_coll_kcal": 0.0,
+   "v_rel_A_per_fs": 0.0,
+   "charge": 0,
+   "uhf": 1,
+   "solvation": null,
+   "etemp_K": 300.0,
+   "q_fragB_start": -0.122,
+   "q_fragB_min_max": [
+    -0.401,
+    -0.122
+   ],
+   "steer": {
+    "pairs": [
+     [
+      "Ot",
+      "H"
+     ]
+    ],
+    "r_end": 0.98,
+    "t_pull": 500.0,
+    "k": 7.0
+   },
+   "natoms": 16,
+   "t_end_fs": 1000.0,
+   "stop_reason": "tmax",
+   "first_event_fs": {
+    "bis-allylic H abstracted (HOOH + pentadienyl)": 414.5,
+    "any H abstracted by HOO": 414.5
+   },
+   "final_state": {
+    "bis-allylic H abstracted (HOOH + pentadienyl)": true,
+    "any H abstracted by HOO": true
+   },
+   "final_distances": {
+    "Ot_H": 1.036,
+    "C3_H": 11.856,
+    "Ot_anyH_min": 1.036
+   },
+   "final_wiberg": {
+    "O-H": 0.892,
+    "C3-H": 0.0
+   },
+   "closest_approach_A": 0.898,
+   "wall_s": 4.26,
+   "steps": 2001,
+   "ms_per_step": 2.131,
+   "scc_failures": 0,
+   "scc_hard_failures": 0,
+   "traj": "/private/tmp/claude-501/-Users-paulcrichton-Chirally-Chirally/08ec063a-dd82-4397-b2ab-5bed27f8cccf/scratchpad/m4react/traj/all/hoo_pentadiene_steered_seed21.xyz",
+   "threads": "1",
+   "steer_r_start": [
+    2.5
+   ],
+   "epot_max_rel_kcal": 3.57,
+   "epot_max_rel_smoothed_kcal": 2.31,
+   "t_at_epot_max_fs": 45.0,
+   "dist_at_epot_max": {
+    "Ot_H": 2.41,
+    "C3_H": 1.038
+   },
+   "epot_end_of_pull_rel_kcal": -24.39,
+   "epot_final_rel_kcal": -23.15
+  },
+  {
+   "name": "hoo_pentadiene_steered",
+   "kind": "hoo",
+   "seed": 22,
+   "E_coll_kcal": 0.0,
+   "v_rel_A_per_fs": 0.0,
+   "charge": 0,
+   "uhf": 1,
+   "solvation": null,
+   "etemp_K": 300.0,
+   "q_fragB_start": -0.122,
+   "q_fragB_min_max": [
+    -0.415,
+    -0.122
+   ],
+   "steer": {
+    "pairs": [
+     [
+      "Ot",
+      "H"
+     ]
+    ],
+    "r_end": 0.98,
+    "t_pull": 500.0,
+    "k": 7.0
+   },
+   "natoms": 16,
+   "t_end_fs": 1000.0,
+   "stop_reason": "tmax",
+   "first_event_fs": {
+    "bis-allylic H abstracted (HOOH + pentadienyl)": 450.5,
+    "any H abstracted by HOO": 450.5
+   },
+   "final_state": {
+    "bis-allylic H abstracted (HOOH + pentadienyl)": true,
+    "any H abstracted by HOO": true
+   },
+   "final_distances": {
+    "Ot_H": 1.063,
+    "C3_H": 10.575,
+    "Ot_anyH_min": 1.063
+   },
+   "final_wiberg": {
+    "O-H": 0.89,
+    "C3-H": 0.0
+   },
+   "closest_approach_A": 0.88,
+   "wall_s": 4.42,
+   "steps": 2001,
+   "ms_per_step": 2.209,
+   "scc_failures": 0,
+   "scc_hard_failures": 0,
+   "traj": "/private/tmp/claude-501/-Users-paulcrichton-Chirally-Chirally/08ec063a-dd82-4397-b2ab-5bed27f8cccf/scratchpad/m4react/traj/all/hoo_pentadiene_steered_seed22.xyz",
+   "threads": "1",
+   "steer_r_start": [
+    2.5
+   ],
+   "epot_max_rel_kcal": 4.14,
+   "epot_max_rel_smoothed_kcal": 2.82,
+   "t_at_epot_max_fs": 30.0,
+   "dist_at_epot_max": {
+    "Ot_H": 2.477,
+    "C3_H": 1.098
+   },
+   "epot_end_of_pull_rel_kcal": -23.25,
+   "epot_final_rel_kcal": -20.52
+  },
+  {
+   "name": "hoo_pentadiene_steered",
+   "kind": "hoo",
+   "seed": 23,
+   "E_coll_kcal": 0.0,
+   "v_rel_A_per_fs": 0.0,
+   "charge": 0,
+   "uhf": 1,
+   "solvation": null,
+   "etemp_K": 300.0,
+   "q_fragB_start": -0.122,
+   "q_fragB_min_max": [
+    -0.423,
+    -0.112
+   ],
+   "steer": {
+    "pairs": [
+     [
+      "Ot",
+      "H"
+     ]
+    ],
+    "r_end": 0.98,
+    "t_pull": 500.0,
+    "k": 7.0
+   },
+   "natoms": 16,
+   "t_end_fs": 1000.0,
+   "stop_reason": "tmax",
+   "first_event_fs": {
+    "bis-allylic H abstracted (HOOH + pentadienyl)": 400.0,
+    "any H abstracted by HOO": 400.0
+   },
+   "final_state": {
+    "bis-allylic H abstracted (HOOH + pentadienyl)": true,
+    "any H abstracted by HOO": true
+   },
+   "final_distances": {
+    "Ot_H": 0.921,
+    "C3_H": 7.65,
+    "Ot_anyH_min": 0.921
+   },
+   "final_wiberg": {
+    "O-H": 0.892,
+    "C3-H": 0.0
+   },
+   "closest_approach_A": 0.9,
+   "wall_s": 4.0,
+   "steps": 2001,
+   "ms_per_step": 2.0,
+   "scc_failures": 0,
+   "scc_hard_failures": 0,
+   "traj": "/private/tmp/claude-501/-Users-paulcrichton-Chirally-Chirally/08ec063a-dd82-4397-b2ab-5bed27f8cccf/scratchpad/m4react/traj/all/hoo_pentadiene_steered_seed23.xyz",
+   "threads": "1",
+   "steer_r_start": [
+    2.5
+   ],
+   "epot_max_rel_kcal": 4.19,
+   "epot_max_rel_smoothed_kcal": 1.62,
+   "t_at_epot_max_fs": 45.0,
+   "dist_at_epot_max": {
+    "Ot_H": 2.425,
+    "C3_H": 1.142
+   },
+   "epot_end_of_pull_rel_kcal": -22.54,
+   "epot_final_rel_kcal": -21.68
+  },
+  {
+   "name": "methyl_radicals_uhf0",
+   "kind": "methyl",
+   "seed": 11,
+   "E_coll_kcal": 1.0,
+   "v_rel_A_per_fs": 0.010550526135783509,
+   "charge": 0,
+   "uhf": 0,
+   "solvation": null,
+   "etemp_K": 300.0,
+   "q_fragB_start": 0.0,
+   "q_fragB_min_max": [
+    -0.076,
+    0.073
+   ],
+   "steer": null,
+   "natoms": 8,
+   "t_end_fs": 2000.0,
+   "stop_reason": "tmax",
+   "first_event_fs": {},
+   "final_state": {
+    "C-C formed (ethane)": false
+   },
+   "final_distances": {
+    "C_C": 1.88
+   },
+   "final_wiberg": {
+    "C-C": 0.979
+   },
+   "closest_approach_A": 1.144,
+   "wall_s": 1.3,
+   "steps": 4001,
+   "ms_per_step": 0.325,
+   "scc_failures": 0,
+   "scc_hard_failures": 0,
+   "traj": "/private/tmp/claude-501/-Users-paulcrichton-Chirally-Chirally/08ec063a-dd82-4397-b2ab-5bed27f8cccf/scratchpad/m4react/traj/all/methyl_radicals_uhf0_seed11.xyz",
+   "threads": "1",
+   "etot_drift_eV": -0.0097
+  },
+  {
+   "name": "methyl_radicals_uhf0",
+   "kind": "methyl",
+   "seed": 12,
+   "E_coll_kcal": 1.0,
+   "v_rel_A_per_fs": 0.010550526135783509,
+   "charge": 0,
+   "uhf": 0,
+   "solvation": null,
+   "etemp_K": 300.0,
+   "q_fragB_start": 0.0,
+   "q_fragB_min_max": [
+    -0.096,
+    0.104
+   ],
+   "steer": null,
+   "natoms": 8,
+   "t_end_fs": 2000.0,
+   "stop_reason": "tmax",
+   "first_event_fs": {},
+   "final_state": {
+    "C-C formed (ethane)": false
+   },
+   "final_distances": {
+    "C_C": 1.716
+   },
+   "final_wiberg": {
+    "C-C": 0.993
+   },
+   "closest_approach_A": 1.147,
+   "wall_s": 1.46,
+   "steps": 4001,
+   "ms_per_step": 0.364,
+   "scc_failures": 0,
+   "scc_hard_failures": 0,
+   "traj": "/private/tmp/claude-501/-Users-paulcrichton-Chirally-Chirally/08ec063a-dd82-4397-b2ab-5bed27f8cccf/scratchpad/m4react/traj/all/methyl_radicals_uhf0_seed12.xyz",
+   "threads": "1",
+   "etot_drift_eV": -0.0085
+  },
+  {
+   "name": "methyl_radicals_uhf0",
+   "kind": "methyl",
+   "seed": 13,
+   "E_coll_kcal": 1.0,
+   "v_rel_A_per_fs": 0.010550526135783509,
+   "charge": 0,
+   "uhf": 0,
+   "solvation": null,
+   "etemp_K": 300.0,
+   "q_fragB_start": 0.0,
+   "q_fragB_min_max": [
+    -0.1,
+    0.073
+   ],
+   "steer": null,
+   "natoms": 8,
+   "t_end_fs": 1985.0,
+   "stop_reason": "product held",
+   "first_event_fs": {
+    "C-C formed (ethane)": 1488.5
+   },
+   "final_state": {
+    "C-C formed (ethane)": true
+   },
+   "final_distances": {
+    "C_C": 1.459
+   },
+   "final_wiberg": {
+    "C-C": 1.059
+   },
+   "closest_approach_A": 1.18,
+   "wall_s": 1.45,
+   "steps": 3979,
+   "ms_per_step": 0.365,
+   "scc_failures": 0,
+   "scc_hard_failures": 0,
+   "traj": "/private/tmp/claude-501/-Users-paulcrichton-Chirally-Chirally/08ec063a-dd82-4397-b2ab-5bed27f8cccf/scratchpad/m4react/traj/all/methyl_radicals_uhf0_seed13.xyz",
+   "threads": "1",
+   "etot_drift_eV": -0.009
+  },
+  {
+   "name": "methyl_radicals_uhf0",
+   "kind": "methyl",
+   "seed": 14,
+   "E_coll_kcal": 1.0,
+   "v_rel_A_per_fs": 0.010550526135783509,
+   "charge": 0,
+   "uhf": 0,
+   "solvation": null,
+   "etemp_K": 300.0,
+   "q_fragB_start": 0.0,
+   "q_fragB_min_max": [
+    -0.079,
+    0.07
+   ],
+   "steer": null,
+   "natoms": 8,
+   "t_end_fs": 2000.0,
+   "stop_reason": "tmax",
+   "first_event_fs": {
+    "C-C formed (ethane)": 1741.0
+   },
+   "final_state": {
+    "C-C formed (ethane)": false
+   },
+   "final_distances": {
+    "C_C": 1.69
+   },
+   "final_wiberg": {
+    "C-C": 0.986
+   },
+   "closest_approach_A": 1.168,
+   "wall_s": 1.62,
+   "steps": 4001,
+   "ms_per_step": 0.404,
+   "scc_failures": 0,
+   "scc_hard_failures": 0,
+   "traj": "/private/tmp/claude-501/-Users-paulcrichton-Chirally-Chirally/08ec063a-dd82-4397-b2ab-5bed27f8cccf/scratchpad/m4react/traj/all/methyl_radicals_uhf0_seed14.xyz",
+   "threads": "1",
+   "etot_drift_eV": 0.0009
+  },
+  {
+   "name": "methyl_radicals_uhf2_triplet",
+   "kind": "methyl",
+   "seed": 21,
+   "E_coll_kcal": 1.0,
+   "v_rel_A_per_fs": 0.010550526135783509,
+   "charge": 0,
+   "uhf": 2,
+   "solvation": null,
+   "etemp_K": 300.0,
+   "q_fragB_start": 0.0,
+   "q_fragB_min_max": [
+    -0.0,
+    0.055
+   ],
+   "steer": null,
+   "natoms": 8,
+   "t_end_fs": 1570.0,
+   "stop_reason": "fragments separated",
+   "first_event_fs": {},
+   "final_state": {
+    "C-C formed (ethane)": false
+   },
+   "final_distances": {
+    "C_C": 12.003
+   },
+   "final_wiberg": {
+    "C-C": 0.0
+   },
+   "closest_approach_A": 2.711,
+   "wall_s": 0.97,
+   "steps": 3141,
+   "ms_per_step": 0.309,
+   "scc_failures": 0,
+   "scc_hard_failures": 0,
+   "traj": "/private/tmp/claude-501/-Users-paulcrichton-Chirally-Chirally/08ec063a-dd82-4397-b2ab-5bed27f8cccf/scratchpad/m4react/traj/all/methyl_radicals_uhf2_triplet_seed21.xyz",
+   "threads": "1",
+   "etot_drift_eV": 0.0027
+  },
+  {
+   "name": "methyl_radicals_uhf2_triplet",
+   "kind": "methyl",
+   "seed": 22,
+   "E_coll_kcal": 1.0,
+   "v_rel_A_per_fs": 0.010550526135783509,
+   "charge": 0,
+   "uhf": 2,
+   "solvation": null,
+   "etemp_K": 300.0,
+   "q_fragB_start": 0.0,
+   "q_fragB_min_max": [
+    -0.021,
+    0.001
+   ],
+   "steer": null,
+   "natoms": 8,
+   "t_end_fs": 915.0,
+   "stop_reason": "fragments separated",
+   "first_event_fs": {},
+   "final_state": {
+    "C-C formed (ethane)": false
+   },
+   "final_distances": {
+    "C_C": 12.001
+   },
+   "final_wiberg": {
+    "C-C": 0.0
+   },
+   "closest_approach_A": 2.859,
+   "wall_s": 0.65,
+   "steps": 1831,
+   "ms_per_step": 0.356,
+   "scc_failures": 0,
+   "scc_hard_failures": 0,
+   "traj": "/private/tmp/claude-501/-Users-paulcrichton-Chirally-Chirally/08ec063a-dd82-4397-b2ab-5bed27f8cccf/scratchpad/m4react/traj/all/methyl_radicals_uhf2_triplet_seed22.xyz",
+   "threads": "1",
+   "etot_drift_eV": 0.0013
+  },
+  {
+   "name": "methyl_radicals_uhf2_triplet",
+   "kind": "methyl",
+   "seed": 23,
+   "E_coll_kcal": 1.0,
+   "v_rel_A_per_fs": 0.010550526135783509,
+   "charge": 0,
+   "uhf": 2,
+   "solvation": null,
+   "etemp_K": 300.0,
+   "q_fragB_start": 0.0,
+   "q_fragB_min_max": [
+    -0.003,
+    0.002
+   ],
+   "steer": null,
+   "natoms": 8,
+   "t_end_fs": 2000.0,
+   "stop_reason": "tmax",
+   "first_event_fs": {},
+   "final_state": {
+    "C-C formed (ethane)": false
+   },
+   "final_distances": {
+    "C_C": 11.768
+   },
+   "final_wiberg": {
+    "C-C": 0.0
+   },
+   "closest_approach_A": 3.225,
+   "wall_s": 1.18,
+   "steps": 4001,
+   "ms_per_step": 0.295,
+   "scc_failures": 0,
+   "scc_hard_failures": 0,
+   "traj": "/private/tmp/claude-501/-Users-paulcrichton-Chirally-Chirally/08ec063a-dd82-4397-b2ab-5bed27f8cccf/scratchpad/m4react/traj/all/methyl_radicals_uhf2_triplet_seed23.xyz",
+   "threads": "1",
+   "etot_drift_eV": 0.0011
+  },
+  {
+   "name": "sn2_OH_CH3Cl",
+   "kind": "sn2",
+   "seed": 11,
+   "E_coll_kcal": 3.0,
+   "v_rel_A_per_fs": 0.01404761435517635,
+   "charge": -1,
+   "uhf": 0,
+   "solvation": null,
+   "etemp_K": 300.0,
+   "q_fragB_start": -0.872,
+   "q_fragB_min_max": [
+    -0.976,
+    -0.319
+   ],
+   "steer": null,
+   "natoms": 7,
+   "t_end_fs": 2000.0,
+   "stop_reason": "tmax",
+   "first_event_fs": {
+    "proton abstraction from CH3": 568.0
+   },
+   "final_state": {
+    "C-O formed": false,
+    "C-Cl broken (Cl- leaves)": false,
+    "proton abstraction from CH3": false
+   },
+   "final_distances": {
+    "C_O": 2.719,
+    "C_Cl": 1.885,
+    "O_Hmethyl_min": 1.179
+   },
+   "final_wiberg": {
+    "C-O": 0.129,
+    "C-Cl": 0.834
+   },
+   "closest_approach_A": 1.655,
+   "wall_s": 3.95,
+   "steps": 4001,
+   "ms_per_step": 0.988,
+   "scc_failures": 8,
+   "scc_hard_failures": 0,
+   "traj": "/private/tmp/claude-501/-Users-paulcrichton-Chirally-Chirally/08ec063a-dd82-4397-b2ab-5bed27f8cccf/scratchpad/m4react/traj/all/sn2_OH_CH3Cl_seed11.xyz",
+   "threads": "1",
+   "etot_drift_eV": 0.0019
+  },
+  {
+   "name": "sn2_OH_CH3Cl",
+   "kind": "sn2",
+   "seed": 12,
+   "E_coll_kcal": 3.0,
+   "v_rel_A_per_fs": 0.01404761435517635,
+   "charge": -1,
+   "uhf": 0,
+   "solvation": null,
+   "etemp_K": 300.0,
+   "q_fragB_start": -0.872,
+   "q_fragB_min_max": [
+    -0.956,
+    -0.001
+   ],
+   "steer": null,
+   "natoms": 7,
+   "t_end_fs": 2000.0,
+   "stop_reason": "tmax",
+   "first_event_fs": {
+    "C-Cl broken (Cl- leaves)": 271.0
+   },
+   "final_state": {
+    "C-O formed": false,
+    "C-Cl broken (Cl- leaves)": true,
+    "proton abstraction from CH3": false
+   },
+   "final_distances": {
+    "C_O": 1.868,
+    "C_Cl": 46.383,
+    "O_Hmethyl_min": 2.344
+   },
+   "final_wiberg": {
+    "C-O": 0.79,
+    "C-Cl": 0.0
+   },
+   "closest_approach_A": 1.127,
+   "wall_s": 125.12,
+   "steps": 4001,
+   "ms_per_step": 31.271,
+   "scc_failures": 336,
+   "scc_hard_failures": 196,
+   "traj": "/private/tmp/claude-501/-Users-paulcrichton-Chirally-Chirally/08ec063a-dd82-4397-b2ab-5bed27f8cccf/scratchpad/m4react/traj/all/sn2_OH_CH3Cl_seed12.xyz",
+   "threads": "1",
+   "etot_drift_eV": 0.8578
+  },
+  {
+   "name": "sn2_OH_CH3Cl",
+   "kind": "sn2",
+   "seed": 13,
+   "E_coll_kcal": 3.0,
+   "v_rel_A_per_fs": 0.01404761435517635,
+   "charge": -1,
+   "uhf": 0,
+   "solvation": null,
+   "etemp_K": 300.0,
+   "q_fragB_start": -0.872,
+   "q_fragB_min_max": [
+    -0.987,
+    -0.265
+   ],
+   "steer": null,
+   "natoms": 7,
+   "t_end_fs": 2000.0,
+   "stop_reason": "tmax",
+   "first_event_fs": {
+    "proton abstraction from CH3": 308.0
+   },
+   "final_state": {
+    "C-O formed": false,
+    "C-Cl broken (Cl- leaves)": false,
+    "proton abstraction from CH3": true
+   },
+   "final_distances": {
+    "C_O": 2.871,
+    "C_Cl": 1.671,
+    "O_Hmethyl_min": 1.118
+   },
+   "final_wiberg": {
+    "C-O": 0.105,
+    "C-Cl": 0.901
+   },
+   "closest_approach_A": 1.589,
+   "wall_s": 2.86,
+   "steps": 4001,
+   "ms_per_step": 0.714,
+   "scc_failures": 1,
+   "scc_hard_failures": 0,
+   "traj": "/private/tmp/claude-501/-Users-paulcrichton-Chirally-Chirally/08ec063a-dd82-4397-b2ab-5bed27f8cccf/scratchpad/m4react/traj/all/sn2_OH_CH3Cl_seed13.xyz",
+   "threads": "1",
+   "etot_drift_eV": -0.0002
+  },
+  {
+   "name": "sn2_OH_CH3Cl",
+   "kind": "sn2",
+   "seed": 14,
+   "E_coll_kcal": 3.0,
+   "v_rel_A_per_fs": 0.01404761435517635,
+   "charge": -1,
+   "uhf": 0,
+   "solvation": null,
+   "etemp_K": 300.0,
+   "q_fragB_start": -0.872,
+   "q_fragB_min_max": [
+    -0.977,
+    -0.311
+   ],
+   "steer": null,
+   "natoms": 7,
+   "t_end_fs": 2000.0,
+   "stop_reason": "tmax",
+   "first_event_fs": {
+    "proton abstraction from CH3": 1012.5
+   },
+   "final_state": {
+    "C-O formed": false,
+    "C-Cl broken (Cl- leaves)": false,
+    "proton abstraction from CH3": false
+   },
+   "final_distances": {
+    "C_O": 2.542,
+    "C_Cl": 2.013,
+    "O_Hmethyl_min": 2.109
+   },
+   "final_wiberg": {
+    "C-O": 0.272,
+    "C-Cl": 0.691
+   },
+   "closest_approach_A": 1.613,
+   "wall_s": 7.25,
+   "steps": 4001,
+   "ms_per_step": 1.813,
+   "scc_failures": 20,
+   "scc_hard_failures": 0,
+   "traj": "/private/tmp/claude-501/-Users-paulcrichton-Chirally-Chirally/08ec063a-dd82-4397-b2ab-5bed27f8cccf/scratchpad/m4react/traj/all/sn2_OH_CH3Cl_seed14.xyz",
+   "threads": "1",
+   "etot_drift_eV": 0.0048
+  },
+  {
+   "name": "sn2_OH_CH3Cl_Tel1000",
+   "kind": "sn2",
+   "seed": 11,
+   "E_coll_kcal": 3.0,
+   "v_rel_A_per_fs": 0.01404761435517635,
+   "charge": -1,
+   "uhf": 0,
+   "solvation": null,
+   "etemp_K": 1000.0,
+   "q_fragB_start": -0.851,
+   "q_fragB_min_max": [
+    -0.931,
+    -0.266
+   ],
+   "steer": null,
+   "natoms": 7,
+   "t_end_fs": 2000.0,
+   "stop_reason": "tmax",
+   "first_event_fs": {
+    "proton abstraction from CH3": 356.0
+   },
+   "final_state": {
+    "C-O formed": false,
+    "C-Cl broken (Cl- leaves)": false,
+    "proton abstraction from CH3": false
+   },
+   "final_distances": {
+    "C_O": 2.467,
+    "C_Cl": 1.699,
+    "O_Hmethyl_min": 1.204
+   },
+   "final_wiberg": {
+    "C-O": 0.145,
+    "C-Cl": 0.923
+   },
+   "closest_approach_A": 1.604,
+   "wall_s": 2.22,
+   "steps": 4001,
+   "ms_per_step": 0.554,
+   "scc_failures": 0,
+   "scc_hard_failures": 0,
+   "traj": "/private/tmp/claude-501/-Users-paulcrichton-Chirally-Chirally/08ec063a-dd82-4397-b2ab-5bed27f8cccf/scratchpad/m4react/traj/all/sn2_OH_CH3Cl_Tel1000_seed11.xyz",
+   "threads": "1",
+   "etot_drift_eV": 0.0005
+  },
+  {
+   "name": "sn2_OH_CH3Cl_Tel1000",
+   "kind": "sn2",
+   "seed": 12,
+   "E_coll_kcal": 3.0,
+   "v_rel_A_per_fs": 0.01404761435517635,
+   "charge": -1,
+   "uhf": 0,
+   "solvation": null,
+   "etemp_K": 1000.0,
+   "q_fragB_start": -0.851,
+   "q_fragB_min_max": [
+    -0.95,
+    -0.041
+   ],
+   "steer": null,
+   "natoms": 7,
+   "t_end_fs": 1195.0,
+   "stop_reason": "product held",
+   "first_event_fs": {
+    "C-Cl broken (Cl- leaves)": 306.0,
+    "C-O formed": 695.5
+   },
+   "final_state": {
+    "C-O formed": true,
+    "C-Cl broken (Cl- leaves)": true,
+    "proton abstraction from CH3": false
+   },
+   "final_distances": {
+    "C_O": 1.558,
+    "C_Cl": 14.238,
+    "O_Hmethyl_min": 2.013
+   },
+   "final_wiberg": {
+    "C-O": 0.98,
+    "C-Cl": 0.0
+   },
+   "closest_approach_A": 1.17,
+   "wall_s": 1.2,
+   "steps": 2393,
+   "ms_per_step": 0.503,
+   "scc_failures": 0,
+   "scc_hard_failures": 0,
+   "traj": "/private/tmp/claude-501/-Users-paulcrichton-Chirally-Chirally/08ec063a-dd82-4397-b2ab-5bed27f8cccf/scratchpad/m4react/traj/all/sn2_OH_CH3Cl_Tel1000_seed12.xyz",
+   "threads": "1",
+   "etot_drift_eV": -0.0034
+  },
+  {
+   "name": "sn2_OH_CH3Cl_Tel1000",
+   "kind": "sn2",
+   "seed": 13,
+   "E_coll_kcal": 3.0,
+   "v_rel_A_per_fs": 0.01404761435517635,
+   "charge": -1,
+   "uhf": 0,
+   "solvation": null,
+   "etemp_K": 1000.0,
+   "q_fragB_start": -0.851,
+   "q_fragB_min_max": [
+    -0.964,
+    -0.271
+   ],
+   "steer": null,
+   "natoms": 7,
+   "t_end_fs": 2000.0,
+   "stop_reason": "tmax",
+   "first_event_fs": {
+    "proton abstraction from CH3": 327.0
+   },
+   "final_state": {
+    "C-O formed": false,
+    "C-Cl broken (Cl- leaves)": false,
+    "proton abstraction from CH3": true
+   },
+   "final_distances": {
+    "C_O": 2.68,
+    "C_Cl": 1.859,
+    "O_Hmethyl_min": 1.075
+   },
+   "final_wiberg": {
+    "C-O": 0.095,
+    "C-Cl": 0.795
+   },
+   "closest_approach_A": 1.597,
+   "wall_s": 2.53,
+   "steps": 4001,
+   "ms_per_step": 0.631,
+   "scc_failures": 0,
+   "scc_hard_failures": 0,
+   "traj": "/private/tmp/claude-501/-Users-paulcrichton-Chirally-Chirally/08ec063a-dd82-4397-b2ab-5bed27f8cccf/scratchpad/m4react/traj/all/sn2_OH_CH3Cl_Tel1000_seed13.xyz",
+   "threads": "1",
+   "etot_drift_eV": -0.003
+  },
+  {
+   "name": "sn2_OH_CH3Cl_Tel1000",
+   "kind": "sn2",
+   "seed": 14,
+   "E_coll_kcal": 3.0,
+   "v_rel_A_per_fs": 0.01404761435517635,
+   "charge": -1,
+   "uhf": 0,
+   "solvation": null,
+   "etemp_K": 1000.0,
+   "q_fragB_start": -0.851,
+   "q_fragB_min_max": [
+    -0.959,
+    -0.288
+   ],
+   "steer": null,
+   "natoms": 7,
+   "t_end_fs": 1920.0,
+   "stop_reason": "product held",
+   "first_event_fs": {
+    "proton abstraction from CH3": 483.5,
+    "C-Cl broken (Cl- leaves)": 961.0,
+    "C-O formed": 1422.5
+   },
+   "final_state": {
+    "C-O formed": false,
+    "C-Cl broken (Cl- leaves)": true,
+    "proton abstraction from CH3": true
+   },
+   "final_distances": {
+    "C_O": 1.686,
+    "C_Cl": 28.532,
+    "O_Hmethyl_min": 1.031
+   },
+   "final_wiberg": {
+    "C-O": 0.895,
+    "C-Cl": 0.0
+   },
+   "closest_approach_A": 1.197,
+   "wall_s": 2.31,
+   "steps": 3847,
+   "ms_per_step": 0.601,
+   "scc_failures": 0,
+   "scc_hard_failures": 0,
+   "traj": "/private/tmp/claude-501/-Users-paulcrichton-Chirally-Chirally/08ec063a-dd82-4397-b2ab-5bed27f8cccf/scratchpad/m4react/traj/all/sn2_OH_CH3Cl_Tel1000_seed14.xyz",
+   "threads": "1",
+   "etot_drift_eV": 0.002
+  },
+  {
+   "name": "sn2_OH_CH3Cl_alpb_water",
+   "kind": "sn2",
+   "seed": 11,
+   "E_coll_kcal": 3.0,
+   "v_rel_A_per_fs": 0.01404761435517635,
+   "charge": -1,
+   "uhf": 0,
+   "solvation": [
+    "alpb",
+    "water"
+   ],
+   "etemp_K": 300.0,
+   "q_fragB_start": -1.0,
+   "q_fragB_min_max": [
+    -1.001,
+    -0.9
+   ],
+   "steer": null,
+   "natoms": 7,
+   "t_end_fs": 2000.0,
+   "stop_reason": "tmax",
+   "first_event_fs": {},
+   "final_state": {
+    "C-O formed": false,
+    "C-Cl broken (Cl- leaves)": false,
+    "proton abstraction from CH3": false
+   },
+   "final_distances": {
+    "C_O": 3.085,
+    "C_Cl": 1.807,
+    "O_Hmethyl_min": 2.074
+   },
+   "final_wiberg": {
+    "C-O": 0.012,
+    "C-Cl": 0.947
+   },
+   "closest_approach_A": 1.71,
+   "wall_s": 2.01,
+   "steps": 4001,
+   "ms_per_step": 0.502,
+   "scc_failures": 0,
+   "scc_hard_failures": 0,
+   "traj": "/private/tmp/claude-501/-Users-paulcrichton-Chirally-Chirally/08ec063a-dd82-4397-b2ab-5bed27f8cccf/scratchpad/m4react/traj/all/sn2_OH_CH3Cl_alpb_water_seed11.xyz",
+   "threads": "1",
+   "etot_drift_eV": 0.0008
+  },
+  {
+   "name": "sn2_OH_CH3Cl_alpb_water",
+   "kind": "sn2",
+   "seed": 12,
+   "E_coll_kcal": 3.0,
+   "v_rel_A_per_fs": 0.01404761435517635,
+   "charge": -1,
+   "uhf": 0,
+   "solvation": [
+    "alpb",
+    "water"
+   ],
+   "etemp_K": 300.0,
+   "q_fragB_start": -1.0,
+   "q_fragB_min_max": [
+    -1.0,
+    -0.97
+   ],
+   "steer": null,
+   "natoms": 7,
+   "t_end_fs": 2000.0,
+   "stop_reason": "tmax",
+   "first_event_fs": {},
+   "final_state": {
+    "C-O formed": false,
+    "C-Cl broken (Cl- leaves)": false,
+    "proton abstraction from CH3": false
+   },
+   "final_distances": {
+    "C_O": 8.89,
+    "C_Cl": 1.841,
+    "O_Hmethyl_min": 8.84
+   },
+   "final_wiberg": {
+    "C-O": 0.0,
+    "C-Cl": 0.927
+   },
+   "closest_approach_A": 1.702,
+   "wall_s": 1.9,
+   "steps": 4001,
+   "ms_per_step": 0.474,
+   "scc_failures": 0,
+   "scc_hard_failures": 0,
+   "traj": "/private/tmp/claude-501/-Users-paulcrichton-Chirally-Chirally/08ec063a-dd82-4397-b2ab-5bed27f8cccf/scratchpad/m4react/traj/all/sn2_OH_CH3Cl_alpb_water_seed12.xyz",
+   "threads": "1",
+   "etot_drift_eV": -0.0001
+  },
+  {
+   "name": "sn2_OH_CH3Cl_alpb_water",
+   "kind": "sn2",
+   "seed": 13,
+   "E_coll_kcal": 3.0,
+   "v_rel_A_per_fs": 0.01404761435517635,
+   "charge": -1,
+   "uhf": 0,
+   "solvation": [
+    "alpb",
+    "water"
+   ],
+   "etemp_K": 300.0,
+   "q_fragB_start": -1.0,
+   "q_fragB_min_max": [
+    -1.0,
+    -0.962
+   ],
+   "steer": null,
+   "natoms": 7,
+   "t_end_fs": 2000.0,
+   "stop_reason": "tmax",
+   "first_event_fs": {},
+   "final_state": {
+    "C-O formed": false,
+    "C-Cl broken (Cl- leaves)": false,
+    "proton abstraction from CH3": false
+   },
+   "final_distances": {
+    "C_O": 16.402,
+    "C_Cl": 1.798,
+    "O_Hmethyl_min": 15.884
+   },
+   "final_wiberg": {
+    "C-O": 0.0,
+    "C-Cl": 0.942
+   },
+   "closest_approach_A": 1.76,
+   "wall_s": 1.9,
+   "steps": 4001,
+   "ms_per_step": 0.475,
+   "scc_failures": 0,
+   "scc_hard_failures": 0,
+   "traj": "/private/tmp/claude-501/-Users-paulcrichton-Chirally-Chirally/08ec063a-dd82-4397-b2ab-5bed27f8cccf/scratchpad/m4react/traj/all/sn2_OH_CH3Cl_alpb_water_seed13.xyz",
+   "threads": "1",
+   "etot_drift_eV": 0.0009
+  },
+  {
+   "name": "sn2_OH_CH3Cl_alpb_water",
+   "kind": "sn2",
+   "seed": 14,
+   "E_coll_kcal": 3.0,
+   "v_rel_A_per_fs": 0.01404761435517635,
+   "charge": -1,
+   "uhf": 0,
+   "solvation": [
+    "alpb",
+    "water"
+   ],
+   "etemp_K": 300.0,
+   "q_fragB_start": -1.0,
+   "q_fragB_min_max": [
+    -1.004,
+    -0.98
+   ],
+   "steer": null,
+   "natoms": 7,
+   "t_end_fs": 2000.0,
+   "stop_reason": "tmax",
+   "first_event_fs": {},
+   "final_state": {
+    "C-O formed": false,
+    "C-Cl broken (Cl- leaves)": false,
+    "proton abstraction from CH3": false
+   },
+   "final_distances": {
+    "C_O": 24.821,
+    "C_Cl": 1.836,
+    "O_Hmethyl_min": 24.255
+   },
+   "final_wiberg": {
+    "C-O": 0.0,
+    "C-Cl": 0.932
+   },
+   "closest_approach_A": 1.703,
+   "wall_s": 2.03,
+   "steps": 4001,
+   "ms_per_step": 0.507,
+   "scc_failures": 0,
+   "scc_hard_failures": 0,
+   "traj": "/private/tmp/claude-501/-Users-paulcrichton-Chirally-Chirally/08ec063a-dd82-4397-b2ab-5bed27f8cccf/scratchpad/m4react/traj/all/sn2_OH_CH3Cl_alpb_water_seed14.xyz",
+   "threads": "1",
+   "etot_drift_eV": 0.002
+  },
+  {
+   "name": "thia_michael_15kcal",
+   "kind": "michael",
+   "seed": 21,
+   "E_coll_kcal": 15.0,
+   "v_rel_A_per_fs": 0.020305812354850662,
+   "charge": -1,
+   "uhf": 0,
+   "solvation": null,
+   "etemp_K": 300.0,
+   "q_fragB_start": -0.724,
+   "q_fragB_min_max": [
+    -0.78,
+    -0.244
+   ],
+   "steer": null,
+   "natoms": 17,
+   "t_end_fs": 1000.0,
+   "stop_reason": "tmax",
+   "first_event_fs": {
+    "S-Cbeta formed (enolate adduct)": 213.5
+   },
+   "final_state": {
+    "S-Cbeta formed (enolate adduct)": false,
+    "S-C(carbonyl) formed (1,2-addition)": false,
+    "proton abstraction by S": false
+   },
+   "final_distances": {
+    "S_Cb": 2.123,
+    "S_C1": 3.901,
+    "Ca_Cb": 1.438,
+    "C1_Od": 1.204,
+    "S_H_min": 2.422
+   },
+   "final_wiberg": {
+    "S-Cb": 0.632,
+    "Ca-Cb": 1.311,
+    "C1=O": 1.628
+   },
+   "closest_approach_A": 1.768,
+   "wall_s": 5.98,
+   "steps": 2001,
+   "ms_per_step": 2.987,
+   "scc_failures": 0,
+   "scc_hard_failures": 0,
+   "traj": "/private/tmp/claude-501/-Users-paulcrichton-Chirally-Chirally/08ec063a-dd82-4397-b2ab-5bed27f8cccf/scratchpad/m4react/traj/all/thia_michael_15kcal_seed21.xyz",
+   "threads": "1",
+   "etot_drift_eV": -0.0005
+  },
+  {
+   "name": "thia_michael_15kcal",
+   "kind": "michael",
+   "seed": 22,
+   "E_coll_kcal": 15.0,
+   "v_rel_A_per_fs": 0.020305812354850662,
+   "charge": -1,
+   "uhf": 0,
+   "solvation": null,
+   "etemp_K": 300.0,
+   "q_fragB_start": -0.724,
+   "q_fragB_min_max": [
+    -0.778,
+    -0.231
+   ],
+   "steer": null,
+   "natoms": 17,
+   "t_end_fs": 1000.0,
+   "stop_reason": "tmax",
+   "first_event_fs": {
+    "S-Cbeta formed (enolate adduct)": 235.5
+   },
+   "final_state": {
+    "S-Cbeta formed (enolate adduct)": true,
+    "S-C(carbonyl) formed (1,2-addition)": false,
+    "proton abstraction by S": false
+   },
+   "final_distances": {
+    "S_Cb": 1.995,
+    "S_C1": 4.108,
+    "Ca_Cb": 1.468,
+    "C1_Od": 1.205,
+    "S_H_min": 2.193
+   },
+   "final_wiberg": {
+    "S-Cb": 0.747,
+    "Ca-Cb": 1.212,
+    "C1=O": 1.576
+   },
+   "closest_approach_A": 1.787,
+   "wall_s": 6.14,
+   "steps": 2001,
+   "ms_per_step": 3.07,
+   "scc_failures": 0,
+   "scc_hard_failures": 0,
+   "traj": "/private/tmp/claude-501/-Users-paulcrichton-Chirally-Chirally/08ec063a-dd82-4397-b2ab-5bed27f8cccf/scratchpad/m4react/traj/all/thia_michael_15kcal_seed22.xyz",
+   "threads": "1",
+   "etot_drift_eV": 0.0014
+  },
+  {
+   "name": "thia_michael_15kcal",
+   "kind": "michael",
+   "seed": 23,
+   "E_coll_kcal": 15.0,
+   "v_rel_A_per_fs": 0.020305812354850662,
+   "charge": -1,
+   "uhf": 0,
+   "solvation": null,
+   "etemp_K": 300.0,
+   "q_fragB_start": -0.724,
+   "q_fragB_min_max": [
+    -0.752,
+    -0.246
+   ],
+   "steer": null,
+   "natoms": 17,
+   "t_end_fs": 1000.0,
+   "stop_reason": "tmax",
+   "first_event_fs": {
+    "S-Cbeta formed (enolate adduct)": 245.0
+   },
+   "final_state": {
+    "S-Cbeta formed (enolate adduct)": false,
+    "S-C(carbonyl) formed (1,2-addition)": false,
+    "proton abstraction by S": false
+   },
+   "final_distances": {
+    "S_Cb": 2.222,
+    "S_C1": 4.067,
+    "Ca_Cb": 1.377,
+    "C1_Od": 1.219,
+    "S_H_min": 2.487
+   },
+   "final_wiberg": {
+    "S-Cb": 0.541,
+    "Ca-Cb": 1.412,
+    "C1=O": 1.574
+   },
+   "closest_approach_A": 1.773,
+   "wall_s": 6.24,
+   "steps": 2001,
+   "ms_per_step": 3.118,
+   "scc_failures": 0,
+   "scc_hard_failures": 0,
+   "traj": "/private/tmp/claude-501/-Users-paulcrichton-Chirally-Chirally/08ec063a-dd82-4397-b2ab-5bed27f8cccf/scratchpad/m4react/traj/all/thia_michael_15kcal_seed23.xyz",
+   "threads": "1",
+   "etot_drift_eV": 0.0012
+  },
+  {
+   "name": "thia_michael_MeS_methyl_acrylate",
+   "kind": "michael",
+   "seed": 11,
+   "E_coll_kcal": 3.0,
+   "v_rel_A_per_fs": 0.009081035352760234,
+   "charge": -1,
+   "uhf": 0,
+   "solvation": null,
+   "etemp_K": 300.0,
+   "q_fragB_start": -0.724,
+   "q_fragB_min_max": [
+    -0.79,
+    -0.642
+   ],
+   "steer": null,
+   "natoms": 17,
+   "t_end_fs": 1230.0,
+   "stop_reason": "fragments separated",
+   "first_event_fs": {},
+   "final_state": {
+    "S-Cbeta formed (enolate adduct)": false,
+    "S-C(carbonyl) formed (1,2-addition)": false,
+    "proton abstraction by S": false
+   },
+   "final_distances": {
+    "S_Cb": 12.004,
+    "S_C1": 10.773,
+    "Ca_Cb": 1.356,
+    "C1_Od": 1.201,
+    "S_H_min": 8.915
+   },
+   "final_wiberg": {
+    "S-Cb": 0.0,
+    "Ca-Cb": 1.751,
+    "C1=O": 1.636
+   },
+   "closest_approach_A": 3.422,
+   "wall_s": 8.37,
+   "steps": 2468,
+   "ms_per_step": 3.392,
+   "scc_failures": 0,
+   "scc_hard_failures": 0,
+   "traj": "/private/tmp/claude-501/-Users-paulcrichton-Chirally-Chirally/08ec063a-dd82-4397-b2ab-5bed27f8cccf/scratchpad/m4react/traj/all/thia_michael_MeS_methyl_acrylate_seed11.xyz",
+   "threads": "1",
+   "etot_drift_eV": 0.0028
+  },
+  {
+   "name": "thia_michael_MeS_methyl_acrylate",
+   "kind": "michael",
+   "seed": 12,
+   "E_coll_kcal": 3.0,
+   "v_rel_A_per_fs": 0.009081035352760234,
+   "charge": -1,
+   "uhf": 0,
+   "solvation": null,
+   "etemp_K": 300.0,
+   "q_fragB_start": -0.724,
+   "q_fragB_min_max": [
+    -0.768,
+    -0.636
+   ],
+   "steer": null,
+   "natoms": 17,
+   "t_end_fs": 1160.0,
+   "stop_reason": "fragments separated",
+   "first_event_fs": {},
+   "final_state": {
+    "S-Cbeta formed (enolate adduct)": false,
+    "S-C(carbonyl) formed (1,2-addition)": false,
+    "proton abstraction by S": false
+   },
+   "final_distances": {
+    "S_Cb": 12.003,
+    "S_C1": 9.664,
+    "Ca_Cb": 1.337,
+    "C1_Od": 1.216,
+    "S_H_min": 6.559
+   },
+   "final_wiberg": {
+    "S-Cb": 0.0,
+    "Ca-Cb": 1.742,
+    "C1=O": 1.633
+   },
+   "closest_approach_A": 3.796,
+   "wall_s": 8.12,
+   "steps": 2321,
+   "ms_per_step": 3.497,
+   "scc_failures": 0,
+   "scc_hard_failures": 0,
+   "traj": "/private/tmp/claude-501/-Users-paulcrichton-Chirally-Chirally/08ec063a-dd82-4397-b2ab-5bed27f8cccf/scratchpad/m4react/traj/all/thia_michael_MeS_methyl_acrylate_seed12.xyz",
+   "threads": "1",
+   "etot_drift_eV": 0.0002
+  },
+  {
+   "name": "thia_michael_MeS_methyl_acrylate",
+   "kind": "michael",
+   "seed": 13,
+   "E_coll_kcal": 3.0,
+   "v_rel_A_per_fs": 0.009081035352760234,
+   "charge": -1,
+   "uhf": 0,
+   "solvation": null,
+   "etemp_K": 300.0,
+   "q_fragB_start": -0.724,
+   "q_fragB_min_max": [
+    -0.739,
+    -0.616
+   ],
+   "steer": null,
+   "natoms": 17,
+   "t_end_fs": 2000.0,
+   "stop_reason": "tmax",
+   "first_event_fs": {},
+   "final_state": {
+    "S-Cbeta formed (enolate adduct)": false,
+    "S-C(carbonyl) formed (1,2-addition)": false,
+    "proton abstraction by S": false
+   },
+   "final_distances": {
+    "S_Cb": 17.742,
+    "S_C1": 19.162,
+    "Ca_Cb": 1.341,
+    "C1_Od": 1.2,
+    "S_H_min": 16.887
+   },
+   "final_wiberg": {
+    "S-Cb": 0.0,
+    "Ca-Cb": 1.779,
+    "C1=O": 1.666
+   },
+   "closest_approach_A": 4.52,
+   "wall_s": 14.31,
+   "steps": 4001,
+   "ms_per_step": 3.576,
+   "scc_failures": 0,
+   "scc_hard_failures": 0,
+   "traj": "/private/tmp/claude-501/-Users-paulcrichton-Chirally-Chirally/08ec063a-dd82-4397-b2ab-5bed27f8cccf/scratchpad/m4react/traj/all/thia_michael_MeS_methyl_acrylate_seed13.xyz",
+   "threads": "1",
+   "etot_drift_eV": 0.0015
+  },
+  {
+   "name": "thia_michael_MeS_methyl_acrylate",
+   "kind": "michael",
+   "seed": 14,
+   "E_coll_kcal": 3.0,
+   "v_rel_A_per_fs": 0.009081035352760234,
+   "charge": -1,
+   "uhf": 0,
+   "solvation": null,
+   "etemp_K": 300.0,
+   "q_fragB_start": -0.724,
+   "q_fragB_min_max": [
+    -0.75,
+    -0.621
+   ],
+   "steer": null,
+   "natoms": 17,
+   "t_end_fs": 2000.0,
+   "stop_reason": "tmax",
+   "first_event_fs": {},
+   "final_state": {
+    "S-Cbeta formed (enolate adduct)": false,
+    "S-C(carbonyl) formed (1,2-addition)": false,
+    "proton abstraction by S": false
+   },
+   "final_distances": {
+    "S_Cb": 23.139,
+    "S_C1": 20.916,
+    "Ca_Cb": 1.336,
+    "C1_Od": 1.214,
+    "S_H_min": 18.251
+   },
+   "final_wiberg": {
+    "S-Cb": 0.0,
+    "Ca-Cb": 1.758,
+    "C1=O": 1.663
+   },
+   "closest_approach_A": 5.086,
+   "wall_s": 15.98,
+   "steps": 4001,
+   "ms_per_step": 3.993,
+   "scc_failures": 0,
+   "scc_hard_failures": 0,
+   "traj": "/private/tmp/claude-501/-Users-paulcrichton-Chirally-Chirally/08ec063a-dd82-4397-b2ab-5bed27f8cccf/scratchpad/m4react/traj/all/thia_michael_MeS_methyl_acrylate_seed14.xyz",
+   "threads": "1",
+   "etot_drift_eV": 0.0017
+  },
+  {
+   "name": "thia_michael_steered",
+   "kind": "michael",
+   "seed": 21,
+   "E_coll_kcal": 0.0,
+   "v_rel_A_per_fs": 0.0,
+   "charge": -1,
+   "uhf": 0,
+   "solvation": null,
+   "etemp_K": 300.0,
+   "q_fragB_start": -0.787,
+   "q_fragB_min_max": [
+    -0.811,
+    -0.294
+   ],
+   "steer": {
+    "pairs": [
+     [
+      "S",
+      "Cb"
+     ]
+    ],
+    "r_end": 1.85,
+    "t_pull": 500.0,
+    "k": 7.0
+   },
+   "natoms": 17,
+   "t_end_fs": 1000.0,
+   "stop_reason": "tmax",
+   "first_event_fs": {
+    "S-Cbeta formed (enolate adduct)": 479.0
+   },
+   "final_state": {
+    "S-Cbeta formed (enolate adduct)": false,
+    "S-C(carbonyl) formed (1,2-addition)": false,
+    "proton abstraction by S": false
+   },
+   "final_distances": {
+    "S_Cb": 6.316,
+    "S_C1": 8.312,
+    "Ca_Cb": 1.36,
+    "C1_Od": 1.241,
+    "S_H_min": 5.663
+   },
+   "final_wiberg": {
+    "S-Cb": 0.0,
+    "Ca-Cb": 1.708,
+    "C1=O": 1.609
+   },
+   "closest_approach_A": 1.891,
+   "wall_s": 6.94,
+   "steps": 2001,
+   "ms_per_step": 3.468,
+   "scc_failures": 0,
+   "scc_hard_failures": 0,
+   "traj": "/private/tmp/claude-501/-Users-paulcrichton-Chirally-Chirally/08ec063a-dd82-4397-b2ab-5bed27f8cccf/scratchpad/m4react/traj/all/thia_michael_steered_seed21.xyz",
+   "threads": "1",
+   "steer_r_start": [
+    3.5
+   ],
+   "epot_max_rel_kcal": 5.81,
+   "epot_max_rel_smoothed_kcal": 4.42,
+   "t_at_epot_max_fs": 430.0,
+   "dist_at_epot_max": {
+    "S_Cb": 2.055
+   },
+   "epot_end_of_pull_rel_kcal": 1.48,
+   "epot_final_rel_kcal": 4.82
+  },
+  {
+   "name": "thia_michael_steered",
+   "kind": "michael",
+   "seed": 22,
+   "E_coll_kcal": 0.0,
+   "v_rel_A_per_fs": 0.0,
+   "charge": -1,
+   "uhf": 0,
+   "solvation": null,
+   "etemp_K": 300.0,
+   "q_fragB_start": -0.787,
+   "q_fragB_min_max": [
+    -0.787,
+    -0.248
+   ],
+   "steer": {
+    "pairs": [
+     [
+      "S",
+      "Cb"
+     ]
+    ],
+    "r_end": 1.85,
+    "t_pull": 500.0,
+    "k": 7.0
+   },
+   "natoms": 17,
+   "t_end_fs": 1000.0,
+   "stop_reason": "tmax",
+   "first_event_fs": {
+    "S-Cbeta formed (enolate adduct)": 482.5
+   },
+   "final_state": {
+    "S-Cbeta formed (enolate adduct)": false,
+    "S-C(carbonyl) formed (1,2-addition)": false,
+    "proton abstraction by S": false
+   },
+   "final_distances": {
+    "S_Cb": 2.076,
+    "S_C1": 3.642,
+    "Ca_Cb": 1.431,
+    "C1_Od": 1.261,
+    "S_H_min": 2.428
+   },
+   "final_wiberg": {
+    "S-Cb": 0.675,
+    "Ca-Cb": 1.264,
+    "C1=O": 1.522
+   },
+   "closest_approach_A": 1.771,
+   "wall_s": 6.09,
+   "steps": 2001,
+   "ms_per_step": 3.043,
+   "scc_failures": 0,
+   "scc_hard_failures": 0,
+   "traj": "/private/tmp/claude-501/-Users-paulcrichton-Chirally-Chirally/08ec063a-dd82-4397-b2ab-5bed27f8cccf/scratchpad/m4react/traj/all/thia_michael_steered_seed22.xyz",
+   "threads": "1",
+   "steer_r_start": [
+    3.5
+   ],
+   "epot_max_rel_kcal": 4.15,
+   "epot_max_rel_smoothed_kcal": 2.1,
+   "t_at_epot_max_fs": 60.0,
+   "dist_at_epot_max": {
+    "S_Cb": 3.285
+   },
+   "epot_end_of_pull_rel_kcal": -7.4,
+   "epot_final_rel_kcal": -11.29
+  },
+  {
+   "name": "thia_michael_steered",
+   "kind": "michael",
+   "seed": 23,
+   "E_coll_kcal": 0.0,
+   "v_rel_A_per_fs": 0.0,
+   "charge": -1,
+   "uhf": 0,
+   "solvation": null,
+   "etemp_K": 300.0,
+   "q_fragB_start": -0.787,
+   "q_fragB_min_max": [
+    -0.787,
+    -0.23
+   ],
+   "steer": {
+    "pairs": [
+     [
+      "S",
+      "Cb"
+     ]
+    ],
+    "r_end": 1.85,
+    "t_pull": 500.0,
+    "k": 7.0
+   },
+   "natoms": 17,
+   "t_end_fs": 1000.0,
+   "stop_reason": "tmax",
+   "first_event_fs": {
+    "S-Cbeta formed (enolate adduct)": 458.0
+   },
+   "final_state": {
+    "S-Cbeta formed (enolate adduct)": false,
+    "S-C(carbonyl) formed (1,2-addition)": false,
+    "proton abstraction by S": false
+   },
+   "final_distances": {
+    "S_Cb": 2.385,
+    "S_C1": 4.199,
+    "Ca_Cb": 1.409,
+    "C1_Od": 1.209,
+    "S_H_min": 2.484
+   },
+   "final_wiberg": {
+    "S-Cb": 0.432,
+    "Ca-Cb": 1.51,
+    "C1=O": 1.636
+   },
+   "closest_approach_A": 1.823,
+   "wall_s": 5.79,
+   "steps": 2001,
+   "ms_per_step": 2.896,
+   "scc_failures": 0,
+   "scc_hard_failures": 0,
+   "traj": "/private/tmp/claude-501/-Users-paulcrichton-Chirally-Chirally/08ec063a-dd82-4397-b2ab-5bed27f8cccf/scratchpad/m4react/traj/all/thia_michael_steered_seed23.xyz",
+   "threads": "1",
+   "steer_r_start": [
+    3.5
+   ],
+   "epot_max_rel_kcal": 3.33,
+   "epot_max_rel_smoothed_kcal": 1.6,
+   "t_at_epot_max_fs": 20.0,
+   "dist_at_epot_max": {
+    "S_Cb": 3.533
+   },
+   "epot_end_of_pull_rel_kcal": -16.85,
+   "epot_final_rel_kcal": -13.21
+  },
+  {
+   "name": "thia_michael_steered_alpb_water",
+   "kind": "michael",
+   "seed": 21,
+   "E_coll_kcal": 0.0,
+   "v_rel_A_per_fs": 0.0,
+   "charge": -1,
+   "uhf": 0,
+   "solvation": [
+    "alpb",
+    "water"
+   ],
+   "etemp_K": 300.0,
+   "q_fragB_start": -1.0,
+   "q_fragB_min_max": [
+    -1.0,
+    -0.165
+   ],
+   "steer": {
+    "pairs": [
+     [
+      "S",
+      "Cb"
+     ]
+    ],
+    "r_end": 1.85,
+    "t_pull": 500.0,
+    "k": 7.0
+   },
+   "natoms": 17,
+   "t_end_fs": 1000.0,
+   "stop_reason": "tmax",
+   "first_event_fs": {
+    "S-Cbeta formed (enolate adduct)": 424.5
+   },
+   "final_state": {
+    "S-Cbeta formed (enolate adduct)": true,
+    "S-C(carbonyl) formed (1,2-addition)": false,
+    "proton abstraction by S": false
+   },
+   "final_distances": {
+    "S_Cb": 1.89,
+    "S_C1": 3.359,
+    "Ca_Cb": 1.439,
+    "C1_Od": 1.257,
+    "S_H_min": 2.367
+   },
+   "final_wiberg": {
+    "S-Cb": 0.875,
+    "Ca-Cb": 1.1,
+    "C1=O": 1.449
+   },
+   "closest_approach_A": 1.731,
+   "wall_s": 5.86,
+   "steps": 2001,
+   "ms_per_step": 2.93,
+   "scc_failures": 0,
+   "scc_hard_failures": 0,
+   "traj": "/private/tmp/claude-501/-Users-paulcrichton-Chirally-Chirally/08ec063a-dd82-4397-b2ab-5bed27f8cccf/scratchpad/m4react/traj/all/thia_michael_steered_alpb_water_seed21.xyz",
+   "threads": "1",
+   "steer_r_start": [
+    3.5
+   ],
+   "epot_max_rel_kcal": 6.04,
+   "epot_max_rel_smoothed_kcal": 4.7,
+   "t_at_epot_max_fs": 260.0,
+   "dist_at_epot_max": {
+    "S_Cb": 2.793
+   },
+   "epot_end_of_pull_rel_kcal": -3.31,
+   "epot_final_rel_kcal": -4.8
+  },
+  {
+   "name": "thia_michael_steered_alpb_water",
+   "kind": "michael",
+   "seed": 22,
+   "E_coll_kcal": 0.0,
+   "v_rel_A_per_fs": 0.0,
+   "charge": -1,
+   "uhf": 0,
+   "solvation": [
+    "alpb",
+    "water"
+   ],
+   "etemp_K": 300.0,
+   "q_fragB_start": -1.0,
+   "q_fragB_min_max": [
+    -1.0,
+    -0.15
+   ],
+   "steer": {
+    "pairs": [
+     [
+      "S",
+      "Cb"
+     ]
+    ],
+    "r_end": 1.85,
+    "t_pull": 500.0,
+    "k": 7.0
+   },
+   "natoms": 17,
+   "t_end_fs": 1000.0,
+   "stop_reason": "tmax",
+   "first_event_fs": {
+    "S-Cbeta formed (enolate adduct)": 431.5
+   },
+   "final_state": {
+    "S-Cbeta formed (enolate adduct)": true,
+    "S-C(carbonyl) formed (1,2-addition)": false,
+    "proton abstraction by S": false
+   },
+   "final_distances": {
+    "S_Cb": 1.822,
+    "S_C1": 3.65,
+    "Ca_Cb": 1.461,
+    "C1_Od": 1.273,
+    "S_H_min": 2.323
+   },
+   "final_wiberg": {
+    "S-Cb": 0.92,
+    "Ca-Cb": 1.08,
+    "C1=O": 1.377
+   },
+   "closest_approach_A": 1.743,
+   "wall_s": 6.24,
+   "steps": 2001,
+   "ms_per_step": 3.12,
+   "scc_failures": 0,
+   "scc_hard_failures": 0,
+   "traj": "/private/tmp/claude-501/-Users-paulcrichton-Chirally-Chirally/08ec063a-dd82-4397-b2ab-5bed27f8cccf/scratchpad/m4react/traj/all/thia_michael_steered_alpb_water_seed22.xyz",
+   "threads": "1",
+   "steer_r_start": [
+    3.5
+   ],
+   "epot_max_rel_kcal": 3.97,
+   "epot_max_rel_smoothed_kcal": 2.32,
+   "t_at_epot_max_fs": 20.0,
+   "dist_at_epot_max": {
+    "S_Cb": 3.491
+   },
+   "epot_end_of_pull_rel_kcal": -13.36,
+   "epot_final_rel_kcal": -14.25
+  },
+  {
+   "name": "thia_michael_steered_alpb_water",
+   "kind": "michael",
+   "seed": 23,
+   "E_coll_kcal": 0.0,
+   "v_rel_A_per_fs": 0.0,
+   "charge": -1,
+   "uhf": 0,
+   "solvation": [
+    "alpb",
+    "water"
+   ],
+   "etemp_K": 300.0,
+   "q_fragB_start": -1.0,
+   "q_fragB_min_max": [
+    -1.0,
+    -0.166
+   ],
+   "steer": {
+    "pairs": [
+     [
+      "S",
+      "Cb"
+     ]
+    ],
+    "r_end": 1.85,
+    "t_pull": 500.0,
+    "k": 7.0
+   },
+   "natoms": 17,
+   "t_end_fs": 1000.0,
+   "stop_reason": "tmax",
+   "first_event_fs": {
+    "S-Cbeta formed (enolate adduct)": 428.5
+   },
+   "final_state": {
+    "S-Cbeta formed (enolate adduct)": false,
+    "S-C(carbonyl) formed (1,2-addition)": false,
+    "proton abstraction by S": false
+   },
+   "final_distances": {
+    "S_Cb": 2.026,
+    "S_C1": 3.826,
+    "Ca_Cb": 1.435,
+    "C1_Od": 1.238,
+    "S_H_min": 2.379
+   },
+   "final_wiberg": {
+    "S-Cb": 0.742,
+    "Ca-Cb": 1.226,
+    "C1=O": 1.488
+   },
+   "closest_approach_A": 1.795,
+   "wall_s": 5.82,
+   "steps": 2001,
+   "ms_per_step": 2.909,
+   "scc_failures": 0,
+   "scc_hard_failures": 0,
+   "traj": "/private/tmp/claude-501/-Users-paulcrichton-Chirally-Chirally/08ec063a-dd82-4397-b2ab-5bed27f8cccf/scratchpad/m4react/traj/all/thia_michael_steered_alpb_water_seed23.xyz",
+   "threads": "1",
+   "steer_r_start": [
+    3.5
+   ],
+   "epot_max_rel_kcal": 4.07,
+   "epot_max_rel_smoothed_kcal": 2.18,
+   "t_at_epot_max_fs": 30.0,
+   "dist_at_epot_max": {
+    "S_Cb": 3.459
+   },
+   "epot_end_of_pull_rel_kcal": -13.18,
+   "epot_final_rel_kcal": -8.12
+  }
+ ]
+}

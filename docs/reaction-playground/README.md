@@ -7,6 +7,7 @@ Published version of the plan, with a replay of six benchmark collisions: https:
 ## Where things stand
 
 - **Done:** research, three benchmark campaigns (xTB, ML potentials, in-browser engines), a reviewed decision document (`decision.md`, version 2) and the replay page (`page/`).
+- **Measured on the M4 (5 Dec 2026):** speed benchmark, 20-seed collision ensembles and ORCA DFT barriers. See `m4/RESULTS.md`. The M4 is 2.3–3.4× the cloud machine (16 atoms ≈ 385 fs/s). Collision outcomes are chaotic, so report them as ensembles. GFN2-xTB barriers are 10–16 kcal/mol too low against ωB97M-V. Implicit water fails for OH⁻ even at DFT level.
 - **Not started:** no Playground code exists in `src/` yet.
 - **Branch:** `claude/cool-noether-4yb04b`. All earlier Chirally work (the arrow-pushing simulator and its review fixes) is committed on it.
 

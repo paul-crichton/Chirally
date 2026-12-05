@@ -1,0 +1,4 @@
+! wB97M-V def2-TZVP def2/J RIJCOSX TightSCF UKS
+%pal nprocs 8 end
+%maxcore 2500
+* xyzfile 0 2 P.xyz
