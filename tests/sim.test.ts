@@ -94,6 +94,34 @@ describe('simulation core', () => {
     }
   });
 
+  it('rebind moves a run to a new engine and carries on from the same state', async () => {
+    const { s } = sim(twoDimers(4), [0, 0, 1, 1], { thermostat: 'off' });
+    await s.init();
+    s.launch([0, 1], [2, 3], 5);
+    for (let k = 0; k < 200; k++) await s.stepMD();
+    const x = Float64Array.from(s.x), v = Float64Array.from(s.v), t = s.time, e = s.potential + s.kinetic();
+    const fresh = new MorseEngine();
+    await s.rebind(fresh);
+    expect(Array.from(s.x)).toEqual(Array.from(x));
+    expect(Array.from(s.v)).toEqual(Array.from(v));
+    expect(s.time).toBe(t);
+    for (let k = 0; k < 200; k++) await s.stepMD();
+    expect(fresh.calls).toBeGreaterThan(200);
+    expect(Math.abs(s.potential + s.kinetic() - e)).toBeLessThan(0.5);
+  });
+
+  it('gives up with a clear error after 20 SCF failures in a row instead of looping', async () => {
+    const eng = new MorseEngine();
+    for (let c = 2; c < 100; c++) eng.failAt.add(c);
+    const { s } = sim(twoDimers(4), [0, 0, 1, 1], { thermostat: 'off' }, eng);
+    await s.init();
+    let err: unknown = null;
+    try { for (let k = 0; k < 100; k++) await s.stepMD(); } catch (e) { err = e; }
+    expect(err).toBeInstanceOf(EngineError);
+    expect((err as EngineError).code).toBe('scf_failed');
+    expect(s.scfFailures).toBe(20);
+  });
+
   it('staged thermostat stays off until contact, then holds the target temperature', async () => {
     const x: number[] = [];
     for (let k = 0; k < 4; k++) x.push(0, 1.5 * k, 0); // chain fragment A

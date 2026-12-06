@@ -2,23 +2,30 @@
 // relax each molecule alone, place the reactive atoms facing, then thermalise, launch and (optionally) push.
 import { Engine, Solvent } from './engine';
 import { Simulation } from './core';
-import { PlaygroundSystem, fragmentSpec } from './scene';
+import { PlaygroundSystem, fragmentSpec, groupAtoms, hostFragments } from './scene';
 
-/** Electronic temperature for a molecule or system: 1000 K for gas-phase anions (poor SCF at 300 K), else 300 K. */
-export function defaultEtemp(solvent: Solvent, charge: number): number {
-  return solvent === null && charge < 0 ? 1000 : 300;
+/**
+ * Electronic temperature (K), fixed for a whole run. 1000 K where the SCF fails at 300 K: gas-phase anions,
+ * and low-spin couplings of three or more unpaired electrons (e.g. CH₃• + O₂ as a doublet).
+ */
+export function defaultEtemp(solvent: Solvent, charge: number, uhf = 0, unpaired = 0): number {
+  if (solvent === null && charge < 0) return 1000;
+  if (unpaired >= 3 && uhf < unpaired) return 1000;
+  return 300;
 }
 
 /**
- * Relaxes each molecule on its own with GFN2-xTB (own charge and spin, given medium), keeping each centre of
- * mass in place. Without this, strain left from the UFF starting geometry turns into hundreds of kelvin of heat
+ * Relaxes each molecule on its own (with any explicit waters attached to it) with GFN2-xTB, using its own
+ * charge and spin and the given medium, and keeps each centre of mass in place. Without this, strain left from the UFF starting geometry turns into hundreds of kelvin of heat
  * in the first femtoseconds.
  */
 export async function relaxFragments(eng: Engine, sys: PlaygroundSystem, solvent: Solvent, maxSteps = 500): Promise<void> {
-  for (let f = 0; f < sys.fragments.length; f++) {
-    const idx = sys.fragments[f];
+  // each molecule with its explicit waters relaxes as one cluster
+  for (const f of hostFragments(sys)) {
+    const idx = groupAtoms(sys, f);
     if (idx.length < 2) continue;
-    const fs = fragmentSpec(sys, f);
+    const members = sys.fragments.map((_, k) => k).filter((k) => k === f || sys.hostOf[k] === f);
+    const fs = members.map((k) => fragmentSpec(sys, k)).reduce((a, b) => ({ charge: a.charge + b.charge, uhf: a.uhf + b.uhf }));
     const x = new Float64Array(3 * idx.length);
     idx.forEach((i, k) => { for (let d = 0; d < 3; d++) x[3 * k + d] = sys.x[3 * i + d]; });
     const sub = new Simulation(eng, {
@@ -50,7 +57,8 @@ export interface CollideOptions {
 export function startCollision(sim: Simulation, sys: PlaygroundSystem, o: CollideOptions): number {
   sim.thermalize(o.temperature);
   let used = 0;
-  const A = sys.fragments[0], B = sys.fragments.slice(1).flat();
+  const [first, ...rest] = hostFragments(sys);
+  const A = groupAtoms(sys, first), B = rest.flatMap((f) => groupAtoms(sys, f));
   if (B.length && o.energy > 0) {
     sim.launch(A, B, o.energy, { impact: o.impact || undefined, aim: o.target ?? undefined });
     used = o.energy;

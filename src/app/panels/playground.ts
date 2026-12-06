@@ -7,17 +7,35 @@ import { embed3D } from '../../chem/3d/index';
 import { RemoteEngine, EngineError, defaultEngineUrl, Solvent } from '../../sim/engine';
 import { Simulation, KB } from '../../sim/core';
 import { BondPerceiver, Perception } from '../../sim/bonds';
-import { PlaygroundSystem, systemFromMol, spinChoices, placeFacing } from '../../sim/scene';
+import { PlaygroundSystem, systemFromMol, spinChoices, placeFacing, solvate, cloneSystem, groupOf } from '../../sim/scene';
 import { relaxFragments, startCollision, defaultEtemp } from '../../sim/run';
 import { PRESETS, Preset, buildPreset } from '../../sim/presets';
 import { PlaygroundView } from '../../sim/view';
 
 const ENGINE_COMMAND = 'uv run --python 3.12 --with tblite==0.8.0 --with numpy --with websockets==15.0.1 engine/chirally_engine.py';
 const MAX_SIM_FS = 5000;
+const ENGINE_URL_KEY = 'chirally.playground.engineUrl';
+const ENGINE_TOKEN_KEY = 'chirally.playground.engineToken';
+
+/** Saved engine address (e.g. wss://server.local/engine), or '' for this page's own /engine. */
+function savedEngineUrl(): string {
+  try { return localStorage.getItem(ENGINE_URL_KEY) ?? ''; } catch { return ''; }
+}
+/** Token the saved engine expects (CHIRALLY_ENGINE_TOKEN on the server), or ''. */
+function savedEngineToken(): string {
+  try { return localStorage.getItem(ENGINE_TOKEN_KEY) ?? ''; } catch { return ''; }
+}
+function saveEngine(url: string, token: string): void {
+  try {
+    if (url) localStorage.setItem(ENGINE_URL_KEY, url); else localStorage.removeItem(ENGINE_URL_KEY);
+    if (url && token) localStorage.setItem(ENGINE_TOKEN_KEY, token); else localStorage.removeItem(ENGINE_TOKEN_KEY);
+  } catch { /* storage blocked: the setting lasts until reload */ }
+}
 const STEP_BUDGET_MS = 14;
 
 type Mode = 'idle' | 'relax' | 'collide';
-type Scene = { sys: PlaygroundSystem; preset: Preset | null; target: [number, number] | null; relaxedFor?: string; startX?: Float64Array };
+/** `base` is the system as drawn or built; `sys` is base plus any explicit waters, and is what runs. */
+type Scene = { base: PlaygroundSystem; sys: PlaygroundSystem; preset: Preset | null; target: [number, number] | null; relaxedFor?: string; startX?: Float64Array };
 
 export class PlaygroundPanel {
   el: HTMLElement;
@@ -33,6 +51,7 @@ export class PlaygroundPanel {
   private presetSel: HTMLSelectElement;
   private mediumSel: HTMLSelectElement;
   private spinSel: HTMLSelectElement;
+  private watersSel: HTMLSelectElement;
   private tempIn: HTMLInputElement;
   private energyIn: HTMLInputElement;
   private energyOut: HTMLElement;
@@ -51,6 +70,8 @@ export class PlaygroundPanel {
   private e0 = 0;
   private rate = 0;
   private relaxConverged = false;
+  /** The engine connection closed under the current run; Resume moves the run to a new connection. */
+  private engineLost = false;
 
   constructor(private app: App) {
     this.canvas = h('canvas', { class: 'pg-canvas', 'aria-label': 'Reaction Playground — drag empty space to rotate, drag an atom to pull it, scroll to zoom' }) as HTMLCanvasElement;
@@ -66,6 +87,9 @@ export class PlaygroundPanel {
     this.mediumSel = h('select', { class: 'input input-small', 'aria-label': 'Medium' },
       h('option', { value: 'gas' }, 'Gas phase'), h('option', { value: 'water' }, 'Implicit water (ALPB)')) as HTMLSelectElement;
     this.spinSel = h('select', { class: 'input input-small', 'aria-label': 'Spin state' }) as HTMLSelectElement;
+    this.watersSel = h('select', { class: 'input input-small', 'aria-label': 'Explicit waters', title: 'Water molecules hydrogen-bonded to the anion (or the first reactive atom). Implicit water cannot strip an ion\'s first solvation shell; these can.' },
+      ...[0, 3, 6].map((k) => h('option', { value: String(k) }, k ? `${k} waters` : 'None'))) as HTMLSelectElement;
+    this.watersSel.addEventListener('change', () => this.scene && this.setScene(this.solvate({ ...this.scene, relaxedFor: undefined, startX: undefined })));
     this.tempIn = h('input', { class: 'input input-small pg-num', type: 'number', min: '50', max: '2000', step: '50', value: '300', 'aria-label': 'Temperature (K)' }) as HTMLInputElement;
     this.energyIn = h('input', { type: 'range', min: '0', max: '60', step: '0.5', value: '1', 'aria-label': 'Collision energy (kcal/mol)' }) as HTMLInputElement;
     this.energyOut = h('span', { class: 'pg-val small' });
@@ -107,6 +131,7 @@ export class PlaygroundPanel {
           h('label', { class: 'pg-field' }, h('span', null, 'Impact parameter'), this.impactIn, this.impactOut),
           h('label', { class: 'pg-field' }, h('span', null, 'Medium'), this.mediumSel),
           h('label', { class: 'pg-field' }, h('span', null, 'Spin'), this.spinSel),
+          h('label', { class: 'pg-field' }, h('span', null, 'Explicit waters'), this.watersSel),
           h('label', { class: 'pg-field' }, h('span', null, 'Temperature (K)'), this.tempIn),
           h('label', { class: 'check pg-field' }, this.pushCb, 'Push reactive atoms together'),
         ),
@@ -145,24 +170,62 @@ export class PlaygroundPanel {
     if (this.engine) return Promise.resolve(this.engine);
     if (this.connecting) return this.connecting;
     this.engineEl.textContent = 'Engine: connecting…';
-    this.connecting = RemoteEngine.connect(defaultEngineUrl()).then(
-      (eng) => {
+    const custom = savedEngineUrl(), local = defaultEngineUrl();
+    const tryUrls = async (): Promise<{ eng: RemoteEngine; url: string; fellBack: boolean; why?: string }> => {
+      let why: string | undefined;
+      if (custom && custom !== local) {
+        try { return { eng: await RemoteEngine.connect(custom, savedEngineToken() || undefined), url: custom, fellBack: false }; } catch (e) { why = e instanceof Error ? e.message : String(e); }
+      }
+      return { eng: await RemoteEngine.connect(local), url: local, fellBack: !!why, why };
+    };
+    this.connecting = tryUrls().then(
+      ({ eng, url, fellBack, why }) => {
         this.engine = eng;
-        this.engineEl.replaceChildren(h('span', { class: 'pg-dot pg-ok' }), eng.label);
+        const where = url === local ? '' : ` at ${new URL(url).host}`;
+        this.engineEl.replaceChildren(h('span', { class: 'pg-dot pg-ok' }), eng.label + where, this.addressButton());
+        if (fellBack) toast(`Saved engine unavailable (${why}); using the local engine`, 'info', 5000);
         return eng;
       },
-      () => {
+      (e) => {
+        const busy = e instanceof EngineError && e.code === 'busy';
         const cmd = h('code', { class: 'pg-cmd' }, ENGINE_COMMAND);
         this.engineEl.replaceChildren(
           h('span', { class: 'pg-dot pg-off' }),
-          'No local engine found. Start it in a terminal in the Chirally folder, then press Retry:', cmd,
-          h('button', { class: 'btn btn-small', onclick: () => navigator.clipboard?.writeText(ENGINE_COMMAND).then(() => toast('Command copied'), () => undefined) }, 'Copy'),
+          busy ? `The engine is busy: ${e.message}` : custom ? `No engine answered at ${custom} or locally. Start the local engine in a terminal in the Chirally folder, then press Retry:` : 'No local engine found. Start it in a terminal in the Chirally folder, then press Retry:',
+          ...(busy ? [] : [cmd, h('button', { class: 'btn btn-small', onclick: () => navigator.clipboard?.writeText(ENGINE_COMMAND).then(() => toast('Command copied'), () => undefined) }, 'Copy')]),
           h('button', { class: 'btn btn-small', onclick: () => void this.connect() }, 'Retry'),
+          this.addressButton(),
         );
         return null;
       },
     ).finally(() => { this.connecting = null; });
     return this.connecting;
+  }
+
+  /** "Address…" button: edit the saved engine address (blank = this page's own /engine). */
+  private addressButton(): HTMLElement {
+    return h('button', {
+      class: 'btn btn-small', title: 'Engine address, e.g. wss://server.local/engine (blank = this computer)',
+      onclick: () => {
+        const input = h('input', { class: 'input input-small', type: 'url', placeholder: defaultEngineUrl(), value: savedEngineUrl(), 'aria-label': 'Engine address' }) as HTMLInputElement;
+        const tokenIn = h('input', { class: 'input input-small', type: 'password', placeholder: 'Token (if the server needs one)', value: savedEngineToken(), 'aria-label': 'Engine token', autocomplete: 'off' }) as HTMLInputElement;
+        const apply = (url: string, token: string) => {
+          url = url.trim();
+          if (url && !/^wss?:\/\/[^\s]+$/.test(url)) { toast('Use a ws:// or wss:// address', 'error'); return; }
+          saveEngine(url, token.trim());
+          this.engine?.close();
+          this.engine = null;
+          if (this.sim) this.engineLost = true;
+          this.stop();
+          void this.connect();
+        };
+        for (const el of [input, tokenIn]) el.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') apply(input.value, tokenIn.value); });
+        this.engineEl.replaceChildren(input, tokenIn,
+          h('button', { class: 'btn btn-small', onclick: () => apply(input.value, tokenIn.value) }, 'Save'),
+          h('button', { class: 'btn btn-small', onclick: () => apply('', '') }, 'This computer'));
+        input.focus();
+      },
+    }, 'Address…');
   }
 
   // ── scenes
@@ -176,6 +239,7 @@ export class PlaygroundPanel {
     const sys = scene.sys;
     this.perceiver = new BondPerceiver(sys.symbols.length, sys.covRadius);
     this.spinSel.replaceChildren(...spinChoices(sys).map(([u, label]) => h('option', { value: String(u) }, label)));
+    this.spinSel.value = String(sys.defaultUhf);
     const p = scene.preset;
     if (p) {
       this.mediumSel.value = p.solvent ?? 'gas';
@@ -200,7 +264,27 @@ export class PlaygroundPanel {
   private loadPreset(id: string): void {
     const p = PRESETS.find((q) => q.id === id)!;
     const sys = buildPreset(p);
-    this.setScene({ sys, preset: p, target: sys.target });
+    this.watersSel.value = String(p.waters ?? 0);
+    this.setScene(this.solvate({ base: cloneSystem(sys), sys, preset: p, target: sys.target }));
+  }
+
+  /** Rebuilds scene.sys from scene.base with the chosen number of explicit waters. */
+  private solvate(scene: Scene): Scene {
+    const n = Number(this.watersSel.value) || 0;
+    const sys = cloneSystem(scene.base);
+    if (!n) return { ...scene, sys };
+    const solvated = solvate(sys, n, scene.target);
+    if (!solvated) {
+      toast('Explicit waters go on a negatively charged atom; this drawing has none', 'error', 4000);
+      this.watersSel.value = '0';
+      return { ...scene, sys };
+    }
+    if (solvated.symbols.length > (this.engine?.maxAtoms ?? 200)) {
+      toast(`That makes ${solvated.symbols.length} atoms; the engine accepts up to ${this.engine?.maxAtoms ?? 200}.`, 'error', 4000);
+      this.watersSel.value = '0';
+      return { ...scene, sys };
+    }
+    return { ...scene, sys: solvated };
   }
 
   private loadDrawing(): void {
@@ -211,7 +295,7 @@ export class PlaygroundPanel {
       const sys = systemFromMol(m3);
       if (sys.symbols.length > (this.engine?.maxAtoms ?? 200)) throw new Error(`That is ${sys.symbols.length} atoms; the engine accepts up to ${this.engine?.maxAtoms ?? 200}.`);
       this.presetSel.value = '';
-      this.setScene({ sys, preset: null, target: null });
+      this.setScene(this.solvate({ base: cloneSystem(sys), sys, preset: null, target: null }));
     } catch (e) {
       toast(e instanceof Error ? e.message : String(e), 'error', 5000);
     }
@@ -222,7 +306,9 @@ export class PlaygroundPanel {
   private etemp(): number {
     const p = this.scene?.preset;
     if (p && (this.mediumSel.value === 'water') === (p.solvent === 'water')) return p.etemp;
-    return defaultEtemp(this.mediumSel.value === 'water' ? 'water' : null, this.scene?.sys.charge ?? 0);
+    const sys = this.scene?.sys;
+    return defaultEtemp(this.mediumSel.value === 'water' ? 'water' : null, sys?.charge ?? 0, Number(this.spinSel.value) || 0,
+      sys ? sys.fragmentUnpaired.reduce((a, b) => a + b, 0) : 0);
   }
 
   /**
@@ -261,10 +347,11 @@ export class PlaygroundPanel {
     }
     const x = keepPositions && this.sim ? Float64Array.from(this.sim.x) : sys.x;
     const temperature = Math.min(2000, Math.max(50, Number(this.tempIn.value) || 300));
+    this.engineLost = false;
     this.sim = new Simulation(eng, {
       numbers: sys.numbers, charge: sys.charge, uhf: Number(this.spinSel.value) || 0,
       solvent: (this.mediumSel.value === 'water' ? 'water' : null) as Solvent, etemp: this.etemp(), method: 'GFN2-xTB',
-    }, x, sys.mass, sys.covRadius, sys.fragmentOf, { temperature, thermostat: 'staged', seed: (Math.random() * 1e9) | 0 });
+    }, x, sys.mass, sys.covRadius, groupOf(sys), { temperature, thermostat: 'staged', seed: (Math.random() * 1e9) | 0 });
     this.perceiver = new BondPerceiver(sys.symbols.length, sys.covRadius);
     if (this.view) this.view.opts.radicals = this.sim.spec.uhf > 0;
     try {
@@ -298,6 +385,23 @@ export class PlaygroundPanel {
   private toggleRun(): void {
     if (this.running) { this.stop(); return; }
     if (!this.sim) { void this.start('collide'); return; }
+    if (this.engineLost) { void this.resumeOnNewEngine(); return; }
+    this.running = true;
+    this.runBtn.textContent = 'Pause';
+    void this.loop();
+  }
+
+  /** Continues the current run on a fresh engine connection, keeping positions, velocities and time. */
+  private async resumeOnNewEngine(): Promise<void> {
+    const eng = await this.connect();
+    if (!eng || !this.sim) { toast('Start the engine first (see above)', 'error'); return; }
+    try {
+      await this.sim.rebind(eng);
+    } catch (e) {
+      toast(e instanceof EngineError ? `Engine: ${e.message}` : String(e), 'error', 5000);
+      return;
+    }
+    this.engineLost = false;
     this.running = true;
     this.runBtn.textContent = 'Pause';
     void this.loop();
@@ -342,8 +446,12 @@ export class PlaygroundPanel {
         }
       } catch (e) {
         this.stop();
-        toast(e instanceof EngineError ? `Engine: ${e.message}` : String(e), 'error', 5000);
-        if (e instanceof EngineError && e.code === 'closed') { this.engine = null; void this.connect(); }
+        if (e instanceof EngineError && e.code === 'closed') {
+          this.engine = null;
+          this.engineLost = true;
+          toast('The engine stopped. Your scene is kept: restart the engine and press Resume to carry on.', 'error', 7000);
+          void this.connect();
+        } else toast(e instanceof EngineError ? `Engine: ${e.message}` : String(e), 'error', 5000);
         break;
       }
       const now = performance.now();
@@ -375,7 +483,8 @@ export class PlaygroundPanel {
   private updateStrip(): void {
     const sim = this.sim, sys = this.scene?.sys;
     if (!sys) return;
-    const medium = this.mediumSel.value === 'water' ? 'Implicit water (ALPB)' : 'Gas phase';
+    const nw = sys.hostOf.filter((h) => h >= 0).length;
+    const medium = (this.mediumSel.value === 'water' ? 'Implicit water (ALPB)' : 'Gas phase') + (nw ? ` + ${nw} explicit waters` : '');
     const spin = this.spinSel.selectedOptions[0]?.textContent ?? '';
     const chip = (text: string, cls = '') => h('span', { class: 'chip ' + cls }, text);
     const chips: HTMLElement[] = [

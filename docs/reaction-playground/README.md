@@ -38,6 +38,24 @@ Published version of the plan, with a replay of six benchmark collisions: https:
   - **Safari:** checked with Playwright's WebKit 26 build. All presets run with no page errors. Headless frame rate: methyl radicals about 160 fs/s, thiolate in water about 50 fs/s. Not yet checked in a real Safari window.
   - Shared run setup in `src/sim/run.ts`, used by both the panel and the acceptance runner.
   - Arrow-driven steering and product mapping are Phase 4.
+- **Phase 3, Mac-side work done (6 Dec 2026); the i5 itself is not set up yet:**
+  - **Spin from structure:** unpaired electrons now come from valence, not only from electron-count parity. So `[CH3]` is a doublet, `O=O` or `[O][O]` is a triplet, and the spin menu lists every coupling (CH₃• + O₂: doublet or quartet). A lone radical species starts in its ground state; two or more radicals start low-spin, so they can pair up.
+  - **New presets:**
+    - CH₃• + O₂: doublet 5/5 (CH₃OO•, through either oxygen), quartet 0/5. The doublet needs a 1000 K electronic temperature: at 300 K its SCF fails at long range. This is now the default for low-spin couplings of three or more unpaired electrons.
+    - OH⁻ (3 explicit waters) + methyl acetate: 0/5, against 5/5 with implicit water alone.
+  - **Explicit waters:** `withWaters`/`solvate` in `scene.ts`, and an "Explicit waters" control (none, 3 or 6). Waters are hydrogen-bonded to the anion (or the first reactive atom) at O···X 2.75 Å, with one O–H pointing at it, at least 75° from the attack direction. They are pre-relaxed together with their host as one cluster, launched with it, and count as part of it for contact detection. The strip shows "+ n explicit waters".
+  - **NVE check:** OH⁻ + CH₃Cl in ALPB water for 2 ps drifted 1 meV (limit 50 meV), with no SCF failures.
+  - **SCF give-up:** after 20 SCF failures in a row a run stops with a clear message, instead of retrying the same geometry forever.
+  - **Engine capacity:** compute slots (`CHIRALLY_ENGINE_SLOTS`; extra requests queue), Linux core pinning (`CHIRALLY_ENGINE_CPUS`), a session cap (`CHIRALLY_ENGINE_MAX_SESSIONS`, refused as "busy"), `CHIRALLY_ENGINE_HOST`, and `GET /health`. 18 engine checks.
+  - **Concurrency:** `engine/bench_concurrency.py`. On the M4, four 17-atom sessions run at most 22% slower than one alone (limit 25%), unpinned.
+  - **Engine address:** the React tab has **Address…** (a ws/wss address plus a token, saved in this browser). If the saved engine does not answer, the tab falls back to this computer's engine. If the engine stops mid-run, the scene is kept and **Resume** continues on a new connection with the same positions, velocities and time (`Simulation.rebind`). Checked by killing and restarting the engine in the browser: the run continued from 2356 to 4805 fs.
+  - **i5 deployment kit:** `engine/deploy/`, with a conda-forge environment (tblite-python 0.8.0), a hardened systemd unit, an env template, a Caddyfile (TLS, LAN-only, `/engine` plus the static app) and step-by-step notes. **Not yet run on the i5.**
+  - **Still to do in Phase 3, on the i5:**
+    - install it;
+    - check P-core numbering with `lscpu --extended`;
+    - run `engine/test_engine.py` and `engine/bench_concurrency.py wss://<host>/engine --token … --origin https://<host>`;
+    - trust Caddy's root certificate on the Mac;
+    - try the address fallback in Safari.
 - **Branch:** `claude/cool-noether-4yb04b`. All earlier Chirally work (the arrow-pushing simulator and its review fixes) is committed on it.
 
 ## Decisions the user has made

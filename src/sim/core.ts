@@ -90,6 +90,9 @@ export class Simulation {
   peakBias = 0;
   thermostatActive: boolean;
   scfFailures = 0;
+  /** SCF failures in a row; after `maxScfFailuresInARow` the step throws instead of retrying forever. */
+  private scfFailRun = 0;
+  maxScfFailuresInARow = 20;
   /** Contact distance test: pair (i, j) on different fragments counts as in contact below this factor × (rᵢ + rⱼ). */
   contactFactor = 1.5;
   private covRadius: Float64Array;
@@ -138,6 +141,15 @@ export class Simulation {
     this.potential = this.result.energy;
     this.biasForces(this.x, this.fBias);
     return this.result;
+  }
+
+  /**
+   * Moves the run to another engine connection (after the engine restarted, or a fallback engine) and keeps
+   * positions, velocities, time, restraints and work. The new engine starts without the old wavefunction.
+   */
+  async rebind(engine: Engine): Promise<void> {
+    this.engine = engine;
+    await this.init();
   }
 
   // ── geometry helpers
@@ -359,8 +371,12 @@ export class Simulation {
       this.x.set(x0);
       for (let k = 0; k < n3; k++) this.v[k] = 0.5 * v0[k];
       this.scfFailures++;
+      if (++this.scfFailRun >= this.maxScfFailuresInARow) {
+        throw new EngineError('scf_failed', `the SCF failed ${this.scfFailRun} times in a row; try another spin state, medium or electronic temperature`);
+      }
       return this.info(true, false, 0);
     }
+    this.scfFailRun = 0;
     this.time += dt;
     this.steps++;
     const bias = this.biasForces(this.x, this.fBias);
@@ -455,8 +471,12 @@ export class Simulation {
       V.fill(0);
       this.fireDt *= 0.5;
       this.scfFailures++;
+      if (++this.scfFailRun >= this.maxScfFailuresInARow) {
+        throw new EngineError('scf_failed', `the SCF failed ${this.scfFailRun} times in a row; try another spin state, medium or electronic temperature`);
+      }
       return { ...this.info(true, false, 0), maxForce: NaN };
     }
+    this.scfFailRun = 0;
     this.steps++;
     const bias = this.biasForces(this.x, this.fBias);
     for (let k = 0; k < n3; k++) this.work += 0.5 * (fOld[k] + this.fBias[k]) * (this.x[k] - x0[k]);

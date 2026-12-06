@@ -46,3 +46,17 @@ test('Use drawing builds a scene from the canvas molecules', async ({ page }) =>
   await expect(page.locator('.panel-playground .pg-note')).toContainText('Your drawing');
   await expect(page.locator('.panel-playground .pg-strip')).toContainText('Charge 0');
 });
+
+test('a saved engine address that does not answer falls back to this computer', async ({ page }) => {
+  await page.evaluate(() => localStorage.setItem('chirally.playground.engineUrl', 'ws://127.0.0.1:9/engine'));
+  await page.click('button.tab[title="React"]');
+  const engine = page.locator('.panel-playground .pg-engine');
+  await expect(engine.locator('.pg-dot.pg-ok, .pg-dot.pg-off')).toBeVisible({ timeout: 10000 });
+  if (await engine.locator('.pg-dot.pg-off').count()) await expect(engine).toContainText('ws://127.0.0.1:9/engine');
+  else await expect(engine).not.toContainText('127.0.0.1:9');
+  // the address editor round-trips and "This computer" clears the saved address
+  await engine.locator('button:has-text("Address")').click();
+  await expect(page.locator('input[aria-label="Engine address"]')).toHaveValue('ws://127.0.0.1:9/engine');
+  await page.locator('.panel-playground button:has-text("This computer")').click();
+  expect(await page.evaluate(() => localStorage.getItem('chirally.playground.engineUrl'))).toBeNull();
+});

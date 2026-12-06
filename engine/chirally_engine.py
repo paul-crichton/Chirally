@@ -24,11 +24,19 @@ Protocol (JSON text messages; units: Å, kcal/mol, kcal/mol/Å):
       "charges": [...], "scf": {"retried": false}, "ms": 1.3}
   <- {"op": "error", "id": 2, "code": "scf_failed" | "bad_request" | ..., "message": "..."}
 
+Capacity (environment variables):
+  CHIRALLY_ENGINE_SLOTS         computations run at once (default: min(4, CPU count)); others queue
+  CHIRALLY_ENGINE_CPUS          Linux only: comma-separated cores, one per slot (e.g. 0,2,4,6 for P-cores)
+  CHIRALLY_ENGINE_MAX_SESSIONS  open sessions allowed (default 8); more are refused with code "busy"
+  CHIRALLY_ENGINE_HOST          bind address (default 127.0.0.1; keep it behind a reverse proxy)
+
 The electronic temperature is fixed for the whole session: switching it step by step changes the
 potential-energy surface and injects heat (see docs/reaction-playground/decision.md, section 2b).
 """
 import asyncio
+import concurrent.futures
 import json
+import queue
 import os
 import sys
 import time
@@ -45,6 +53,9 @@ MAX_ATOMS = int(os.environ.get("CHIRALLY_ENGINE_MAX_ATOMS", 200))
 MAX_MESSAGE = 1 << 20
 IDLE_TIMEOUT = 15 * 60
 BOND_ORDER_MIN = 0.1
+SLOTS = max(1, int(os.environ.get("CHIRALLY_ENGINE_SLOTS", min(4, os.cpu_count() or 1))))
+MAX_SESSIONS = max(1, int(os.environ.get("CHIRALLY_ENGINE_MAX_SESSIONS", 8)))
+CPUS = [int(c) for c in os.environ.get("CHIRALLY_ENGINE_CPUS", "").split(",") if c.strip()]
 DEFAULT_ORIGINS = ["http://localhost:5173", "http://127.0.0.1:5173", "http://localhost:4173", "http://127.0.0.1:4173"]
 
 
@@ -141,7 +152,43 @@ class Session:
         }
 
 
+_free_cpus = queue.SimpleQueue()
+for _c in CPUS:
+    _free_cpus.put(_c)
+
+
+def _pin_worker():
+    """Pins each compute thread to its own core (Linux), so concurrent sessions do not share one."""
+    if CPUS and hasattr(os, "sched_setaffinity"):
+        try:
+            os.sched_setaffinity(0, {_free_cpus.get_nowait()})
+        except (queue.Empty, OSError):
+            pass
+
+
+EXECUTOR = concurrent.futures.ThreadPoolExecutor(max_workers=SLOTS, initializer=_pin_worker, thread_name_prefix="xtb")
+SESSIONS = set()
+
+
+async def run_compute(session, x):
+    """Runs one computation on a compute slot; when all slots are busy the request waits its turn."""
+    return await asyncio.get_running_loop().run_in_executor(EXECUTOR, session.compute, x)
+
+
 async def handle(ws):
+    if len(SESSIONS) >= MAX_SESSIONS:
+        await ws.send(json.dumps({"op": "error", "code": "busy",
+                                  "message": f"the engine already has {len(SESSIONS)} sessions open; try again shortly"}))
+        await ws.close(code=1013, reason="busy")
+        return
+    SESSIONS.add(ws)
+    try:
+        await _handle(ws)
+    finally:
+        SESSIONS.discard(ws)
+
+
+async def _handle(ws):
     token = os.environ.get("CHIRALLY_ENGINE_TOKEN")
     greeted = token is None
     session = None
@@ -169,18 +216,19 @@ async def handle(ws):
                 from importlib.metadata import version as pkg_version
                 await ws.send(json.dumps({"op": "hello", "engine": "tblite", "engineVersion": pkg_version("tblite"),
                                           "version": VERSION, "methods": list(METHODS), "solvents": ["water"],
-                                          "maxAtoms": MAX_ATOMS}))
+                                          "maxAtoms": MAX_ATOMS, "slots": SLOTS,
+                                          "sessions": len(SESSIONS), "maxSessions": MAX_SESSIONS}))
                 continue
             if not greeted:
                 raise RequestError("unauthorised", "send hello with the token first")
             if op == "setup":
                 session = Session(msg)
-                out = await asyncio.to_thread(session.compute, _positions(msg.get("positions"), session.n))
+                out = await run_compute(session, _positions(msg.get("positions"), session.n))
             elif op == "compute":
                 if session is None:
                     raise RequestError("no_session", "send setup first")
                 x = _positions(msg.get("positions"), session.n)
-                out = await asyncio.to_thread(session.compute, x)
+                out = await run_compute(session, x)
             else:
                 raise RequestError("bad_request", f"unknown op {op!r}")
             out.update(op="result", id=rid)
@@ -191,17 +239,30 @@ async def handle(ws):
             await ws.send(json.dumps({"op": "error", "id": rid, "code": "bad_request", "message": "invalid JSON"}))
 
 
+def health(connection, request):
+    """Plain-HTTP GET .../health answers 200 with the load, for systemd, Caddy and uptime checks."""
+    if request.path.split("?")[0].rstrip("/").endswith("/health"):
+        body = json.dumps({"ok": True, "version": VERSION, "sessions": len(SESSIONS), "maxSessions": MAX_SESSIONS,
+                           "slots": SLOTS}) + "\n"
+        resp = connection.respond(200, body)
+        resp.headers["Content-Type"] = "application/json"
+        return resp
+    return None
+
+
 async def main():
     from websockets.asyncio.server import serve
 
     os.environ.setdefault("OMP_NUM_THREADS", "1")
-    host = "127.0.0.1"
+    host = os.environ.get("CHIRALLY_ENGINE_HOST", "127.0.0.1")
     port = int(os.environ.get("CHIRALLY_ENGINE_PORT", 8766))
     extra = [o for o in os.environ.get("CHIRALLY_ENGINE_ORIGINS", "").split(",") if o]
     # browsers always send Origin, so a missing header means a local non-browser client (tests, scripts)
     origins = DEFAULT_ORIGINS + extra + [None]
-    async with serve(handle, host, port, origins=origins, max_size=MAX_MESSAGE, compression=None) as server:
-        print(f"Chirally engine {VERSION} on ws://{host}:{port} (origins: {', '.join(o for o in origins if o)})", flush=True)
+    async with serve(handle, host, port, origins=origins, process_request=health, max_size=MAX_MESSAGE, compression=None) as server:
+        print(f"Chirally engine {VERSION} on ws://{host}:{port}, {SLOTS} compute slots"
+              + (f" pinned to cores {CPUS}" if CPUS else "") + f", up to {MAX_SESSIONS} sessions"
+              + f" (origins: {', '.join(o for o in origins if o)})", flush=True)
         await server.serve_forever()
 
 

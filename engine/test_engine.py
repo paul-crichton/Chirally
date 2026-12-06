@@ -98,6 +98,34 @@ async def run():
                                 numbers=[8, 1], positions=[0, 0, 0, 0, 0, 0.97]))
         check("hydroxide in ALPB water keeps charge -1 on O-H", r.get("op") == "result" and abs(sum(r["charges"]) + 1) < 1e-3)
 
+    # capacity: 3 sessions allowed (set in main), 2 compute slots; the fourth session is refused,
+    # and three sessions computing at once all get answers (one waits for a free slot)
+    held = [await connect(URL, origin=ORIGIN) for _ in range(3)]
+    try:
+        hello = await call(held[0], {"op": "hello"})
+        check("hello reports slots and session cap", hello.get("slots") == 2 and hello.get("maxSessions") == 3, str(hello))
+        async with connect(URL, origin=ORIGIN) as extra:
+            r = json.loads(await extra.recv())
+        check("a session over the cap is refused as busy", r.get("code") == "busy", str(r))
+        for w in held[1:]:
+            await call(w, {"op": "hello"})
+        t0 = time.perf_counter()
+        rs = await asyncio.gather(*[call(w, dict(op="setup", id=900 + k, charge=0, uhf=0, **BH3_NH3)) for k, w in enumerate(held)])
+        check("three concurrent sessions on two slots all get results", all(r.get("op") == "result" for r in rs),
+              f"{1e3 * (time.perf_counter() - t0):.0f} ms")
+    finally:
+        for w in held:
+            await w.close()
+    await asyncio.sleep(0.2)
+    async with connect(URL, origin=ORIGIN) as ws:
+        r = await call(ws, {"op": "hello"})
+        check("closed sessions free their places", r.get("op") == "hello", str(r))
+
+    import urllib.request
+    with urllib.request.urlopen(f"http://127.0.0.1:{PORT}/health", timeout=5) as r:
+        h = json.loads(r.read())
+    check("GET /health answers with the load", r.status == 200 and h.get("ok") is True and h.get("maxSessions") == 3, str(h))
+
     try:
         async with connect(URL, origin="https://evil.example") as ws:
             await ws.send(json.dumps({"op": "hello"}))
@@ -108,7 +136,7 @@ async def run():
 
 
 def main():
-    env = dict(os.environ, CHIRALLY_ENGINE_PORT=str(PORT))
+    env = dict(os.environ, CHIRALLY_ENGINE_PORT=str(PORT), CHIRALLY_ENGINE_SLOTS="2", CHIRALLY_ENGINE_MAX_SESSIONS="3")
     proc = subprocess.Popen([sys.executable, os.path.join(HERE, "chirally_engine.py")], env=env,
                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     try:

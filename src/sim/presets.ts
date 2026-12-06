@@ -15,12 +15,14 @@ export interface Preset {
   /** Launch energy (kcal/mol, centre-of-mass frame) for collide mode. */
   energy: number;
   solvent: Solvent;
-  /** Electronic temperature (K): 300 except 1000 for gas-phase hard anions. */
+  /** Electronic temperature (K): 300, or 1000 for gas-phase anions and low-spin radical couplings (see defaultEtemp). */
   etemp: number;
   /** Optional unpaired-electron override (e.g. 0 = singlet radical pair). */
   uhf?: number;
   /** Optional constant attraction between the reactive pair (kcal/mol/Å). */
   push?: number;
+  /** Explicit water molecules on the anion (or pair[0]), added on top of the medium. */
+  waters?: number;
   /** Aim at a hydrogen on atom pair[1] instead of the atom itself (hydrogen abstraction). */
   viaH?: boolean;
   /** What the user should expect and why it may mislead. */
@@ -54,6 +56,11 @@ export const PRESETS: Preset[] = [
     note: 'Radical recombination. As a singlet the bond formed in every test run (5 of 5 here, 20 of 20 in the ensemble); as a triplet in none. Only about a quarter of real radical-pair encounters are singlet.',
   },
   {
+    id: 'methyl-o2', title: 'CH₃• + O₂ (try doublet vs quartet)', smiles: '[CH3].O=O', pair: [0, 1], distance: 3.6,
+    mode: 'collide', energy: 1, solvent: null, etemp: 1000, uhf: 1,
+    note: 'A carbon radical traps oxygen to give a peroxyl radical, CH₃OO•: the step that starts autoxidation of oils. O₂ is a triplet, so the pair is a doublet or a quartet. Only the doublet can form the C–O bond; on the quartet surface the two repel. Barrierless in reality too. The doublet needs a 1000 K electronic temperature for its SCF to converge at long range.',
+  },
+  {
     id: 'hoo-pentadiene', title: 'HOO• + 1,4-pentadiene (lipid autoxidation)', smiles: '[O]O.C=CCC=C', pair: [0, 4], distance: 2.6,
     mode: 'collide', energy: 3, solvent: null, etemp: 300, viaH: true,
     note: 'The radical pulls off a doubly allylic H, the propagation step of oil rancidity. From this aimed start it happened on its own in 5 of 5 test runs (7–12 of 20 from 5 Å). A false positive: ωB97M-V gives a 15.5 kcal/mol barrier, GFN2-xTB none. Do not use this to rank antioxidants.',
@@ -61,7 +68,12 @@ export const PRESETS: Preset[] = [
   {
     id: 'ester-hydroxide-water', title: 'OH⁻ + methyl acetate (water)', smiles: '[OH-].CC(=O)OC', pair: [0, 2], distance: 3.2,
     mode: 'collide', energy: 1, solvent: 'water', etemp: 300,
-    note: 'Saponification\'s first step. With implicit water the hydroxide adds far too easily (5 of 5 test runs from this start, 11 of 20 in the wider ensemble). Even DFT with implicit water gives only about 3 kcal/mol, against ΔG‡ ≈ 18.8 in reality, because a continuum cannot strip hydroxide\'s water shell. Explicit waters are needed.',
+    note: 'Saponification\'s first step. With implicit water the hydroxide adds far too easily (5 of 5 test runs from this start, 11 of 20 in the wider ensemble). Even DFT with implicit water gives only about 3 kcal/mol, against ΔG‡ ≈ 18.8 in reality, because a continuum cannot strip hydroxide\'s water shell. Try the 3-explicit-waters version.',
+  },
+  {
+    id: 'ester-hydroxide-3w', title: 'OH⁻ (3 explicit waters) + methyl acetate', smiles: '[OH-].CC(=O)OC', pair: [0, 2], distance: 3.2,
+    mode: 'collide', energy: 1, solvent: 'water', etemp: 300, waters: 3,
+    note: 'The same saponification step with three water molecules hydrogen-bonded to the hydroxide, inside implicit water. The hydroxide now has to shed part of its solvation shell to attack, which is what makes the real reaction slow (ΔG‡ ≈ 18.8 kcal/mol). It added in 0 of 5 test runs, against 5 of 5 with implicit water alone. That is the right direction, not a barrier: three waters is a minimal shell, and a longer run could still react.',
   },
   {
     id: 'sn2-water', title: 'OH⁻ + CH₃Cl (water vs gas)', smiles: '[OH-].CCl', pair: [0, 1], distance: 3.2,

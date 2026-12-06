@@ -1,0 +1,11 @@
+# Engine environment for a Linux server (the i5). Create with:
+#   micromamba create -y -p /opt/chirally/env -f environment.yml
+name: chirally-engine
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - tblite-python=0.8.0
+  - numpy
+  - websockets=15.0.1
+  # OpenBLAS by default; for MKL add:  - libblas=*=*mkl

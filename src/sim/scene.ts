@@ -15,10 +15,35 @@ export interface PlaygroundSystem {
   charge: number;
   /** Formal charge per atom (from the drawing or SMILES). */
   formalCharge: Int8Array;
-  /** Fragments with an odd number of electrons (radicals). */
+  /** For each fragment, the fragment it solvates (explicit waters move with their host), or -1. */
+  hostOf: number[];
+  /** Fragments with unpaired electrons (radicals, triplet O₂, carbenes). */
   radicalFragments: number;
-  /** Default number of unpaired electrons: 0 for an even electron count, 1 for odd. */
+  /** Unpaired electrons of each fragment on its own (its ground state as drawn: 2 for O₂, 1 for CH₃•). */
+  fragmentUnpaired: number[];
+  /**
+   * Default unpaired electrons for the whole system: low spin (0 or 1) when two or more radicals meet, so
+   * they can pair up; otherwise the sum of the fragments' own (so O₂ + ethylene starts as a triplet).
+   */
   defaultUhf: number;
+}
+
+/** Usual valence of neutral main-group atoms, for counting unpaired electrons from the structure. */
+const VALENCE: Record<string, number> = { H: 1, B: 3, C: 4, Si: 4, N: 3, P: 3, O: 2, S: 2, Se: 2, F: 1, Cl: 1, Br: 1, I: 1 };
+
+/**
+ * Unpaired electrons on one atom from its valence: usual valence (charge-adjusted) minus the bond orders
+ * it uses. 0 when the element is not in the table or the atom is hypervalent.
+ */
+function atomUnpaired(el: string, charge: number, used: number): number {
+  const v0 = VALENCE[el];
+  if (v0 === undefined) return 0;
+  let v: number;
+  if (el === 'C' || el === 'Si') v = 4 - Math.abs(charge);
+  else if (el === 'B') v = 3 - charge;
+  else if (el === 'H') v = 1 - Math.abs(charge);
+  else v = v0 + charge; // N⁺ 4, O⁻ 1, Cl⁻ 0
+  return Math.max(0, Math.round(v - used));
 }
 
 /** Atom indices of each connected component of a molecule. */
@@ -54,27 +79,36 @@ export function systemFromMol(m: Mol): PlaygroundSystem {
   const fragmentOf = new Int32Array(n);
   fragments.forEach((f, k) => f.forEach((i) => (fragmentOf[i] = k)));
   const charge = m.atoms.reduce((s, a) => s + (a.charge || 0), 0);
-  let radicalFragments = 0;
-  for (const f of fragments) {
+  const used = new Float64Array(n);
+  for (const b of m.bonds) { used[b.a] += b.order; used[b.b] += b.order; }
+  const fragmentUnpaired = fragments.map((f) => {
     const electrons = f.reduce((s, i) => s + numbers[i] - (m.atoms[i].charge || 0), 0);
-    if (electrons % 2) radicalFragments++;
-  }
+    const u = f.reduce((s, i) => s + (m.atoms[i].radical ?? atomUnpaired(symbols[i], m.atoms[i].charge || 0, used[i])), 0);
+    // O₂ is a ground-state triplet however it is drawn (O=O is the usual drawing)
+    if (f.length === 2 && f.every((i) => symbols[i] === 'O') && electrons === 16) return 2;
+    return u % 2 === electrons % 2 ? u : electrons % 2; // parity must match the electron count
+  });
+  const radicalFragments = fragmentUnpaired.filter((u) => u > 0).length;
   const total = numbers.reduce((s, z) => s + z, 0) - charge;
+  const sumU = fragmentUnpaired.reduce((a, b) => a + b, 0);
   return {
     symbols, numbers, x,
     mass: Float64Array.from(symbols, (s) => BY_SYMBOL.get(s)!.mass),
     covRadius: Float64Array.from(symbols, (s) => BY_SYMBOL.get(s)!.covRadius),
     fragmentOf, fragments, charge, radicalFragments,
     formalCharge: Int8Array.from(m.atoms, (a) => a.charge || 0),
-    defaultUhf: total % 2,
+    fragmentUnpaired,
+    hostOf: fragments.map(() => -1),
+    defaultUhf: radicalFragments >= 2 ? total % 2 : sumU,
   };
 }
 
 /** Spin choices offered for a system: [uhf, label][]. */
 export function spinChoices(sys: PlaygroundSystem): [number, string][] {
-  const odd = sys.defaultUhf === 1;
-  const out: [number, string][] = odd ? [[1, 'Doublet']] : [[0, 'Singlet']];
-  if (sys.radicalFragments >= 2) out.push(odd ? [3, 'Quartet'] : [2, 'Triplet']);
+  const NAMES = ['Singlet', 'Doublet', 'Triplet', 'Quartet', 'Quintet', 'Sextet'];
+  const max = Math.max(sys.fragmentUnpaired.reduce((a, b) => a + b, 0), sys.defaultUhf);
+  const out: [number, string][] = [];
+  for (let u = max % 2; u <= max; u += 2) out.push([u, NAMES[u] ?? `${u + 1}-et`]);
   return out;
 }
 
@@ -168,7 +202,7 @@ export function geometricNeighbours(sys: PlaygroundSystem): number[][] {
  */
 export function placeFacing(sys: PlaygroundSystem, A: number, a: number, B: number, b: number, distance: number): void {
   const nb = geometricNeighbours(sys);
-  const idxB = sys.fragments[B];
+  const idxB = groupAtoms(sys, B);
   const dA = openDirection(sys, a, nb[a]);
   const dB = openDirection(sys, b, nb[b]);
   rotateAtoms(sys, idxB, pos(sys, b), dB, scale(dA, -1));
@@ -208,6 +242,121 @@ export function closestApproach(sys: PlaygroundSystem, x: Float64Array = sys.x):
 export function fragmentSpec(sys: PlaygroundSystem, f: number): { charge: number; uhf: number } {
   const idx = sys.fragments[f];
   const charge = idx.reduce((s, i) => s + sys.formalCharge[i], 0);
-  const electrons = idx.reduce((s, i) => s + sys.numbers[i], 0) - charge;
-  return { charge, uhf: electrons % 2 };
+  return { charge, uhf: sys.fragmentUnpaired[f] };
+}
+
+/** Atoms of fragment f together with any explicit waters attached to it. */
+export function groupAtoms(sys: PlaygroundSystem, f: number): number[] {
+  return sys.fragments.flatMap((atoms, k) => (k === f || sys.hostOf[k] === f ? atoms : []));
+}
+
+/** Fragments that move on their own: those that are not waters attached to another fragment. */
+export function hostFragments(sys: PlaygroundSystem): number[] {
+  return sys.fragments.map((_, k) => k).filter((k) => sys.hostOf[k] < 0);
+}
+
+/** The atom explicit waters should solvate: the most negative formal charge, else `fallback`. */
+export function solvationSite(sys: PlaygroundSystem, fallback: number | null): number | null {
+  let best = -1;
+  for (let i = 0; i < sys.symbols.length; i++) if (sys.formalCharge[i] < 0 && (best < 0 || sys.formalCharge[i] < sys.formalCharge[best])) best = i;
+  return best >= 0 ? best : fallback;
+}
+
+/**
+ * Returns a copy of `sys` with `n` water molecules hydrogen-bonded to atom `site` (O···X 2.75 Å, one O–H
+ * pointing at X), spread as far apart as possible, away from X's own bonds and at least 75° from the
+ * `keepOpen` direction (the attack face). The waters are new fragments attached to the site's fragment.
+ */
+export function withWaters(sys: PlaygroundSystem, site: number, n: number, keepOpen: V | null): PlaygroundSystem {
+  if (n <= 0) return sys;
+  const nb = geometricNeighbours(sys)[site];
+  const X = pos(sys, site);
+  const bondDirs = nb.map((j) => unit(sub(pos(sys, j), X)));
+  // candidate directions: a Fibonacci sphere
+  const cands: V[] = [];
+  const M = 96;
+  for (let k = 0; k < M; k++) {
+    const z = 1 - (2 * (k + 0.5)) / M, r = Math.sqrt(1 - z * z), phi = k * Math.PI * (3 - Math.sqrt(5));
+    cands.push([r * Math.cos(phi), r * Math.sin(phi), z]);
+  }
+  const others = [...Array(sys.symbols.length).keys()];
+  const ok = (u: V) => {
+    if (keepOpen && dot(u, unit(keepOpen)) > Math.cos((75 * Math.PI) / 180)) return false;
+    if (bondDirs.some((b) => dot(u, b) > Math.cos((60 * Math.PI) / 180))) return false;
+    const O = add(X, scale(u, 2.75));
+    return others.every((i) => i === site || norm(sub(pos(sys, i), O)) > 2.4);
+  };
+  const free = cands.filter(ok);
+  const chosen: V[] = [];
+  while (chosen.length < n && free.length) {
+    // farthest-point choice: maximise the smallest angle to the directions already taken (and the bonds)
+    const ref = [...chosen, ...bondDirs, ...(keepOpen ? [unit(keepOpen)] : [])];
+    let best = 0, bestScore = -Infinity;
+    free.forEach((u, k) => {
+      const score = ref.length ? -Math.max(...ref.map((r) => dot(u, r))) : 0;
+      if (score > bestScore) { bestScore = score; best = k; }
+    });
+    const u = free.splice(best, 1)[0];
+    // waters must also keep clear of each other (O···O ≥ 2.6 Å)
+    if (chosen.every((c) => norm(sub(scale(c, 2.75), scale(u, 2.75))) >= 2.6)) chosen.push(u);
+  }
+  const host = sys.fragmentOf[site];
+  const nAdd = 3 * chosen.length, n0 = sys.symbols.length;
+  const x = new Float64Array(3 * (n0 + nAdd));
+  x.set(sys.x);
+  const symbols = [...sys.symbols], numbers = [...sys.numbers], fragments = sys.fragments.map((f) => [...f]);
+  const fragmentOf = new Int32Array(n0 + nAdd);
+  fragmentOf.set(sys.fragmentOf);
+  const hostOf = [...sys.hostOf], fragmentUnpaired = [...sys.fragmentUnpaired];
+  const ang = (104.5 * Math.PI) / 180;
+  chosen.forEach((u, k) => {
+    const O = add(X, scale(u, 2.75));
+    const h1 = add(O, scale(u, -0.97)); // donor H points at the solvated atom
+    let w = cross(u, Math.abs(u[0]) < 0.9 ? [1, 0, 0] : [0, 1, 0]);
+    w = unit(w);
+    const h2 = add(O, scale(add(scale(u, -Math.cos(ang)), scale(w, Math.sin(ang))), 0.97));
+    const base = n0 + 3 * k, f = fragments.length;
+    [O, h1, h2].forEach((p, q) => { x[3 * (base + q)] = p[0]; x[3 * (base + q) + 1] = p[1]; x[3 * (base + q) + 2] = p[2]; fragmentOf[base + q] = f; });
+    symbols.push('O', 'H', 'H');
+    numbers.push(8, 1, 1);
+    fragments.push([base, base + 1, base + 2]);
+    hostOf.push(host);
+    fragmentUnpaired.push(0);
+  });
+  const extra = (a: Float64Array, v: number[]) => { const out = new Float64Array(a.length + v.length); out.set(a); out.set(v, a.length); return out; };
+  const waterMass = [BY_SYMBOL.get('O')!.mass, BY_SYMBOL.get('H')!.mass, BY_SYMBOL.get('H')!.mass];
+  const waterR = [BY_SYMBOL.get('O')!.covRadius, BY_SYMBOL.get('H')!.covRadius, BY_SYMBOL.get('H')!.covRadius];
+  const fc = new Int8Array(n0 + nAdd);
+  fc.set(sys.formalCharge);
+  return {
+    ...sys, symbols, numbers, x, fragments, fragmentOf, hostOf, fragmentUnpaired, formalCharge: fc,
+    mass: extra(sys.mass, chosen.flatMap(() => waterMass)),
+    covRadius: extra(sys.covRadius, chosen.flatMap(() => waterR)),
+  };
+}
+
+/** Per-atom group index for the simulation: explicit waters count as part of the molecule they solvate. */
+export function groupOf(sys: PlaygroundSystem): Int32Array {
+  return Int32Array.from(sys.fragmentOf, (f) => (sys.hostOf[f] >= 0 ? sys.hostOf[f] : f));
+}
+
+/** Deep copy (positions and per-atom arrays), so a scene can be rebuilt from its starting system. */
+export function cloneSystem(sys: PlaygroundSystem): PlaygroundSystem {
+  return {
+    ...sys, symbols: [...sys.symbols], numbers: [...sys.numbers], x: Float64Array.from(sys.x), mass: Float64Array.from(sys.mass),
+    covRadius: Float64Array.from(sys.covRadius), fragmentOf: Int32Array.from(sys.fragmentOf), fragments: sys.fragments.map((f) => [...f]),
+    formalCharge: Int8Array.from(sys.formalCharge), hostOf: [...sys.hostOf], fragmentUnpaired: [...sys.fragmentUnpaired],
+  };
+}
+
+/**
+ * `sys` plus `n` explicit waters on the anion (else the first reactive atom), keeping the attack face open
+ * when that atom is reactive. Returns null when there is nowhere to put them.
+ */
+export function solvate(sys: PlaygroundSystem, n: number, target: [number, number] | null): PlaygroundSystem | null {
+  if (n <= 0) return sys;
+  const site = solvationSite(sys, target?.[0] ?? null);
+  if (site === null) return null;
+  const keepOpen = target && target.includes(site) ? openDirection(sys, site, geometricNeighbours(sys)[site]) : null;
+  return withWaters(sys, site, n, keepOpen);
 }

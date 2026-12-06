@@ -1,0 +1,21 @@
+# Serves the built Chirally app and the engine on one origin, LAN only.
+# Replace chirally.lan with the server's LAN name. "tls internal" uses Caddy's own CA: trust its root
+# certificate on each Mac (caddy trust, or import /var/lib/caddy/.local/share/caddy/pki/authorities/local/root.crt
+# into Keychain as "Always Trust"). With a domain you own, use DNS-01 instead.
+chirally.lan {
+	tls internal
+
+	@outside not remote_ip private_ranges
+	respond @outside "LAN only" 403
+
+	# /engine → the engine's WebSocket; /engine/health → its health check
+	handle_path /engine* {
+		reverse_proxy 127.0.0.1:8766
+	}
+
+	handle {
+		root * /srv/chirally/dist
+		try_files {path} /index.html
+		file_server
+	}
+}

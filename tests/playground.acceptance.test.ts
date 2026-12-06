@@ -5,7 +5,7 @@ import { describe, it, expect } from 'vitest';
 import { RemoteEngine } from '../src/sim/engine';
 import { Simulation } from '../src/sim/core';
 import { PRESETS, buildPreset } from '../src/sim/presets';
-import { placeFacing, spinChoices } from '../src/sim/scene';
+import { placeFacing, spinChoices, solvate, groupOf } from '../src/sim/scene';
 import { relaxFragments, startCollision } from '../src/sim/run';
 
 const env = (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env ?? {};
@@ -14,7 +14,8 @@ const RUNS = Number(env.CHIRALLY_ACCEPT_RUNS) || 5;
 const MAX_FS = 2000;
 const HOLD_FS = 400;
 
-type Check = { bonded: [number, number][]; broken?: [number, number][] };
+/** `bonded`: every pair must be bonded, unless `anyOf` is set, then at least one of those pairs. */
+type Check = { bonded: [number, number][]; anyOf?: boolean; broken?: [number, number][] };
 /** What counts as "it reacted" for each preset, and how many of RUNS runs must react: [min, max]. */
 const CASES: { id: string; uhf?: number; label?: string; expect: [number, number]; check: (t: [number, number]) => Check }[] = [
   { id: 'bh3-nh3', expect: [RUNS, RUNS], check: (t) => ({ bonded: [t] }) },
@@ -23,8 +24,12 @@ const CASES: { id: string; uhf?: number; label?: string; expect: [number, number
   { id: 'sn2-push', expect: [RUNS, RUNS], check: (t) => ({ bonded: [t], broken: [[1, 2]] }) },
   { id: 'methyl-radicals', expect: [RUNS, RUNS], check: (t) => ({ bonded: [t] }) },
   { id: 'methyl-radicals', uhf: 2, label: 'methyl-radicals (triplet)', expect: [0, 0], check: (t) => ({ bonded: [t] }) },
+  // CH₃OO• through either oxygen of O₂ (atoms 1 and 2)
+  { id: 'methyl-o2', expect: [RUNS, RUNS], check: () => ({ bonded: [[0, 1], [0, 2]], anyOf: true }) },
+  { id: 'methyl-o2', uhf: 3, label: 'methyl-o2 (quartet)', expect: [0, 0], check: () => ({ bonded: [[0, 1], [0, 2]], anyOf: true }) },
   { id: 'hoo-pentadiene', expect: [0, RUNS], check: (t) => ({ bonded: [t] }) },
   { id: 'ester-hydroxide-water', expect: [0, RUNS], check: (t) => ({ bonded: [t] }) },
+  { id: 'ester-hydroxide-3w', expect: [0, RUNS], check: (t) => ({ bonded: [t] }) },
   { id: 'sn2-water', expect: [0, 1], check: (t) => ({ bonded: [t] }) },
 ];
 
@@ -37,20 +42,21 @@ describe.skipIf(!URL || !env.CHIRALLY_ACCEPT)('Playground presets: acceptance ag
     it(c.label ?? c.id, async () => {
       const p = PRESETS.find((q) => q.id === c.id)!;
       const eng = await RemoteEngine.connect(URL!);
-      const sys = buildPreset(p);
+      const built = buildPreset(p);
+      const sys = { ...solvate(built, p.waters ?? 0, built.target)!, target: built.target };
       await relaxFragments(eng, sys, p.solvent);
       placeFacing(sys, sys.fragmentOf[sys.target[0]], sys.target[0], sys.fragmentOf[sys.target[1]], sys.target[1], p.distance);
       const x0 = Float64Array.from(sys.x);
       const chk = c.check(sys.target);
-      const ok = (s: Simulation) => chk.bonded.every(([i, j]) => order(s, i, j) >= 0.5) && (chk.broken ?? []).every(([i, j]) => order(s, i, j) < 0.3);
-      let reacted = 0, fails = 0, tPeak = 0, msStep = 0, labels = new Set<string>();
+      const ok = (s: Simulation) => (chk.anyOf ? chk.bonded.some(([i, j]) => order(s, i, j) >= 0.5) : chk.bonded.every(([i, j]) => order(s, i, j) >= 0.5)) && (chk.broken ?? []).every(([i, j]) => order(s, i, j) < 0.3);
+      let reacted = 0, transient = 0, fails = 0, tPeak = 0, msStep = 0, labels = new Set<string>();
       const times: number[] = [];
       for (let r = 0; r < RUNS; r++) {
         const sim = new Simulation(eng, {
           numbers: sys.numbers, charge: sys.charge, uhf: c.uhf ?? p.uhf ?? spinChoices(sys)[0][0], solvent: p.solvent, etemp: p.etemp, method: 'GFN2-xTB',
-        }, Float64Array.from(x0), sys.mass, sys.covRadius, sys.fragmentOf, { temperature: 300, thermostat: 'staged', seed: 101 + r });
+        }, Float64Array.from(x0), sys.mass, sys.covRadius, groupOf(sys), { temperature: 300, thermostat: 'staged', seed: 101 + r });
         await sim.init();
-        let held = -1, hit = false;
+        let held = -1, hit = false, ever = false;
         const t0 = performance.now();
         if (p.mode === 'relax') {
           let info = await sim.stepRelax();
@@ -61,7 +67,7 @@ describe.skipIf(!URL || !env.CHIRALLY_ACCEPT)('Playground presets: acceptance ag
           while (sim.time < MAX_FS) {
             const info = await sim.stepMD();
             tPeak = Math.max(tPeak, info.temperature);
-            if (ok(sim)) { if (held < 0) held = sim.time; if (sim.time - held >= HOLD_FS) break; } else held = -1;
+            if (ok(sim)) { ever = true; if (held < 0) held = sim.time; if (sim.time - held >= HOLD_FS) break; } else held = -1;
           }
           hit = held >= 0 && sim.time - held >= Math.min(HOLD_FS, MAX_FS - held) - 1e-9;
           if (hit) times.push(held);
@@ -70,9 +76,10 @@ describe.skipIf(!URL || !env.CHIRALLY_ACCEPT)('Playground presets: acceptance ag
         msStep += (performance.now() - t0) / Math.max(1, sim.steps);
         fails += sim.scfFailures;
         if (hit) reacted++;
+        else if (ever) transient++;
       }
       eng.close();
-      const line = `${(c.label ?? c.id).padEnd(28)} ${reacted}/${RUNS} reacted` +
+      const line = `${(c.label ?? c.id).padEnd(28)} ${reacted}/${RUNS} reacted` + (transient ? ` (+${transient} formed then broke)` : '') +
         (times.length ? `, first at ${times.map((t) => Math.round(t)).join('/')} fs` : '') +
         `; ${[...labels].join(', ') || 'relax'}; peak ${Math.round(tPeak)} K; ${(msStep / RUNS).toFixed(1)} ms/step; SCF failures ${fails}`;
       table.push(line);
@@ -82,4 +89,30 @@ describe.skipIf(!URL || !env.CHIRALLY_ACCEPT)('Playground presets: acceptance ag
       expect(reacted).toBeLessThanOrEqual(c.expect[1]);
     }, 900000);
   }
+
+  it('OH⁻ + CH₃Cl in ALPB water: 2 ps NVE with no SCF failures and energy drift under 0.05 eV', async () => {
+    const p = PRESETS.find((q) => q.id === 'sn2-water')!;
+    const eng = await RemoteEngine.connect(URL!);
+    const sys = buildPreset(p);
+    await relaxFragments(eng, sys, p.solvent);
+    placeFacing(sys, sys.fragmentOf[sys.target[0]], sys.target[0], sys.fragmentOf[sys.target[1]], sys.target[1], p.distance);
+    const sim = new Simulation(eng, { numbers: sys.numbers, charge: sys.charge, uhf: 0, solvent: 'water', etemp: p.etemp, method: 'GFN2-xTB' },
+      Float64Array.from(sys.x), sys.mass, sys.covRadius, sys.fragmentOf, { temperature: 300, thermostat: 'off', wallRadius: 0, seed: 11 });
+    await sim.init();
+    startCollision(sim, sys, { temperature: 300, energy: p.energy, target: sys.target });
+    const e0 = sim.potential + sim.kinetic();
+    let worst = 0;
+    const tail: number[] = [];
+    while (sim.time < 2000) {
+      await sim.stepMD();
+      const e = sim.potential + sim.kinetic();
+      worst = Math.max(worst, Math.abs(e - e0));
+      if (sim.time > 1900) tail.push(e);
+    }
+    eng.close();
+    const drift = Math.abs(tail.reduce((a, b) => a + b, 0) / tail.length - e0) / 23.0605; // kcal/mol → eV
+    console.log(`sn2-water NVE 2 ps: drift ${(drift * 1000).toFixed(1)} meV, worst excursion ${(worst / 23.0605 * 1000).toFixed(1)} meV, SCF failures ${sim.scfFailures}`);
+    expect(sim.scfFailures).toBe(0);
+    expect(drift).toBeLessThan(0.05);
+  }, 900000);
 });

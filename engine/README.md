@@ -20,6 +20,12 @@ The engine listens on `127.0.0.1:8766`, so only this computer can reach it. `npm
 | `CHIRALLY_ENGINE_ORIGINS` | – | Extra allowed page origins, comma-separated. The Vite dev and preview ports on localhost are always allowed |
 | `CHIRALLY_ENGINE_TOKEN` | – | If set, clients must send this token in their `hello` message |
 | `CHIRALLY_ENGINE_MAX_ATOMS` | 200 | Largest system accepted |
+| `CHIRALLY_ENGINE_HOST` | 127.0.0.1 | Bind address. Keep it local and put a reverse proxy in front |
+| `CHIRALLY_ENGINE_SLOTS` | min(4, CPUs) | Computations run at once; further requests queue |
+| `CHIRALLY_ENGINE_CPUS` | – | Linux only: one core per slot, e.g. `0,2,4,6` for P-cores |
+| `CHIRALLY_ENGINE_MAX_SESSIONS` | 8 | Open sessions allowed; more are refused with code `busy` |
+
+`GET /health` answers `{"ok": true, "sessions": …}` for monitoring. To run the engine on a server, see `deploy/README.md`. To check concurrency, run `engine/bench_concurrency.py [url] --sessions 4`.
 
 ## Behaviour
 
