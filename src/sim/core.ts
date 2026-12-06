@@ -267,7 +267,7 @@ export class Simulation {
     this.drag = d;
   }
 
-  /** User and restraint forces into f (overwritten); returns their energy (wall excluded). */
+  /** User and restraint forces into f (overwritten); returns the spring energy of pulls and drags (push and wall excluded). */
   private biasForces(x: Float64Array, f: Float64Array): number {
     f.fill(0);
     let e = 0;
@@ -279,8 +279,8 @@ export class Simulation {
       const d = Math.max(Math.hypot(dx, dy, dz), 1e-6);
       let mag: number; // force pulling i toward j (positive = attract)
       if (r.kind === 'push') {
+        // a constant pull has no meaningful "spring energy"; what it delivers shows up in `work`
         mag = Math.min(r.force ?? 11.5, cap);
-        e += mag * d;
       } else {
         const lam = r.rampFs ? Math.min(1, (this.time - (r.t0 ?? 0)) / r.rampFs) : 1;
         const rest = (r.r0 ?? d) + ((r.target ?? d) - (r.r0 ?? d)) * lam;

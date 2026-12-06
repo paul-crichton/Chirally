@@ -1431,3 +1431,32 @@ details.sub[open] > summary::before {
   outline: 2px solid var(--accent);
   outline-offset: 1px;
 }
+
+/* Reaction Playground */
+.panel-playground {
+  --pg-h: #f2f4f7; --pg-c: #59606b; --pg-n: #3b62d9; --pg-o: #d9443a; --pg-s: #d9a521; --pg-cl: #2f9e52; --pg-b: #f0a080; --pg-br: #a5482a;
+  --pg-stroke: rgba(20, 28, 40, 0.55); --pg-ink: var(--text); --pg-neg: #e0413b; --pg-pos: #2f6cf0; --pg-partial: #c77a12;
+  --pg-surface: var(--panel); --pg-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+[data-theme='dark'] .panel-playground {
+  --pg-c: #8b94a3; --pg-h: #e9edf3; --pg-o: #ff6a5e; --pg-s: #f0c24a; --pg-cl: #4cc274; --pg-n: #6f8fff;
+  --pg-stroke: rgba(0, 0, 0, 0.6); --pg-neg: #ff5a52; --pg-pos: #5b8dff; --pg-partial: #f0a43a;
+}
+.pg-engine { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 8px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--panel-2); }
+.pg-cmd { display: block; width: 100%; overflow-x: auto; white-space: nowrap; font-size: 11px; padding: 4px 6px; background: var(--panel); border: 1px solid var(--border); border-radius: 4px; }
+.pg-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex: none; }
+.pg-ok { background: var(--ok); }
+.pg-off { background: var(--danger); }
+.pg-note { margin: 4px 0; }
+.pg-stage { position: relative; height: 340px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--viewer-bg); }
+.pg-canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.pg-hud { position: absolute; left: 8px; top: 6px; pointer-events: none; font-family: ui-monospace, Menlo, monospace; font-variant-numeric: tabular-nums; color: var(--muted); line-height: 1.45; }
+.pg-plot { display: block; width: 100%; height: 64px; margin-top: 6px; border: 1px solid var(--border); border-radius: 6px; background: var(--panel); }
+.pg-strip { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0; }
+.pg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; margin: 6px 0; }
+.pg-field { display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: var(--muted); min-width: 0; }
+.pg-field.check { flex-direction: row; align-items: center; color: var(--text); }
+.pg-field input[type='range'] { width: 100%; accent-color: var(--accent); }
+.pg-val { color: var(--text); font-variant-numeric: tabular-nums; }
+.pg-num { width: 90px; }
+@media (max-width: 520px) { .pg-grid { grid-template-columns: 1fr; } }

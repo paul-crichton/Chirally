@@ -32,6 +32,9 @@ function serviceWorkerBuildId(): Plugin {
 export default defineConfig({
   base: './',
   plugins: [serviceWorkerBuildId()],
+  // Reaction Playground: the local GFN2-xTB engine (engine/chirally_engine.py) shares the page's origin
+  server: { proxy: { '/engine': { target: 'ws://127.0.0.1:8766', ws: true } } },
+  preview: { proxy: { '/engine': { target: 'ws://127.0.0.1:8766', ws: true } } },
   build: {
     target: 'es2022',
     sourcemap: !pages,

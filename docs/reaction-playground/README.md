@@ -9,7 +9,15 @@ Published version of the plan, with a replay of six benchmark collisions: https:
 - **Done:** research, three benchmark campaigns (xTB, ML potentials, in-browser engines), a reviewed decision document (`decision.md`, version 2) and the replay page (`page/`).
 - **Measured on the M4 (5 Dec 2026):** speed benchmark, 20-seed collision ensembles and ORCA DFT barriers. See `m4/RESULTS.md`. The M4 is 2.3–3.4× the cloud machine (16 atoms ≈ 385 fs/s). Collision outcomes are chaotic, so report them as ensembles. GFN2-xTB barriers are 10–16 kcal/mol too low against ωB97M-V. Implicit water fails for OH⁻ even at DFT level.
 - **Phase 1 done (5 Dec 2026):** `src/chem/3d/uff.ts` now uses a Verlet pair list (1.5 Å skin, rebuilt when an atom moves more than half of it). Van der Waals and Coulomb terms switch smoothly to zero between 10 and 12 Å, so the energy is a smooth function of position whatever the list state. `tests/uffNeighbors.test.ts` covers the collision (old code: carbons passed within 0.22 Å), rebuild-independence and smoothness through the switch. Not done: a force cap. That belongs in the Playground integrator, not in `energy()`, because the minimiser needs the true gradient.
-- **Not started:** no Playground code exists in `src/` yet (Phase 2 is next).
+- **Phase 2 first slice done (5 Dec 2026):** a **React** tab in the sidebar (`src/app/panels/playground.ts`).
+  - **Engine:** `engine/chirally_engine.py`, a local GFN2-xTB WebSocket service; see `engine/README.md`.
+  - **Simulation core:** `src/sim/core.ts`, with velocity Verlet, FIRE, staged Bussi thermostat, launcher, drag, restraints, wall, work bookkeeping and SCF recovery.
+  - **Bonds:** `src/sim/bonds.ts`, bond perception from Wiberg bond orders with hysteresis. Solid from 0.55, so dative bonds near 0.6 count as bonds.
+  - **Scenes:** `src/sim/scene.ts` builds and places fragments; `src/sim/presets.ts` holds 8 presets with measured notes.
+  - **View:** `src/sim/view.ts`, the canvas renderer.
+  - **Before each first Collide,** each molecule is relaxed on its own with GFN2-xTB. This removes UFF strain that otherwise heated the start to 450–800 K.
+  - **Tests:** `tests/sim.test.ts`, `tests/playgroundScene.test.ts`, `tests/e2e/playground.spec.ts`, and `tests/engine.integration.test.ts`, which runs only when `CHIRALLY_ENGINE_URL` is set.
+- **Still to do in Phase 2:** the impact parameter only shifts the target fragment, so check it visually; per-preset acceptance runs (5/5 etc.); timing and acceptance in Safari. Arrow-driven steering and product mapping are Phase 4.
 - **Branch:** `claude/cool-noether-4yb04b`. All earlier Chirally work (the arrow-pushing simulator and its review fixes) is committed on it.
 
 ## Decisions the user has made

@@ -6,6 +6,7 @@ import { Toolbar, buildToolGroups, QUICK_ELEMENTS } from './toolbar';
 import { AnalysisPanel } from './panels/analysis';
 import { PubChemPanel } from './panels/pubchem';
 import { Viewer3DPanel } from './panels/viewer3d';
+import { PlaygroundPanel } from './panels/playground';
 import { MechanismPanel } from './panels/mechanism';
 import { StylePanel } from './panels/style';
 import { LibraryPanel, findTemplate, molThumbnail } from './panels/library';
@@ -32,7 +33,7 @@ const VERSIONS_KEY = 'chirally:versions';
 const PREFS_KEY = 'chirally:prefs';
 const SEEN_KEY = 'chirally:welcomed';
 
-type TabId = 'analysis' | 'pubchem' | 'mechanism' | '3d' | 'library' | 'style';
+type TabId = 'analysis' | 'pubchem' | 'mechanism' | '3d' | 'playground' | 'library' | 'style';
 
 interface Prefs {
   theme?: 'light' | 'dark' | 'auto';
@@ -49,6 +50,7 @@ export class App {
   analysisPanel!: AnalysisPanel;
   pubchemPanel!: PubChemPanel;
   viewerPanel!: Viewer3DPanel;
+  playgroundPanel!: PlaygroundPanel;
   mechanismPanel!: MechanismPanel;
   stylePanel!: StylePanel;
   libraryPanel!: LibraryPanel;
@@ -152,6 +154,7 @@ export class App {
     this.analysisPanel = new AnalysisPanel(this);
     this.pubchemPanel = new PubChemPanel(this);
     this.viewerPanel = new Viewer3DPanel(this);
+    this.playgroundPanel = new PlaygroundPanel(this);
     this.mechanismPanel = new MechanismPanel(this);
     this.stylePanel = new StylePanel(this);
     this.libraryPanel = new LibraryPanel(this);
@@ -160,6 +163,7 @@ export class App {
       ['pubchem', 'PubChem', 'pubchem', this.pubchemPanel.el],
       ['mechanism', 'Mechanism', 'mech', this.mechanismPanel.el],
       ['3d', '3D', 'cube', this.viewerPanel.el],
+      ['playground', 'React', 'flask', this.playgroundPanel.el],
       ['library', 'Library', 'library', this.libraryPanel.el],
       ['style', 'Style', 'style', this.stylePanel.el],
     ];
@@ -232,6 +236,7 @@ export class App {
     }
     if (ensureOpen && this.root.classList.contains('sidebar-hidden')) this.toggleSidebar();
     if (id === '3d') this.viewerPanel.activate();
+    if (id === 'playground') this.playgroundPanel.activate();
     if (id === 'library') this.libraryPanel.activate();
     if (id === 'mechanism') this.mechanismPanel.update();
     if (id === 'style') this.stylePanel.refresh();
