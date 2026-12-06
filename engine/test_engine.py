@@ -1,0 +1,126 @@
+#!/usr/bin/env python3
+"""Tests for chirally_engine.py. Run:
+
+    uv run --python 3.12 --with tblite==0.8.0 --with numpy --with websockets==15.0.1 engine/test_engine.py
+"""
+import asyncio
+import json
+import os
+import subprocess
+import sys
+import time
+
+import numpy as np
+from websockets.asyncio.client import connect
+from websockets.exceptions import InvalidStatus
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+PORT = 8799
+URL = f"ws://127.0.0.1:{PORT}"
+ORIGIN = "http://localhost:5173"
+WATER = dict(numbers=[8, 1, 1], positions=[0, 0, 0, 0, 0, 0.97, 0.94, 0, -0.24])
+# BH3 above NH3 along z: a dative B-N bond forms on relaxation
+BH3_NH3 = dict(numbers=[5, 1, 1, 1, 7, 1, 1, 1],
+               positions=[0, 0, 0, 1.19, 0, 0, -0.595, 1.03, 0, -0.595, -1.03, 0,
+                          0, 0, 1.9, 0.95, 0, 2.25, -0.475, 0.82, 2.25, -0.475, -0.82, 2.25])
+failures = 0
+
+
+def check(name, ok, detail=""):
+    global failures
+    print(("PASS " if ok else "FAIL ") + name + (f"  ({detail})" if detail else ""), flush=True)
+    failures += 0 if ok else 1
+
+
+async def call(ws, msg):
+    await ws.send(json.dumps(msg))
+    return json.loads(await ws.recv())
+
+
+async def run():
+    async with connect(URL, origin=ORIGIN) as ws:
+        hello = await call(ws, {"op": "hello"})
+        check("hello", hello.get("op") == "hello" and "GFN2-xTB" in hello["methods"], hello.get("engineVersion"))
+
+        r = await call(ws, {"op": "compute", "id": 1, "positions": WATER["positions"]})
+        check("compute before setup is refused", r.get("code") == "no_session")
+
+        r = await call(ws, dict(op="setup", id=2, charge=0, uhf=0, **WATER))
+        check("setup returns a result", r.get("op") == "result" and r["id"] == 2, f"E = {r.get('energy'):.2f} kcal/mol")
+        oh = [b for b in r["bonds"] if b[0] == 0]
+        check("water has two O-H bonds of order ~1", len(oh) == 2 and all(0.8 < b[2] < 1.1 for b in oh), str(oh))
+        check("charges sum to zero", abs(sum(r["charges"])) < 1e-3)
+
+        # analytic gradient against central finite differences
+        x0 = np.array(WATER["positions"], float)
+        g = np.array(r["gradient"])
+        h, worst = 1e-4, 0.0
+        for k in range(len(x0)):
+            xp, xm = x0.copy(), x0.copy()
+            xp[k] += h
+            xm[k] -= h
+            ep = (await call(ws, {"op": "compute", "id": 10 + k, "positions": xp.tolist()}))["energy"]
+            em = (await call(ws, {"op": "compute", "id": 30 + k, "positions": xm.tolist()}))["energy"]
+            worst = max(worst, abs((ep - em) / (2 * h) - g[k]))
+        check("gradient matches finite differences", worst < 0.05, f"max error {worst:.4f} kcal/mol/Å")
+
+        r = await call(ws, {"op": "compute", "id": 50, "positions": [0, 0, 0, float("nan"), 0, 1, 1, 0, 0]})
+        check("non-finite coordinates are refused", r.get("code") == "bad_request")
+        r = await call(ws, {"op": "compute", "id": 51, "positions": [0, 0, 0]})
+        check("wrong coordinate count is refused", r.get("code") == "bad_request")
+        r = await call(ws, dict(op="setup", id=52, charge=0, uhf=1, **WATER))
+        check("inconsistent spin is refused", r.get("code") == "bad_request")
+        r = await call(ws, dict(op="setup", id=53, charge=0, uhf=0, method="DFT", **WATER))
+        check("unknown method is refused", r.get("code") == "bad_request")
+
+        # BH3 + NH3: steepest descent with the engine's gradient forms the dative bond
+        x = np.array(BH3_NH3["positions"], float)
+        r = await call(ws, dict(op="setup", id=60, charge=0, uhf=0, **BH3_NH3))
+        t0 = time.perf_counter()
+        for k in range(150):
+            g = np.array(r["gradient"]).reshape(-1, 3)
+            step = -0.002 * g
+            step *= min(1.0, 0.1 / max(np.linalg.norm(step, axis=1).max(), 1e-12))
+            x = (x.reshape(-1, 3) + step).ravel()
+            r = await call(ws, {"op": "compute", "id": 61 + k, "positions": x.tolist()})
+        bn = [b for b in r["bonds"] if b[:2] == [0, 4]]
+        dist = np.linalg.norm(x[0:3] - x[12:15])
+        check("BH3 + NH3 relaxes to a B-N bond", bool(bn) and bn[0][2] > 0.5 and dist < 1.8,
+              f"B-N {dist:.2f} Å, WBO {bn[0][2] if bn else 0:.2f}, {1e3 * (time.perf_counter() - t0) / 150:.1f} ms per round trip")
+
+        # radical: methyl doublet gives open-shell bond orders through the reshape fix
+        me = dict(numbers=[6, 1, 1, 1], positions=[0, 0, 0, 1.08, 0, 0, -0.54, 0.935, 0, -0.54, -0.935, 0])
+        r = await call(ws, dict(op="setup", id=300, charge=0, uhf=1, **me))
+        ch = [b for b in r["bonds"] if b[0] == 0]
+        check("methyl radical (uhf=1) has three C-H bonds", r.get("op") == "result" and len(ch) == 3 and all(b[2] > 0.8 for b in ch), str(ch))
+
+        r = await call(ws, dict(op="setup", id=301, charge=-1, uhf=0, solvent="water",
+                                numbers=[8, 1], positions=[0, 0, 0, 0, 0, 0.97]))
+        check("hydroxide in ALPB water keeps charge -1 on O-H", r.get("op") == "result" and abs(sum(r["charges"]) + 1) < 1e-3)
+
+    try:
+        async with connect(URL, origin="https://evil.example") as ws:
+            await ws.send(json.dumps({"op": "hello"}))
+            await ws.recv()
+        check("foreign origin is refused", False)
+    except InvalidStatus as e:
+        check("foreign origin is refused", e.response.status_code == 403, str(e.response.status_code))
+
+
+def main():
+    env = dict(os.environ, CHIRALLY_ENGINE_PORT=str(PORT))
+    proc = subprocess.Popen([sys.executable, os.path.join(HERE, "chirally_engine.py")], env=env,
+                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    try:
+        line = proc.stdout.readline()
+        print(line.strip())
+        asyncio.run(run())
+    finally:
+        proc.terminate()
+        proc.wait(5)
+    print("all passed" if failures == 0 else f"{failures} failed")
+    sys.exit(1 if failures else 0)
+
+
+if __name__ == "__main__":
+    main()
