@@ -17,7 +17,27 @@ Published version of the plan, with a replay of six benchmark collisions: https:
   - **View:** `src/sim/view.ts`, the canvas renderer.
   - **Before each first Collide,** each molecule is relaxed on its own with GFN2-xTB. This removes UFF strain that otherwise heated the start to 450–800 K.
   - **Tests:** `tests/sim.test.ts`, `tests/playgroundScene.test.ts`, `tests/e2e/playground.spec.ts`, and `tests/engine.integration.test.ts`, which runs only when `CHIRALLY_ENGINE_URL` is set.
-- **Still to do in Phase 2:** the impact parameter only shifts the target fragment, so check it visually; per-preset acceptance runs (5/5 etc.); timing and acceptance in Safari. Arrow-driven steering and product mapping are Phase 4.
+- **Phase 2 complete (6 Dec 2026):**
+  - **Acceptance runs:** `tests/playground.acceptance.test.ts`, 5 seeds per preset against the live engine, 2 ps cap, product must hold 400 fs. Run: `CHIRALLY_ENGINE_URL=ws://127.0.0.1:8766 CHIRALLY_ACCEPT=1 npx vitest run --silent=false tests/playground.acceptance.test.ts` (about 8 minutes).
+
+    | Preset | Reacted | Notes |
+    |---|---|---|
+    | BH₃ + NH₃ (relax) | 5/5 | dative B–N |
+    | Thiolate + acrylate, gas | 5/5 | first at 160–1120 fs |
+    | Thiolate + acrylate, water | 4/5 | first at 130–290 fs |
+    | Cl⁻ + CH₃Br, push | 5/5 | forced; C–Br breaks |
+    | CH₃• + CH₃•, singlet | 5/5 | first at 60–115 fs |
+    | CH₃• + CH₃•, triplet | 0/5 | |
+    | HOO• + pentadiene | 5/5 | first at 90–140 fs |
+    | OH⁻ + methyl acetate, water | 5/5 | first at 95–150 fs |
+    | OH⁻ + CH₃Cl, water | 0/5 | |
+
+    No SCF failures. Engine time per step 1.6–9 ms (8–17 atoms).
+  - **Placement fix:** a terminal O, S or halogen with one neighbour (thiolate, alkoxide, peroxyl) is now approached at 105° to its bond, where the lone pairs or SOMO are, not along it. Before this, the thiolate presets reacted 0/5, because the sulfur met the alkene with its C–S axis.
+  - **Impact parameter:** for an aimed shot it is measured between the reactive atoms, so 0 keeps them facing. It used to be measured between centres of mass, which knocked the reactive atoms out of line.
+  - **Safari:** checked with Playwright's WebKit 26 build. All presets run with no page errors. Headless frame rate: methyl radicals about 160 fs/s, thiolate in water about 50 fs/s. Not yet checked in a real Safari window.
+  - Shared run setup in `src/sim/run.ts`, used by both the panel and the acceptance runner.
+  - Arrow-driven steering and product mapping are Phase 4.
 - **Branch:** `claude/cool-noether-4yb04b`. All earlier Chirally work (the arrow-pushing simulator and its review fixes) is committed on it.
 
 ## Decisions the user has made

@@ -7,7 +7,8 @@ import { embed3D } from '../../chem/3d/index';
 import { RemoteEngine, EngineError, defaultEngineUrl, Solvent } from '../../sim/engine';
 import { Simulation, KB } from '../../sim/core';
 import { BondPerceiver, Perception } from '../../sim/bonds';
-import { PlaygroundSystem, systemFromMol, spinChoices, fragmentSpec, placeFacing } from '../../sim/scene';
+import { PlaygroundSystem, systemFromMol, spinChoices, placeFacing } from '../../sim/scene';
+import { relaxFragments, startCollision, defaultEtemp } from '../../sim/run';
 import { PRESETS, Preset, buildPreset } from '../../sim/presets';
 import { PlaygroundView } from '../../sim/view';
 
@@ -126,6 +127,7 @@ export class PlaygroundPanel {
   activate(): void {
     if (!this.view) {
       this.view = new PlaygroundView(this.canvas);
+      this.view.topInset = 44; // two HUD lines
       this.view.onGrab = (atom) => this.grab(atom);
       this.view.onDrag = (target) => {
         if (this.sim?.drag) { this.sim.drag.target = target; this.relaxConverged = false; }
@@ -220,8 +222,7 @@ export class PlaygroundPanel {
   private etemp(): number {
     const p = this.scene?.preset;
     if (p && (this.mediumSel.value === 'water') === (p.solvent === 'water')) return p.etemp;
-    // gas-phase small anions converge poorly at 300 K; one fixed value for the whole run
-    return this.mediumSel.value === 'gas' && (this.scene?.sys.charge ?? 0) < 0 ? 1000 : 300;
+    return defaultEtemp(this.mediumSel.value === 'water' ? 'water' : null, this.scene?.sys.charge ?? 0);
   }
 
   /**
@@ -236,26 +237,7 @@ export class PlaygroundPanel {
     if (!scene.startX) scene.startX = Float64Array.from(sys.x);
     sys.x.set(scene.startX);
     this.statusEl.textContent = 'Relaxing each molecule with GFN2-xTB…';
-    for (let f = 0; f < sys.fragments.length; f++) {
-      const idx = sys.fragments[f];
-      if (idx.length < 2) continue;
-      const fs = fragmentSpec(sys, f);
-      const x = new Float64Array(3 * idx.length);
-      idx.forEach((i, k) => { for (let d = 0; d < 3; d++) x[3 * k + d] = sys.x[3 * i + d]; });
-      const sub = new Simulation(eng, {
-        numbers: idx.map((i) => sys.numbers[i]), charge: fs.charge, uhf: fs.uhf,
-        solvent: (medium === 'water' ? 'water' : null) as Solvent,
-        etemp: medium === 'gas' && fs.charge < 0 ? 1000 : 300, method: 'GFN2-xTB',
-      }, x, Float64Array.from(idx, (i) => sys.mass[i]), Float64Array.from(idx, (i) => sys.covRadius[i]), new Int32Array(idx.length));
-      await sub.init();
-      let info = await sub.stepRelax();
-      for (let k = 0; k < 500 && info.maxForce > 0.5; k++) info = await sub.stepRelax();
-      // keep the fragment's centre where it was
-      const c0 = [0, 1, 2].map((d) => idx.reduce((s, i, k) => s + sys.mass[i] * x[3 * k + d], 0));
-      const c1 = [0, 1, 2].map((d) => idx.reduce((s, i, k) => s + sys.mass[i] * sub.x[3 * k + d], 0));
-      const mt = idx.reduce((s, i) => s + sys.mass[i], 0);
-      idx.forEach((i, k) => { for (let d = 0; d < 3; d++) sys.x[3 * i + d] = sub.x[3 * k + d] + (c0[d] - c1[d]) / mt; });
-    }
+    await relaxFragments(eng, sys, (medium === 'water' ? 'water' : null) as Solvent);
     if (scene.target && scene.preset) {
       const [a, b] = scene.target;
       placeFacing(sys, sys.fragmentOf[a], a, sys.fragmentOf[b], b, scene.preset.distance);
@@ -298,16 +280,10 @@ export class PlaygroundPanel {
     this.trace = [];
     this.relaxConverged = false;
     if (mode === 'collide') {
-      this.sim.thermalize(temperature);
-      const A = sys.fragments[0], B = sys.fragments.slice(1).flat();
-      const energy = Number(this.energyIn.value);
-      if (B.length && energy > 0) {
-        this.sim.launch(A, B, energy, { impact: Number(this.impactIn.value) || undefined, aim: this.scene.target ?? undefined });
-        this.launchEnergy = energy;
-      }
-      if (this.pushCb.checked && this.scene.target) {
-        this.sim.addRestraint({ i: this.scene.target[0], j: this.scene.target[1], kind: 'push', force: this.scene.preset?.push ?? 11.5, releaseAtOrder: 0.5 });
-      }
+      this.launchEnergy = startCollision(this.sim, sys, {
+        temperature, energy: Number(this.energyIn.value), impact: Number(this.impactIn.value), target: this.scene.target,
+        push: this.pushCb.checked ? this.scene.preset?.push ?? 11.5 : 0,
+      });
     }
     this.running = true;
     this.runBtn.textContent = 'Pause';
@@ -419,7 +395,7 @@ export class PlaygroundPanel {
       this.mode === 'relax' ? (this.relaxConverged ? 'Relaxed (drag an atom to pull it)' : 'Relaxing…') : `Simulated ${sim.time.toFixed(0)} fs (${(sim.time * 1e-15).toExponential(1)} s) · ${this.rate.toFixed(0)} fs per second`,
       `ΔE ${fmtSigned(sim.potential - this.e0)} kcal/mol · T ${sim.instantaneousTemperature().toFixed(0)} K${sim.thermostatActive ? ' (thermostat on)' : ''}`,
     ];
-    if (sim.work || sim.peakBias) lines.push(`Energy you put in ${fmtSigned(sim.work)} kcal/mol · peak spring ${sim.peakBias.toFixed(1)}`);
+    if (sim.work || sim.peakBias) lines.push(`Energy you put in ${fmtSigned(sim.work)} kcal/mol` + (sim.peakBias > 0.05 ? ` · peak spring ${sim.peakBias.toFixed(1)}` : ''));
     if (sim.scfFailures) lines.push(`${sim.scfFailures} SCF failure(s): steps undone and damped`);
     this.statusEl.replaceChildren(...lines.map((l) => h('div', null, l)));
   }

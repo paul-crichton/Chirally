@@ -114,6 +114,10 @@ function rotateAtoms(sys: PlaygroundSystem, idx: number[], pivot: V, from: V, to
   }
 }
 
+const LONE_PAIR_TERMINAL = new Set(['O', 'S', 'Se', 'F', 'Cl', 'Br', 'I']);
+/** Angle (degrees) between the bond and the attack direction at a terminal lone-pair atom. */
+const LONE_PAIR_ANGLE = 105;
+
 /**
  * Direction in which an atom's free side points: away from its neighbours, or along the plane normal
  * for a planar (sp²) centre, which is where a nucleophile attacks a C=C or C=O carbon.
@@ -127,6 +131,17 @@ export function openDirection(sys: PlaygroundSystem, i: number, neighbours: numb
     let k = 0;
     neighbours.forEach((j, q) => { if (sys.mass[j] > sys.mass[neighbours[k]]) k = q; });
     return scale(vs[k], -1);
+  }
+  if (neighbours.length === 1 && LONE_PAIR_TERMINAL.has(sys.symbols[i])) {
+    // terminal O/S/halogen (thiolate, alkoxide, peroxyl): the lone pairs or SOMO sit about 105° from the bond,
+    // not along it, so approach from the side; tilt towards the side anti to one of the neighbour's substituents
+    const j = neighbours[0], b = vs[0];
+    const others = geometricNeighbours(sys)[j].filter((k) => k !== i);
+    let perp: V = others.length ? scale(sub(pos(sys, others[0]), pos(sys, j)), -1) : (Math.abs(b[0]) < 0.9 ? [1, 0, 0] : [0, 1, 0]);
+    perp = sub(perp, scale(b, dot(perp, b)));
+    if (norm(perp) < 1e-6) perp = cross(b, Math.abs(b[0]) < 0.9 ? [1, 0, 0] : [0, 1, 0]);
+    const a = (LONE_PAIR_ANGLE * Math.PI) / 180;
+    return unit(add(scale(b, Math.cos(a)), scale(unit(perp), Math.sin(a))));
   }
   const sum = vs.reduce((a, v) => add(a, v), [0, 0, 0] as V);
   if (neighbours.length >= 3 && norm(sum) < 0.6) {

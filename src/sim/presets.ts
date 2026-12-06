@@ -36,12 +36,12 @@ export const PRESETS: Preset[] = [
   {
     id: 'thiol-acrylate', title: 'Thiolate + methyl acrylate (gas)', smiles: 'C[S-].C=CC(=O)OC', pair: [1, 2], distance: 3.8,
     mode: 'collide', energy: 1, solvent: null, etemp: 300,
-    note: 'The thiolate adds to the β-carbon: the cysteine–acrylate step behind skin sensitisation. Placed in contact it added in 9 of 20 test runs. Too easy: ωB97M-V puts the barrier near 16.5 kcal/mol (experiment ≈ 19–22), GFN2-xTB near 0. Gas-phase anions also leak charge to their partner.',
+    note: 'The thiolate adds to the β-carbon: the cysteine–acrylate step behind skin sensitisation. From this start it added in 5 of 5 test runs (9 of 20 in the wider 20-run ensemble). Too easy: ωB97M-V puts the barrier near 16.5 kcal/mol (experiment ≈ 19–22), GFN2-xTB near 0. Gas-phase anions also leak charge to their partner.',
   },
   {
     id: 'thiol-acrylate-water', title: 'Thiolate + methyl acrylate (water)', smiles: 'C[S-].C=CC(=O)OC', pair: [1, 2], distance: 3.8,
     mode: 'collide', energy: 1, solvent: 'water', etemp: 300,
-    note: 'Same reaction in implicit water (ALPB): it still added in 8 of 20 runs. The enolate adduct holds better than in the gas phase. Still a false positive: the real barrier is high enough that this takes minutes to hours, not picoseconds.',
+    note: 'Same reaction in implicit water (ALPB): it still added in 4 of 5 test runs from this start (8 of 20 in the wider ensemble). The enolate adduct holds better than in the gas phase. Still a false positive: the real barrier is high enough that this takes minutes to hours, not picoseconds.',
   },
   {
     id: 'sn2-push', title: 'Cl⁻ + CH₃Br SN2 (push together)', smiles: '[Cl-].CBr', pair: [0, 1], distance: 3.4,
@@ -51,22 +51,22 @@ export const PRESETS: Preset[] = [
   {
     id: 'methyl-radicals', title: 'CH₃• + CH₃• (try singlet vs triplet)', smiles: '[CH3].[CH3]', pair: [0, 1], distance: 4.5,
     mode: 'collide', energy: 1, solvent: null, etemp: 300, uhf: 0,
-    note: 'Radical recombination. As a singlet the bond formed in 20 of 20 runs; as a triplet in 0 of 20. Only about a quarter of real radical-pair encounters are singlet.',
+    note: 'Radical recombination. As a singlet the bond formed in every test run (5 of 5 here, 20 of 20 in the ensemble); as a triplet in none. Only about a quarter of real radical-pair encounters are singlet.',
   },
   {
     id: 'hoo-pentadiene', title: 'HOO• + 1,4-pentadiene (lipid autoxidation)', smiles: '[O]O.C=CCC=C', pair: [0, 4], distance: 2.6,
     mode: 'collide', energy: 3, solvent: null, etemp: 300, viaH: true,
-    note: 'The radical pulls off a doubly allylic H, the propagation step of oil rancidity. It happened on its own in 12 of 20 runs. A false positive: ωB97M-V gives a 15.5 kcal/mol barrier, GFN2-xTB none. Do not use this to rank antioxidants.',
+    note: 'The radical pulls off a doubly allylic H, the propagation step of oil rancidity. From this aimed start it happened on its own in 5 of 5 test runs (7–12 of 20 from 5 Å). A false positive: ωB97M-V gives a 15.5 kcal/mol barrier, GFN2-xTB none. Do not use this to rank antioxidants.',
   },
   {
     id: 'ester-hydroxide-water', title: 'OH⁻ + methyl acetate (water)', smiles: '[OH-].CC(=O)OC', pair: [0, 2], distance: 3.2,
     mode: 'collide', energy: 1, solvent: 'water', etemp: 300,
-    note: 'Saponification\'s first step. With implicit water the hydroxide adds far too easily (11 of 20 runs). Even DFT with implicit water gives only about 3 kcal/mol, against ΔG‡ ≈ 18.8 in reality, because a continuum cannot strip hydroxide\'s water shell. Explicit waters are needed.',
+    note: 'Saponification\'s first step. With implicit water the hydroxide adds far too easily (5 of 5 test runs from this start, 11 of 20 in the wider ensemble). Even DFT with implicit water gives only about 3 kcal/mol, against ΔG‡ ≈ 18.8 in reality, because a continuum cannot strip hydroxide\'s water shell. Explicit waters are needed.',
   },
   {
     id: 'sn2-water', title: 'OH⁻ + CH₃Cl (water vs gas)', smiles: '[OH-].CCl', pair: [0, 1], distance: 3.2,
     mode: 'collide', energy: 3, solvent: 'water', etemp: 300,
-    note: 'In implicit water nothing happens (0 of 20 runs), as expected: in water this substitution is slow. Switch the medium to gas phase to see substitution and proton-transfer channels compete.',
+    note: 'In implicit water nothing happens (0 of 5 test runs here, 0 of 20 in the ensemble), as expected: in water this substitution is slow. Switch the medium to gas phase to see substitution and proton-transfer channels compete.',
   },
 ];
 

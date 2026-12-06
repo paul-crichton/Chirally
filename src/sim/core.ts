@@ -228,15 +228,18 @@ export class Simulation {
     const L = Math.hypot(dir[0], dir[1], dir[2]) || 1;
     dir = dir.map((c) => c / L);
     if (o.impact !== undefined) {
-      // place B so the perpendicular offset of its centre from A's centre equals `impact`
-      const rel = [0, 1, 2].map((d) => cB[d] - cA[d]);
+      // Shift B sideways so the perpendicular miss distance equals `impact`. With `aim` the miss is measured
+      // between the reactive atoms (so 0 keeps them facing); without it, between the centres of mass.
+      const pA = o.aim ? [0, 1, 2].map((d) => this.x[3 * o.aim![0] + d]) : cA;
+      const pB = o.aim ? [0, 1, 2].map((d) => this.x[3 * o.aim![1] + d]) : cB;
+      const rel = [0, 1, 2].map((d) => pB[d] - pA[d]);
       const along = rel[0] * dir[0] + rel[1] * dir[1] + rel[2] * dir[2];
       let perp = o.perp ?? orthogonal(dir);
       const pd = perp[0] * dir[0] + perp[1] * dir[1] + perp[2] * dir[2];
       perp = perp.map((c, d) => c - pd * dir[d]) as [number, number, number];
       const pl = Math.hypot(perp[0], perp[1], perp[2]) || 1;
-      const want = [0, 1, 2].map((d) => cA[d] + along * dir[d] + (o.impact! * perp[d]) / pl);
-      for (const i of B) for (let d = 0; d < 3; d++) this.x[3 * i + d] += want[d] - cB[d];
+      const shift = [0, 1, 2].map((d) => along * dir[d] + (o.impact! * perp[d]) / pl - rel[d]);
+      for (const i of B) for (let d = 0; d < 3; d++) this.x[3 * i + d] += shift[d];
     }
     const mA = A.reduce((s, i) => s + this.mass[i], 0), mB = B.reduce((s, i) => s + this.mass[i], 0);
     const mu = (mA * mB) / (mA + mB);

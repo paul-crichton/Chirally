@@ -81,6 +81,19 @@ describe('simulation core', () => {
     expect(s.kinetic()).toBeCloseTo(15, 6); // no thermal motion, so all kinetic energy is the relative motion
   });
 
+  it('an aimed shot measures the impact parameter between the reactive atoms, so 0 keeps them facing', async () => {
+    // reactive atoms 1 (in A) and 2 (in B) face along x, but the centres of mass are offset in y
+    const x = [0, -1.5, 0, 0, 0, 0, 4, 0, 0, 4, 1.5, 0];
+    for (const b of [0, 2]) {
+      const { s } = sim(x.slice(), [0, 0, 1, 1], { thermostat: 'off' });
+      await s.init();
+      s.launch([0, 1], [2, 3], 5, { impact: b, aim: [1, 2] });
+      expect(Math.hypot(s.x[7] - s.x[4], s.x[8] - s.x[5])).toBeCloseTo(b, 6);
+      expect(s.x[6] - s.x[3]).toBeCloseTo(4, 6); // separation along the shot unchanged
+      expect(s.v[1]).toBe(0); // velocities stay along the atom-atom line
+    }
+  });
+
   it('staged thermostat stays off until contact, then holds the target temperature', async () => {
     const x: number[] = [];
     for (let k = 0; k < 4; k++) x.push(0, 1.5 * k, 0); // chain fragment A

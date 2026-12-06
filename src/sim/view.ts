@@ -29,6 +29,8 @@ export class PlaygroundView {
   private pitch = -0.35;
   private zoom = 1;
   private scale = 40;
+  /** Pixels at the top kept clear of badges (the panel's HUD text sits there). */
+  topInset = 4;
   private centre: [number, number, number] = [0, 0, 0];
   private proj: P2[] = [];
   private last: { x: Float64Array; p: Perception | null; q: Float64Array | null } | null = null;
@@ -200,7 +202,10 @@ export class PlaygroundView {
         const top = Math.min(...atoms.map((A) => A.y - A.r));
         const cx = atoms.reduce((s, A) => s + A.x, 0) / atoms.length;
         const label = fmtQ(Q) + ' e', tw = ctx.measureText(label).width;
-        const bx = Math.max(4, Math.min(w - tw - 20, cx - tw / 2 - 8)), by = Math.max(4, top - 28);
+        const bottom = Math.max(...atoms.map((A) => A.y + A.r));
+        // above the molecule unless that would run under the HUD text, then below it
+        const bx = Math.max(4, Math.min(w - tw - 20, cx - tw / 2 - 8));
+        const by = top - 28 >= this.topInset ? top - 28 : Math.min(bottom + 8, h - 24);
         const cc = Q < 0 ? this.colors.neg : this.colors.pos;
         ctx.fillStyle = this.colors.surface; ctx.strokeStyle = cc; ctx.lineWidth = 1.5;
         ctx.beginPath();

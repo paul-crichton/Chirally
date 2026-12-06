@@ -46,4 +46,19 @@ describe('Playground presets', () => {
     const cos = (v1[0] * v2[0] + v1[1] * v2[1] + v1[2] * v2[2]) / (Math.hypot(...v1) * Math.hypot(...v2));
     expect(cos).toBeLessThan(-0.95);
   });
+
+  it('a thiolate meets the alkene from the side of its C–S bond and the acrylate from above its plane', () => {
+    const p = PRESETS.find((q) => q.id === 'thiol-acrylate')!;
+    const sys = buildPreset(p);
+    const P = (k: number) => [0, 1, 2].map((d) => sys.x[3 * k + d]);
+    const ang = (i: number, j: number, k: number) => {
+      const u = P(i).map((c, d) => c - P(j)[d]), v = P(k).map((c, d) => c - P(j)[d]);
+      return (Math.acos((u[0] * v[0] + u[1] * v[1] + u[2] * v[2]) / (Math.hypot(...u) * Math.hypot(...v))) * 180) / Math.PI;
+    };
+    // atoms: C0 S1 | C2(beta)=C3 ...
+    expect(ang(0, 1, 2)).toBeGreaterThan(95);
+    expect(ang(0, 1, 2)).toBeLessThan(115);
+    expect(ang(1, 2, 3)).toBeGreaterThan(80);
+    expect(ang(1, 2, 3)).toBeLessThan(100);
+  });
 });
