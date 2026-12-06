@@ -18,8 +18,13 @@ export interface UFFOptions {
   distanceDependent?: boolean;
   /** Partial charges overriding the Gasteiger charges. */
   charges?: number[];
-  /** Non-bonded pairs farther apart than this (Å) when the force field is set up are ignored (default 12). */
+  /**
+   * Non-bonded cutoff in Å (default 12). Van der Waals and Coulomb terms are switched smoothly to zero
+   * between `nonBondedCutoff − 2` and `nonBondedCutoff`, so the energy stays smooth as atoms cross it.
+   */
   nonBondedCutoff?: number;
+  /** Verlet-list skin in Å (default 1.5): the pair list is rebuilt once any atom has moved more than half of it. */
+  neighborSkin?: number;
 }
 
 const G = 332.06; // UFF's energy-conversion constant (kcal·Å/mol/e²)
@@ -80,9 +85,14 @@ export class UFF {
   // inversion (oI, oK in plane with centre oJ; oL out of plane)
   private oI: Int32Array; private oJ: Int32Array; private oK: Int32Array; private oL: Int32Array;
   private oF: Float64Array; private oC0: Float64Array; private oC1: Float64Array; private oC2: Float64Array;
-  // non-bonded
-  private vI: Int32Array; private vJ: Int32Array; private vX2: Float64Array; private vD: Float64Array;
-  private vQ: Float64Array | null; private distDep: boolean;
+  // non-bonded: per-atom parameters plus a Verlet pair list rebuilt as atoms move
+  private nbrs: number[][];
+  private atX1: Float64Array; private atD1: Float64Array; private atQ: Float64Array | null; private qScale: number;
+  private rOn2: number; private rOff2: number; private listCut2: number; private halfSkin2: number;
+  private listX: Float64Array; private builds = 0;
+  private vI: Int32Array = new Int32Array(0); private vJ: Int32Array = new Int32Array(0);
+  private vX2: Float64Array = new Float64Array(0); private vD: Float64Array = new Float64Array(0);
+  private vQ: Float64Array | null = null; private distDep: boolean;
   /** Natural bond lengths per Mol bond (0 for non-covalent bonds). */
   readonly restLengths: Float64Array;
 
@@ -239,13 +249,32 @@ export class UFF {
     this.oC1 = Float64Array.from(invs, (t) => t[6]);
     this.oC2 = Float64Array.from(invs, (t) => t[7]);
 
-    // ── non-bonded pairs: separated by ≥ 3 bonds and within the cutoff
+    // ── non-bonded pairs: separated by ≥ 3 bonds. Pairs are found with a Verlet list (cutoff + skin)
+    // that energy() rebuilds whenever an atom has moved more than half the skin since the last build.
     const cutoff = opts.nonBondedCutoff ?? 12;
-    const cut2 = cutoff * cutoff;
+    const skin = opts.neighborSkin ?? 1.5;
+    const rOn = Math.max(cutoff - 2, 0.5 * cutoff);
+    this.rOn2 = rOn * rOn;
+    this.rOff2 = cutoff * cutoff;
+    this.listCut2 = (cutoff + skin) * (cutoff + skin);
+    this.halfSkin2 = 0.25 * skin * skin;
+    this.nbrs = nbrs;
+    this.atX1 = Float64Array.from(params, (p) => p.x1);
+    this.atD1 = Float64Array.from(params, (p) => p.D1);
     const charges = opts.electrostatics ? opts.charges ?? gasteigerCharges(mol, hyb, nbrs) : null;
     const eps = opts.dielectric ?? (opts.distanceDependent ? 4 : 1);
+    this.atQ = charges ? Float64Array.from(charges) : null;
+    this.qScale = COULOMB / eps;
     this.distDep = !!opts.distanceDependent;
+    this.listX = new Float64Array(3 * n);
+    this.buildPairList(x);
+  }
+
+  /** Rebuilds the non-bonded pair list around coordinates x. */
+  private buildPairList(x: Float64Array): void {
+    const n = this.n, nbrs = this.nbrs, cut2 = this.listCut2;
     const pi: number[] = [], pj: number[] = [], px2: number[] = [], pd: number[] = [], pq: number[] = [];
+    const q = this.atQ, X1 = this.atX1, D1 = this.atD1;
     const stamp = new Int32Array(n).fill(-1);
     for (let i = 0; i < n; i++) {
       stamp[i] = i;
@@ -253,22 +282,42 @@ export class UFF {
         stamp[j] = i;
         for (const k of nbrs[j]) stamp[k] = i;
       }
+      const xi = x[3 * i], yi = x[3 * i + 1], zi = x[3 * i + 2];
       for (let j = i + 1; j < n; j++) {
         if (stamp[j] === i) continue;
-        const dx = x[3 * i] - x[3 * j], dy = x[3 * i + 1] - x[3 * j + 1], dz = x[3 * i + 2] - x[3 * j + 2];
+        const dx = xi - x[3 * j], dy = yi - x[3 * j + 1], dz = zi - x[3 * j + 2];
         if (dx * dx + dy * dy + dz * dz > cut2) continue;
         pi.push(i);
         pj.push(j);
-        px2.push(params[i].x1 * params[j].x1); // x_ij² with x_ij = √(x_i x_j)
-        pd.push(Math.sqrt(params[i].D1 * params[j].D1));
-        if (charges) pq.push((COULOMB * charges[i] * charges[j]) / eps);
+        px2.push(X1[i] * X1[j]); // x_ij² with x_ij = √(x_i x_j)
+        pd.push(Math.sqrt(D1[i] * D1[j]));
+        if (q) pq.push(this.qScale * q[i] * q[j]);
       }
     }
     this.vI = Int32Array.from(pi);
     this.vJ = Int32Array.from(pj);
     this.vX2 = Float64Array.from(px2);
     this.vD = Float64Array.from(pd);
-    this.vQ = charges ? Float64Array.from(pq) : null;
+    this.vQ = q ? Float64Array.from(pq) : null;
+    this.listX.set(x);
+    this.builds++;
+  }
+
+  /** Rebuilds the pair list if any atom has moved more than half the skin since the last build. */
+  private refreshPairList(x: Float64Array): void {
+    const L = this.listX, h2 = this.halfSkin2;
+    for (let i = 0; i < x.length; i += 3) {
+      const dx = x[i] - L[i], dy = x[i + 1] - L[i + 1], dz = x[i + 2] - L[i + 2];
+      if (dx * dx + dy * dy + dz * dz > h2) {
+        this.buildPairList(x);
+        return;
+      }
+    }
+  }
+
+  /** How many times the non-bonded pair list has been built (for diagnostics and tests). */
+  get pairListBuilds(): number {
+    return this.builds;
   }
 
   /** Numbers of terms of each kind (for diagnostics). */
@@ -409,27 +458,45 @@ export class UFF {
     }
 
     // ── van der Waals (LJ 12-6) and optional Coulomb
+    this.refreshPairList(x);
     const vQ = this.vQ;
+    const rOn2 = this.rOn2, rOff2 = this.rOff2, swDen = 1 / Math.pow(rOff2 - rOn2, 3);
     for (let t = 0; t < this.vI.length; t++) {
       const i = 3 * this.vI[t], j = 3 * this.vJ[t];
       const dx = x[i] - x[j], dy = x[i + 1] - x[j + 1], dz = x[i + 2] - x[j + 2];
-      const r2 = Math.max(dx * dx + dy * dy + dz * dz, 1e-6);
+      const r2raw = dx * dx + dy * dy + dz * dz;
+      if (r2raw >= rOff2) continue;
+      const r2 = Math.max(r2raw, 1e-6);
       const q2 = this.vX2[t] / r2;
       const q6 = q2 * q2 * q2;
       const q12 = q6 * q6;
       const D = this.vD[t];
-      eV += D * (q12 - 2 * q6);
-      let dEdrOverR = (12 * D * (q6 - q12)) / r2;
+      let ev = D * (q12 - 2 * q6);
+      let dv = (12 * D * (q6 - q12)) / r2; // (dE/dr)/r
+      let ee = 0, de = 0;
       if (vQ) {
         const r = Math.sqrt(r2);
         if (this.distDep) {
-          eE += vQ[t] / r2;
-          dEdrOverR += (-2 * vQ[t]) / (r2 * r2);
+          ee = vQ[t] / r2;
+          de = (-2 * vQ[t]) / (r2 * r2);
         } else {
-          eE += vQ[t] / r;
-          dEdrOverR += -vQ[t] / (r2 * r);
+          ee = vQ[t] / r;
+          de = -vQ[t] / (r2 * r);
         }
       }
+      if (r2 > rOn2) {
+        // CHARMM-style switch S(r²) from 1 at rOn to 0 at rOff; (dS/dr)/r = 2 dS/d(r²)
+        const a = rOff2 - r2, b = rOn2 - r2;
+        const S = a * a * (rOff2 + 2 * r2 - 3 * rOn2) * swDen;
+        const dSr = 12 * a * b * swDen;
+        dv = dv * S + ev * dSr;
+        de = de * S + ee * dSr;
+        ev *= S;
+        ee *= S;
+      }
+      eV += ev;
+      eE += ee;
+      const dEdrOverR = dv + de;
       if (g) {
         g[i] += dEdrOverR * dx; g[i + 1] += dEdrOverR * dy; g[i + 2] += dEdrOverR * dz;
         g[j] -= dEdrOverR * dx; g[j + 1] -= dEdrOverR * dy; g[j + 2] -= dEdrOverR * dz;

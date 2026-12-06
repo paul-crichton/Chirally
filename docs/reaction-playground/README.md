@@ -8,7 +8,8 @@ Published version of the plan, with a replay of six benchmark collisions: https:
 
 - **Done:** research, three benchmark campaigns (xTB, ML potentials, in-browser engines), a reviewed decision document (`decision.md`, version 2) and the replay page (`page/`).
 - **Measured on the M4 (5 Dec 2026):** speed benchmark, 20-seed collision ensembles and ORCA DFT barriers. See `m4/RESULTS.md`. The M4 is 2.3–3.4× the cloud machine (16 atoms ≈ 385 fs/s). Collision outcomes are chaotic, so report them as ensembles. GFN2-xTB barriers are 10–16 kcal/mol too low against ωB97M-V. Implicit water fails for OH⁻ even at DFT level.
-- **Not started:** no Playground code exists in `src/` yet.
+- **Phase 1 done (5 Dec 2026):** `src/chem/3d/uff.ts` now uses a Verlet pair list (1.5 Å skin, rebuilt when an atom moves more than half of it). Van der Waals and Coulomb terms switch smoothly to zero between 10 and 12 Å, so the energy is a smooth function of position whatever the list state. `tests/uffNeighbors.test.ts` covers the collision (old code: carbons passed within 0.22 Å), rebuild-independence and smoothness through the switch. Not done: a force cap. That belongs in the Playground integrator, not in `energy()`, because the minimiser needs the true gradient.
+- **Not started:** no Playground code exists in `src/` yet (Phase 2 is next).
 - **Branch:** `claude/cool-noether-4yb04b`. All earlier Chirally work (the arrow-pushing simulator and its review fixes) is committed on it.
 
 ## Decisions the user has made
