@@ -60,3 +60,73 @@ test('a saved engine address that does not answer falls back to this computer', 
   await page.locator('.panel-playground button:has-text("This computer")').click();
   expect(await page.evaluate(() => localStorage.getItem('chirally.playground.engineUrl'))).toBeNull();
 });
+
+/** Draws thiolate + methyl acrylate with the three curved arrows of the Michael addition. */
+async function drawMichaelWithArrows(page: import('@playwright/test').Page): Promise<void> {
+  await page.evaluate(() => {
+    const app = (window as any).chirally;
+    app.insertFromText('C[S-].C=CC(=O)OC', null);
+    app.editor.clearSelection();
+    app.editor.mutate('arrows', (doc: any) => {
+      const atoms = [...doc.atoms.values()];
+      const bonds = [...doc.bonds.values()] as any[];
+      const S = atoms.find((a: any) => a.el === 'S');
+      const co = bonds.find((b) => b.order === 2 && (doc.atoms.get(b.a).el === 'O' || doc.atoms.get(b.b).el === 'O'));
+      const O5 = doc.atoms.get(doc.atoms.get(co.a).el === 'O' ? co.a : co.b);
+      const carbonyl = co.a === O5.id ? co.b : co.a;
+      const cc = bonds.find((b) => b.order === 2 && doc.atoms.get(b.a).el === 'C' && doc.atoms.get(b.b).el === 'C');
+      const deg = (id: number) => bonds.filter((b) => b.a === id || b.b === id).length;
+      const [beta, alpha] = deg(cc.a) === 1 ? [cc.a, cc.b] : [cc.b, cc.a];
+      const ac = bonds.find((b) => (b.a === alpha && b.b === carbonyl) || (b.b === alpha && b.a === carbonyl));
+      const add = (from: any, to: any) => { const id = doc.nextId++; doc.curved.set(id, { id, type: 'curved', electrons: 2, from, to, c1: { t: 0.3, h: -0.4 }, c2: { t: 0.7, h: -0.4 } }); };
+      add({ type: 'atom', id: S.id }, { type: 'between', a: S.id, b: beta });
+      add({ type: 'bond', id: cc.id }, { type: 'bond', id: ac.id });
+      add({ type: 'bond', id: co.id }, { type: 'atom', id: O5.id });
+    });
+  });
+}
+
+test('curved arrows on the drawing steer the run and predict the product', async ({ page }) => {
+  await drawMichaelWithArrows(page);
+  await page.click('button.tab[title="React"]');
+  const panel = page.locator('.panel-playground');
+  await panel.locator('button:has-text("Use drawing")').click();
+  await expect(panel.locator('.pg-note')).toContainText('forms S–C');
+  await expect(panel.locator('.pg-steer')).toBeVisible();
+  await expect(panel.locator('.pg-steer input').first()).toBeChecked();
+  await expect(panel.locator('.pg-result')).toContainText('Your arrows predict');
+  await expect(panel.locator('.pg-result code')).toContainText('[O-]');
+  await expect(panel.locator('.pg-strip')).toContainText('Charge −1');
+});
+
+// Needs the engine to accept this page's origin: it skips under the default config (port 5199, refused by
+// the engine's Origin check) and runs against the dev server on 5173.
+test('with a running engine, an arrow-steered run sends the enolate back to the canvas', async ({ page }) => {
+  test.setTimeout(120000);
+  await drawMichaelWithArrows(page);
+  await page.click('button.tab[title="React"]');
+  const panel = page.locator('.panel-playground');
+  await expect(panel.locator('.pg-dot.pg-ok, .pg-dot.pg-off')).toBeVisible({ timeout: 8000 });
+  test.skip(await panel.locator('.pg-dot.pg-off').count() > 0, 'no local engine running');
+  await panel.locator('button:has-text("Use drawing")').click();
+  await panel.locator('select[aria-label="Medium"]').selectOption('water');
+  await panel.locator('button:has-text("Collide")').click();
+  await expect(panel.locator('.pg-result')).toContainText('The simulation shows', { timeout: 30000 });
+  await expect(panel.locator('.pg-match')).toBeVisible({ timeout: 60000 });
+  await expect(panel.locator('.pg-result .chip')).toHaveText('forced');
+  await panel.locator('button:has-text("Pause")').click();
+  const before = await page.evaluate(() => (window as any).chirally.editor.doc.arrows.size);
+  await panel.locator('button:has-text("Send to canvas")').click();
+  const after = await page.evaluate(() => {
+    const doc = (window as any).chirally.editor.doc;
+    const arrows = [...doc.arrows.values()] as any[];
+    const oMinus = [...doc.atoms.values()].filter((a: any) => a.el === 'O' && a.charge === -1).length;
+    return { n: arrows.length, above: arrows.at(-1)?.above, below: arrows.at(-1)?.below, oMinus };
+  });
+  expect(after.n).toBe(before + 1);
+  expect(after.above).toBe('GFN2-xTB');
+  expect(after.below).toMatch(/^forced · \d+\.\d ps$/);
+  expect(after.oMinus).toBe(1);
+  const shots = (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env.PG_SHOT;
+  if (shots) await page.screenshot({ path: shots + '/full.png' });
+});

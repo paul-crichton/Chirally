@@ -3,6 +3,7 @@
 import { Engine, Solvent } from './engine';
 import { Simulation } from './core';
 import { PlaygroundSystem, fragmentSpec, groupAtoms, hostFragments } from './scene';
+import { Steering, addSteering } from './steer';
 
 /**
  * Electronic temperature (K), fixed for a whole run. 1000 K where the SCF fails at 300 K: gas-phase anions,
@@ -51,9 +52,12 @@ export interface CollideOptions {
   target?: [number, number] | null;
   /** Constant attraction (kcal/mol/Å) between the target pair, released at bond order 0.5. */
   push?: number;
+  /** Arrow steering: pull the bonds the arrows make (and break, if `breaks`). */
+  steer?: Steering | null;
+  breaks?: boolean;
 }
 
-/** Thermalises, fires every other molecule at the first and adds the optional push. Returns the launch energy used. */
+/** Thermalises, fires every other molecule at the first and adds the optional push and arrow steering. Returns the launch energy used. */
 export function startCollision(sim: Simulation, sys: PlaygroundSystem, o: CollideOptions): number {
   sim.thermalize(o.temperature);
   let used = 0;
@@ -64,5 +68,6 @@ export function startCollision(sim: Simulation, sys: PlaygroundSystem, o: Collid
     used = o.energy;
   }
   if (o.push && o.target) sim.addRestraint({ i: o.target[0], j: o.target[1], kind: 'push', force: o.push, releaseAtOrder: 0.5 });
+  if (o.steer) addSteering(sim, sys, o.steer, o.breaks);
   return used;
 }

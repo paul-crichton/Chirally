@@ -43,13 +43,15 @@ export interface PairRestraint {
   k?: number;
   /** Constant force (kcal/mol/Å) for 'push'. */
   force?: number;
-  /** Released (inactive) once the engine's bond order between i and j reaches this. */
+  /** Released (inactive) once the engine's bond order between i and j reaches this (a bond to form). */
   releaseAtOrder?: number;
+  /** Released once the bond order falls to this (a bond to break). */
+  releaseBelowOrder?: number;
   /** Filled in when added: the distance at the moment the restraint was created and the time. */
   r0?: number;
   t0?: number;
   released?: boolean;
-  /** True when the bond formed (order ≥ releaseAtOrder) while this restraint was still active. */
+  /** True when the bond formed (or, for a break restraint, broke) while this restraint was still active. */
   formedWhilePulled?: boolean;
 }
 
@@ -400,10 +402,10 @@ export class Simulation {
   /** Releases restraints whose bond has formed according to the engine's bond orders. */
   private updateRestraints(res: EngineResult): void {
     for (const r of this.restraints) {
-      if (r.released || r.releaseAtOrder === undefined) continue;
+      if (r.released || (r.releaseAtOrder === undefined && r.releaseBelowOrder === undefined)) continue;
       const a = Math.min(r.i, r.j), b = Math.max(r.i, r.j);
       const bo = res.bonds.find((t) => t[0] === a && t[1] === b)?.[2] ?? 0;
-      if (bo >= r.releaseAtOrder) {
+      if ((r.releaseAtOrder !== undefined && bo >= r.releaseAtOrder) || (r.releaseBelowOrder !== undefined && bo <= r.releaseBelowOrder)) {
         r.released = true;
         r.formedWhilePulled = true;
       }

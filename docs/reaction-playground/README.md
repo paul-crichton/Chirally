@@ -37,7 +37,7 @@ Published version of the plan, with a replay of six benchmark collisions: https:
   - **Impact parameter:** for an aimed shot it is measured between the reactive atoms, so 0 keeps them facing. It used to be measured between centres of mass, which knocked the reactive atoms out of line.
   - **Safari:** checked with Playwright's WebKit 26 build. All presets run with no page errors. Headless frame rate: methyl radicals about 160 fs/s, thiolate in water about 50 fs/s. Not yet checked in a real Safari window.
   - Shared run setup in `src/sim/run.ts`, used by both the panel and the acceptance runner.
-  - Arrow-driven steering and product mapping are Phase 4.
+  - Arrow-driven steering and product mapping came in Phase 4 (below).
 - **Phase 3, Mac-side work done (6 Dec 2026); the i5 itself is not set up yet:**
   - **Spin from structure:** unpaired electrons now come from valence, not only from electron-count parity. So `[CH3]` is a doublet, `O=O` or `[O][O]` is a triplet, and the spin menu lists every coupling (CH₃• + O₂: doublet or quartet). A lone radical species starts in its ground state; two or more radicals start low-spin, so they can pair up.
   - **New presets:**
@@ -56,6 +56,13 @@ Published version of the plan, with a replay of six benchmark collisions: https:
     - run `engine/test_engine.py` and `engine/bench_concurrency.py wss://<host>/engine --token … --origin https://<host>`;
     - trust Caddy's root certificate on the Mac;
     - try the address fallback in Safari.
+- **Phase 4 done (7 Dec 2026):** arrow-driven steering and product mapping.
+  - **Steering from curved arrows** (`src/sim/steer.ts`): "Use drawing" reads the first unapplied arrow group on the molecules used, applies it with the mechanism engine and diffs the bonds. Bonds to form become pull restraints (k 161 kcal/mol/Å², 0.5 ps ramp to the bonded length, released at Wiberg order 0.5). Bonds to break are pulled apart only with the opt-in "Also pull breaking bonds apart" (released at 0.25). Hydrogen moves are found from the change in H counts, and the H nearest the acceptor is pulled. The first intermolecular bond to form sets the aim and the 3.6 Å placement.
+  - **Product perception** (`src/sim/perceive.ts`): xyz2mol-style. Connectivity comes from the live solid bonds; integer bond orders, formal charges and radicals are chosen to meet the run's total charge and spin, at the lowest cost against the Wiberg orders and the engine's partial charges. Bond orders are enumerated per conjugated block, and charge and spin are combined by dynamic programming. Intact explicit waters are left out.
+  - **Readout:** "Your arrows predict … / The simulation shows … · held N fs · label", with "Matches, but forced: a match under restraint does not show the mechanism is right". **Send to canvas** puts a drawn reaction's product beside its reactants as a mechanism step (same drawing atoms, labelled arrow "GFN2-xTB" / "forced · 0.5 ps"); presets go in as a reaction scheme.
+  - **New preset:** butadiene + ethylene Diels–Alder, arrow-steered (s-cis diene, two pulls).
+  - **Acceptance (live engine, 5 seeds):** steered Diels–Alder gives cyclohexene 5/5 at about 0.4 ps, labelled forced, peak restraint 14 kcal/mol. Thiolate + acrylate in ALPB water: 4/5 reacted, and every one perceived as `COC([O-])=CCSC`, the enolate with charge −1.
+  - **Tests:** `tests/perceive.test.ts` (15), `tests/steer.test.ts` (4), two new cases in `tests/e2e/playground.spec.ts`. The engine-backed one (arrows → Collide in water → forced match → Send to canvas gives the enolate) skips under the default Playwright config, because the engine refuses origin `localhost:5199`; run it against the dev server on 5173.
 - **Branch:** `claude/cool-noether-4yb04b`. All earlier Chirally work (the arrow-pushing simulator and its review fixes) is committed on it.
 
 ## Decisions the user has made

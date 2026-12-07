@@ -9,7 +9,12 @@ import { Simulation, KB } from '../../sim/core';
 import { BondPerceiver, Perception } from '../../sim/bonds';
 import { PlaygroundSystem, systemFromMol, spinChoices, placeFacing, solvate, cloneSystem, groupOf } from '../../sim/scene';
 import { relaxFragments, startCollision, defaultEtemp } from '../../sim/run';
-import { PRESETS, Preset, buildPreset } from '../../sim/presets';
+import { PRESETS, Preset, buildPreset, presetSteering } from '../../sim/presets';
+import { Steering, arrowSteering, steerTarget } from '../../sim/steer';
+import { frameProduct, heavyAtomMol, FrameProduct } from '../../sim/perceive';
+import { arrowGroups, placeStep, MechanismResult } from '../../doc/mechanism';
+import { insertMol } from '../../doc/document';
+import { Mol } from '../../chem/mol';
 import { PlaygroundView } from '../../sim/view';
 
 const ENGINE_COMMAND = 'uv run --python 3.12 --with tblite==0.8.0 --with numpy --with websockets==15.0.1 engine/chirally_engine.py';
@@ -35,7 +40,20 @@ const STEP_BUDGET_MS = 14;
 
 type Mode = 'idle' | 'relax' | 'collide';
 /** `base` is the system as drawn or built; `sys` is base plus any explicit waters, and is what runs. */
-type Scene = { base: PlaygroundSystem; sys: PlaygroundSystem; preset: Preset | null; target: [number, number] | null; relaxedFor?: string; startX?: Float64Array };
+type Scene = {
+  base: PlaygroundSystem; sys: PlaygroundSystem; preset: Preset | null; target: [number, number] | null;
+  /** Distance (Å) the reactive atoms are placed apart (presets and arrow-steered drawings). */
+  distance?: number;
+  /** Bonds the curved arrows (or the preset) pull together. */
+  steer?: Steering | null;
+  /** Drawing atom id of each system atom (-1 for hydrogens and added waters), for sending products back. */
+  docIds?: Int32Array;
+  /** Reactant SMILES for presets (the left side of the scheme sent to the canvas). */
+  reactants?: string;
+  relaxedFor?: string; startX?: Float64Array;
+};
+/** The structure the simulation currently shows, and since when (fs). */
+type Product = { key: string; fp: FrameProduct; since: number; label: string };
 
 export class PlaygroundPanel {
   el: HTMLElement;
@@ -58,6 +76,11 @@ export class PlaygroundPanel {
   private impactIn: HTMLInputElement;
   private impactOut: HTMLElement;
   private pushCb: HTMLInputElement;
+  private steerCb: HTMLInputElement;
+  private breakCb: HTMLInputElement;
+  private steerRow: HTMLElement;
+  private resultEl: HTMLElement;
+  private product: Product | null = null;
   private runBtn: HTMLButtonElement;
   private scene: Scene | null = null;
   private sim: Simulation | null = null;
@@ -96,8 +119,15 @@ export class PlaygroundPanel {
     this.impactIn = h('input', { type: 'range', min: '0', max: '3', step: '0.1', value: '0', 'aria-label': 'Impact parameter (Å)' }) as HTMLInputElement;
     this.impactOut = h('span', { class: 'pg-val small' });
     this.pushCb = h('input', { type: 'checkbox' }) as HTMLInputElement;
+    this.steerCb = h('input', { type: 'checkbox', checked: true }) as HTMLInputElement;
+    this.breakCb = h('input', { type: 'checkbox' }) as HTMLInputElement;
+    this.steerRow = h('div', { class: 'row-actions wrap pg-steer', hidden: true },
+      h('label', { class: 'check', title: 'Bonds your curved arrows make are pulled together by a weak spring that ramps up over 0.5 ps and lets go as soon as the bond forms. The result is labelled forced if a bond formed while pulled.' }, this.steerCb, 'Steer with my arrows'),
+      h('label', { class: 'check', title: 'Off by default: pulling bonds apart forces the outcome even more.' }, this.breakCb, 'Also pull breaking bonds apart'));
+    this.resultEl = h('div', { class: 'pg-result small', 'aria-live': 'polite' });
     for (const el of [this.energyIn, this.impactIn]) el.addEventListener('input', () => this.updateLabels());
     for (const el of [this.mediumSel, this.spinSel, this.tempIn]) el.addEventListener('change', () => this.stop());
+    for (const el of [this.steerCb, this.breakCb]) el.addEventListener('change', () => this.updateResult());
 
     this.runBtn = h('button', { class: 'btn', onclick: () => this.toggleRun() }, 'Pause') as HTMLButtonElement;
     const check = (label: string, on: boolean, fn: (v: boolean) => void) => {
@@ -120,6 +150,8 @@ export class PlaygroundPanel {
         h('div', { class: 'pg-stage' }, this.canvas, this.statusEl),
         this.plot,
         this.stripEl,
+        this.resultEl,
+        this.steerRow,
         h('div', { class: 'row-actions wrap' },
           h('button', { class: 'btn btn-primary', onclick: () => this.start('collide'), title: 'Fire the second molecule at the first and run dynamics' }, svgEl(ICONS.flask), 'Collide'),
           h('button', { class: 'btn', onclick: () => this.start('relax'), title: 'Minimise continuously; drag atoms to pull them' }, 'Relax'),
@@ -235,6 +267,7 @@ export class PlaygroundPanel {
     this.scene = scene;
     this.sim = null;
     this.perception = null;
+    this.product = null;
     this.trace = [];
     const sys = scene.sys;
     this.perceiver = new BondPerceiver(sys.symbols.length, sys.covRadius);
@@ -250,8 +283,14 @@ export class PlaygroundPanel {
     } else {
       this.mediumSel.value = 'gas';
       this.pushCb.checked = false;
-      this.noteEl.textContent = 'Your drawing: the first molecule is the target, the others are fired at it. Charge comes from formal charges and spin from the electron count.';
+      this.noteEl.textContent = scene.steer
+        ? `Your drawing with its curved arrows (${scene.steer.summary}). The arrows are pulled together as weak springs; charge comes from formal charges and spin from the electron count.`
+        : 'Your drawing: the first molecule is the target, the others are fired at it. Charge comes from formal charges and spin from the electron count. Draw curved arrows to steer the reaction.';
     }
+    this.steerRow.hidden = !scene.steer;
+    this.steerCb.checked = !!scene.steer;
+    this.breakCb.checked = false;
+    this.breakCb.disabled = !scene.steer?.bonds.some((b) => b.kind === 'break');
     this.pushCb.disabled = !scene.target;
     this.impactIn.value = '0';
     this.updateLabels();
@@ -259,13 +298,14 @@ export class PlaygroundPanel {
     this.view && (this.view.opts.radicals = Number(this.spinSel.value) > 0 || sys.radicalFragments > 0);
     this.redraw();
     this.updateStrip();
+    this.updateResult();
   }
 
   private loadPreset(id: string): void {
     const p = PRESETS.find((q) => q.id === id)!;
     const sys = buildPreset(p);
     this.watersSel.value = String(p.waters ?? 0);
-    this.setScene(this.solvate({ base: cloneSystem(sys), sys, preset: p, target: sys.target }));
+    this.setScene(this.solvate({ base: cloneSystem(sys), sys, preset: p, target: sys.target, distance: p.distance, steer: presetSteering(p), reactants: p.smiles }));
   }
 
   /** Rebuilds scene.sys from scene.base with the chosen number of explicit waters. */
@@ -294,10 +334,36 @@ export class PlaygroundPanel {
       const m3 = embed3D(mol, { seed: 7 });
       const sys = systemFromMol(m3);
       if (sys.symbols.length > (this.engine?.maxAtoms ?? 200)) throw new Error(`That is ${sys.symbols.length} atoms; the engine accepts up to ${this.engine?.maxAtoms ?? 200}.`);
+      // drawing atom id → system atom (heavy atoms keep the drawing's ids through embedding)
+      const docIds = new Int32Array(sys.symbols.length).fill(-1);
+      const docIndex = new Map<number, number>();
+      m3.atoms.forEach((a, i) => {
+        if (a.el === 'H' || i >= mol.atoms.length || docIndex.has(a.id)) return;
+        docIndex.set(a.id, i);
+        docIds[i] = a.id;
+      });
+      const steer = this.drawingSteering(docIndex);
+      const target = steer ? steerTarget(steer, sys) : null;
+      const distance = 3.6;
+      if (target) placeFacing(sys, sys.fragmentOf[target[0]], target[0], sys.fragmentOf[target[1]], target[1], distance);
       this.presetSel.value = '';
-      this.setScene(this.solvate({ base: cloneSystem(sys), sys, preset: null, target: null }));
+      this.setScene(this.solvate({ base: cloneSystem(sys), sys, preset: null, target, distance: target ? distance : undefined, steer, docIds }));
+      if (steer?.invalid) toast('Your arrows give an invalid structure (see the Mechanism panel); they still steer, but check them', 'info', 5000);
     } catch (e) {
       toast(e instanceof Error ? e.message : String(e), 'error', 5000);
+    }
+  }
+
+  /** Steering from the curved arrows on the analysed molecules: the first group not yet applied, else the first. */
+  private drawingSteering(docIndex: Map<number, number>): Steering | null {
+    const doc = this.app.editor.doc;
+    const groups = arrowGroups(doc).filter((g) => g.atoms.length && g.atoms.every((id) => docIndex.has(id) || !doc.atoms.has(id) || doc.atoms.get(id)!.el === 'H'));
+    const g = groups.find((x) => !x.applied) ?? groups[0];
+    if (!g) return null;
+    try {
+      return arrowSteering(doc, g.arrows, docIndex);
+    } catch {
+      return null;
     }
   }
 
@@ -324,9 +390,9 @@ export class PlaygroundPanel {
     sys.x.set(scene.startX);
     this.statusEl.textContent = 'Relaxing each molecule with GFN2-xTB…';
     await relaxFragments(eng, sys, (medium === 'water' ? 'water' : null) as Solvent);
-    if (scene.target && scene.preset) {
+    if (scene.target && scene.distance) {
       const [a, b] = scene.target;
-      placeFacing(sys, sys.fragmentOf[a], a, sys.fragmentOf[b], b, scene.preset.distance);
+      placeFacing(sys, sys.fragmentOf[a], a, sys.fragmentOf[b], b, scene.distance);
     }
     scene.relaxedFor = medium;
   }
@@ -366,10 +432,12 @@ export class PlaygroundPanel {
     this.e0 = this.sim.potential;
     this.trace = [];
     this.relaxConverged = false;
+    this.product = null;
     if (mode === 'collide') {
       this.launchEnergy = startCollision(this.sim, sys, {
         temperature, energy: Number(this.energyIn.value), impact: Number(this.impactIn.value), target: this.scene.target,
         push: this.pushCb.checked ? this.scene.preset?.push ?? 11.5 : 0,
+        steer: this.steerCb.checked ? this.scene.steer : null, breaks: this.breakCb.checked,
       });
     }
     this.running = true;
@@ -471,6 +539,104 @@ export class PlaygroundPanel {
     this.view.draw(sim?.x ?? this.scene.sys.x, sim?.result ? this.perception : null, sim?.result?.charges ?? null);
     this.drawPlot();
     this.updateStrip();
+    this.trackProduct();
+  }
+
+  /** Re-perceives the structure whenever the set of solid bonds changes, and remembers since when it has held. */
+  private trackProduct(): void {
+    const sim = this.sim, per = this.perception, scene = this.scene;
+    if (!sim?.result || !per || !scene) return;
+    const solid = per.bonds.filter((b) => b.style !== 'partial');
+    const key = solid.map((b) => `${b.i}-${b.j}`).join(',');
+    const label = this.mode === 'collide' ? sim.biasLabel(this.launchEnergy) : 'relax';
+    if (this.product?.key === key) {
+      if (this.product.label !== label) { this.product.label = label; this.updateResult(); }
+      else this.updateHeld();
+      return;
+    }
+    try {
+      const fp = frameProduct(scene.sys, sim.x, solid.map((b) => [b.i, b.j, b.order]), sim.result.charges, sim.spec.uhf);
+      // a change of bonds that leaves the same structure (a hydrogen bond flickering) keeps its start time
+      const since = this.product?.fp.smiles === fp.smiles ? this.product.since : sim.time;
+      this.product = { key, fp, since, label };
+    } catch {
+      this.product = null;
+    }
+    this.updateResult();
+  }
+
+  private updateHeld(): void {
+    const held = this.resultEl.querySelector('.pg-held');
+    if (held && this.product && this.sim) held.textContent = `held ${Math.max(0, this.sim.time - this.product.since).toFixed(0)} fs`;
+  }
+
+  /** "Your arrows predicted X; the simulation shows Y [label]" and the Send to canvas button. */
+  private updateResult(): void {
+    const scene = this.scene, p = this.product, sim = this.sim;
+    const steer = scene?.steer;
+    const rows: HTMLElement[] = [];
+    if (steer?.predicted) rows.push(h('div', null, h('span', { class: 'muted' }, scene?.preset ? 'Expected: ' : 'Your arrows predict: '), h('code', null, steer.predicted)));
+    if (p && sim) {
+      const labelText = { spontaneous: 'spontaneous', assisted: 'assisted', forced: 'forced', 'high-energy': 'high-energy shot', relax: 'relaxed' }[p.label] ?? p.label;
+      const extra = p.fp.spectatorWaters ? ` + ${p.fp.spectatorWaters} water${p.fp.spectatorWaters > 1 ? 's' : ''}` : '';
+      rows.push(h('div', null, h('span', { class: 'muted' }, 'The simulation shows: '), h('code', null, p.fp.smiles), extra, ' · ',
+        h('span', { class: 'pg-held' }, `held ${Math.max(0, sim.time - p.since).toFixed(0)} fs`), ' · ',
+        h('span', { class: 'chip ' + (p.label === 'spontaneous' || p.label === 'relax' ? '' : 'chip-warn') }, labelText)));
+      if (steer?.predicted) {
+        const same = steer.predicted === p.fp.smiles;
+        rows.push(h('div', { class: same ? 'pg-match' : 'pg-mismatch' }, same
+          ? (p.label === 'forced' ? 'Matches, but forced: a match under restraint does not show the mechanism is right.' : 'Matches the arrows.')
+          : 'Differs from the arrows (so far).'));
+      }
+      if (!p.fp.exact) rows.push(h('div', { class: 'muted' }, 'No charge and spin assignment fits exactly; the closest is shown.'));
+      rows.push(h('div', { class: 'row-actions' },
+        h('button', { class: 'btn btn-small', onclick: () => this.sendToCanvas(), title: 'Add this structure to the drawing, after the reactants, with the honesty label on the arrow' }, 'Send to canvas')));
+    }
+    this.resultEl.replaceChildren(...rows);
+    this.resultEl.hidden = !rows.length;
+  }
+
+  /**
+   * Adds the current structure to the drawing. Drawn reactants get the product beside them as a mechanism step
+   * (same atoms, laid out from the drawing); presets and anything that cannot be mapped go in as a reaction scheme.
+   */
+  private sendToCanvas(): void {
+    const p = this.product, scene = this.scene, sim = this.sim;
+    if (!p || !scene || !sim) return;
+    const labelText = { spontaneous: 'spontaneous', assisted: 'assisted', forced: 'forced', 'high-energy': 'high-energy shot', relax: 'relaxed' }[p.label] ?? p.label;
+    // short lines: the step arrow is only a few bond lengths wide
+    const above = 'GFN2-xTB', below = `${labelText} · ${(sim.time / 1000).toFixed(1)} ps`;
+    const heavy = heavyAtomMol(p.fp.mol);
+    const sysOfHeavy = heavy.atoms.map((a) => p.fp.index[a.id]); // ids are perceived-atom indices
+    const ed = this.app.editor, doc = ed.doc;
+    const ids = scene.docIds;
+    const mapped = ids && sysOfHeavy.length === heavy.atoms.length && sysOfHeavy.every((i) => ids[i] >= 0 && doc.atoms.has(ids[i]));
+    if (mapped) {
+      const mol = heavy.clone();
+      mol.atoms.forEach((a, k) => {
+        const d = doc.atoms.get(ids![sysOfHeavy[k]])!;
+        a.id = d.id; a.x = d.x; a.y = d.y; delete a.z;
+      });
+      const placement = placeStep(doc, { product: mol, reactantAtomIds: mol.atoms.map((a) => a.id), resonance: false } as unknown as MechanismResult);
+      if (placement) {
+        ed.begin();
+        const aid = doc.nextId++;
+        doc.arrows.set(aid, { id: aid, type: 'arrow', ...placement.arrow, above, below });
+        insertMol(doc, placement.mol);
+        const size = 1.4;
+        for (const q of placement.plus) {
+          const id = doc.nextId++;
+          doc.texts.set(id, { id, type: 'text', x: q.x, y: q.y + doc.style.fontSize * size * 0.36, text: '+', size, align: 'center' });
+        }
+        ed.commit('Simulated product');
+        ed.fitToContent(null, 60, this.app.canvasCoveredBottom());
+        toast(`Simulated product added (${labelText})`, 'success');
+        return;
+      }
+    }
+    const left = scene.reactants ?? '';
+    this.app.insertFromText(left ? `${left}>>${p.fp.smiles}` : p.fp.smiles, null, 'Simulated product');
+    toast(`Simulated product added (GFN2-xTB, ${below})`, 'success', 4000);
   }
 
   private updateLabels(): void {

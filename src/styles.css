@@ -1459,4 +1459,10 @@ details.sub[open] > summary::before {
 .pg-field input[type='range'] { width: 100%; accent-color: var(--accent); }
 .pg-val { color: var(--text); font-variant-numeric: tabular-nums; }
 .pg-num { width: 90px; }
+.pg-result { display: flex; flex-direction: column; gap: 3px; padding: 6px 8px; margin: 4px 0; border: 1px solid var(--border); border-radius: var(--radius); background: var(--panel-2); }
+.pg-result code { overflow-wrap: anywhere; }
+.pg-result .row-actions { margin-top: 2px; }
+.pg-held { font-variant-numeric: tabular-nums; }
+.pg-match { color: var(--ok); }
+.pg-mismatch { color: var(--warn); }
 @media (max-width: 520px) { .pg-grid { grid-template-columns: 1fr; } }

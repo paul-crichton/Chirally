@@ -4,7 +4,11 @@
 import { describe, it, expect } from 'vitest';
 import { RemoteEngine } from '../src/sim/engine';
 import { Simulation } from '../src/sim/core';
-import { PRESETS, buildPreset } from '../src/sim/presets';
+import { PRESETS, buildPreset, presetSteering } from '../src/sim/presets';
+import { BondPerceiver } from '../src/sim/bonds';
+import { frameProduct } from '../src/sim/perceive';
+import { plainSmiles } from '../src/sim/steer';
+import { parseSmiles } from '../src/chem/smiles';
 import { placeFacing, spinChoices, solvate, groupOf } from '../src/sim/scene';
 import { relaxFragments, startCollision } from '../src/sim/run';
 
@@ -17,10 +21,12 @@ const HOLD_FS = 400;
 /** `bonded`: every pair must be bonded, unless `anyOf` is set, then at least one of those pairs. */
 type Check = { bonded: [number, number][]; anyOf?: boolean; broken?: [number, number][] };
 /** What counts as "it reacted" for each preset, and how many of RUNS runs must react: [min, max]. */
-const CASES: { id: string; uhf?: number; label?: string; expect: [number, number]; check: (t: [number, number]) => Check }[] = [
+/** `product`: SMILES every reacted run must perceive at the end; `bias`: the honesty label every run must carry. */
+const CASES: { id: string; uhf?: number; label?: string; expect: [number, number]; check: (t: [number, number]) => Check; product?: string; bias?: string }[] = [
   { id: 'bh3-nh3', expect: [RUNS, RUNS], check: (t) => ({ bonded: [t] }) },
   { id: 'thiol-acrylate', expect: [0, RUNS], check: (t) => ({ bonded: [t] }) },
-  { id: 'thiol-acrylate-water', expect: [0, RUNS], check: (t) => ({ bonded: [t] }) },
+  // Phase 4: the adduct comes back as the enolate, charge −1 on oxygen
+  { id: 'thiol-acrylate-water', expect: [1, RUNS], check: (t) => ({ bonded: [t] }), product: 'CSCC=C([O-])OC' },
   { id: 'sn2-push', expect: [RUNS, RUNS], check: (t) => ({ bonded: [t], broken: [[1, 2]] }) },
   { id: 'methyl-radicals', expect: [RUNS, RUNS], check: (t) => ({ bonded: [t] }) },
   { id: 'methyl-radicals', uhf: 2, label: 'methyl-radicals (triplet)', expect: [0, 0], check: (t) => ({ bonded: [t] }) },
@@ -31,6 +37,8 @@ const CASES: { id: string; uhf?: number; label?: string; expect: [number, number
   { id: 'ester-hydroxide-water', expect: [0, RUNS], check: (t) => ({ bonded: [t] }) },
   { id: 'ester-hydroxide-3w', expect: [0, RUNS], check: (t) => ({ bonded: [t] }) },
   { id: 'sn2-water', expect: [0, 1], check: (t) => ({ bonded: [t] }) },
+  // Phase 4: arrow-steered Diels–Alder gives cyclohexene, labelled forced
+  { id: 'diels-alder-steered', expect: [RUNS, RUNS], check: () => ({ bonded: [[0, 4], [3, 5]] }), product: 'C1=CCCCC1', bias: 'forced' },
 ];
 
 const order = (sim: Simulation, i: number, j: number) =>
@@ -49,7 +57,8 @@ describe.skipIf(!URL || !env.CHIRALLY_ACCEPT)('Playground presets: acceptance ag
       const x0 = Float64Array.from(sys.x);
       const chk = c.check(sys.target);
       const ok = (s: Simulation) => (chk.anyOf ? chk.bonded.some(([i, j]) => order(s, i, j) >= 0.5) : chk.bonded.every(([i, j]) => order(s, i, j) >= 0.5)) && (chk.broken ?? []).every(([i, j]) => order(s, i, j) < 0.3);
-      let reacted = 0, transient = 0, fails = 0, tPeak = 0, msStep = 0, labels = new Set<string>();
+      let reacted = 0, transient = 0, fails = 0, tPeak = 0, msStep = 0, peakBias = 0, labels = new Set<string>();
+      const products = new Set<string>();
       const times: number[] = [];
       for (let r = 0; r < RUNS; r++) {
         const sim = new Simulation(eng, {
@@ -63,15 +72,22 @@ describe.skipIf(!URL || !env.CHIRALLY_ACCEPT)('Playground presets: acceptance ag
           for (let k = 0; k < 600 && info.maxForce > 0.5; k++) info = await sim.stepRelax();
           hit = ok(sim);
         } else {
-          const used = startCollision(sim, sys, { temperature: 300, energy: p.energy, target: sys.target, push: p.push });
+          const used = startCollision(sim, sys, { temperature: 300, energy: p.energy, target: sys.target, push: p.push, steer: presetSteering(p) });
+          const perceiver = new BondPerceiver(sys.symbols.length, sys.covRadius);
           while (sim.time < MAX_FS) {
             const info = await sim.stepMD();
+            const per = perceiver.update(sim.x, sim.result!.bonds, sim.result!.charges);
+            if (c.product && sim.time - held >= HOLD_FS - 1 && held >= 0) {
+              const solid = per.bonds.filter((b) => b.style !== 'partial').map((b) => [b.i, b.j, b.order] as [number, number, number]);
+              products.add(frameProduct(sys, sim.x, solid, sim.result!.charges, sim.spec.uhf).smiles);
+            }
             tPeak = Math.max(tPeak, info.temperature);
             if (ok(sim)) { ever = true; if (held < 0) held = sim.time; if (sim.time - held >= HOLD_FS) break; } else held = -1;
           }
           hit = held >= 0 && sim.time - held >= Math.min(HOLD_FS, MAX_FS - held) - 1e-9;
           if (hit) times.push(held);
           labels.add(sim.biasLabel(used));
+          peakBias = Math.max(peakBias, sim.peakBias);
         }
         msStep += (performance.now() - t0) / Math.max(1, sim.steps);
         fails += sim.scfFailures;
@@ -81,12 +97,15 @@ describe.skipIf(!URL || !env.CHIRALLY_ACCEPT)('Playground presets: acceptance ag
       eng.close();
       const line = `${(c.label ?? c.id).padEnd(28)} ${reacted}/${RUNS} reacted` + (transient ? ` (+${transient} formed then broke)` : '') +
         (times.length ? `, first at ${times.map((t) => Math.round(t)).join('/')} fs` : '') +
-        `; ${[...labels].join(', ') || 'relax'}; peak ${Math.round(tPeak)} K; ${(msStep / RUNS).toFixed(1)} ms/step; SCF failures ${fails}`;
+        `; ${[...labels].join(', ') || 'relax'}` + (peakBias > 0.05 ? ` (peak restraint ${peakBias.toFixed(1)} kcal/mol)` : '') +
+        (products.size ? `; product ${[...products].join(' | ')}` : '') + `; peak ${Math.round(tPeak)} K; ${(msStep / RUNS).toFixed(1)} ms/step; SCF failures ${fails}`;
       table.push(line);
       console.log(line);
       expect(fails).toBe(0);
       expect(reacted).toBeGreaterThanOrEqual(c.expect[0]);
       expect(reacted).toBeLessThanOrEqual(c.expect[1]);
+      if (c.product && reacted) expect([...products]).toEqual([plainSmiles(parseSmiles(c.product))]);
+      if (c.bias) expect([...labels]).toEqual([c.bias]);
     }, 900000);
   }
 

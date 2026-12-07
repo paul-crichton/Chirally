@@ -25,6 +25,12 @@ export interface Preset {
   waters?: number;
   /** Aim at a hydrogen on atom pair[1] instead of the atom itself (hydrogen abstraction). */
   viaH?: boolean;
+  /** Bonds to pull together, as curved arrows would ([atom, atom] pairs, heavy-atom SMILES order). */
+  steer?: [number, number][];
+  /** What the arrows predict (SMILES), for the "predicted vs simulated" readout. */
+  predicts?: string;
+  /** Set a dihedral after embedding: [a, b, c, d, degrees] (e.g. an s-cis diene). */
+  dihedral?: [number, number, number, number, number];
   /** What the user should expect and why it may mislead. */
   note: string;
 }
@@ -76,6 +82,11 @@ export const PRESETS: Preset[] = [
     note: 'The same saponification step with three water molecules hydrogen-bonded to the hydroxide, inside implicit water. The hydroxide now has to shed part of its solvation shell to attack, which is what makes the real reaction slow (ΔG‡ ≈ 18.8 kcal/mol). It added in 0 of 5 test runs, against 5 of 5 with implicit water alone. That is the right direction, not a barrier: three waters is a minimal shell, and a longer run could still react.',
   },
   {
+    id: 'diels-alder-steered', title: 'Butadiene + ethylene Diels–Alder (arrow-steered)', smiles: 'C=CC=C.C=C', pair: [0, 4], distance: 3.6,
+    mode: 'collide', energy: 0, solvent: null, etemp: 300, steer: [[0, 4], [3, 5]], predicts: 'C1=CCCCC1', dihedral: [0, 1, 2, 3, 0],
+    note: 'The three arrows of a Diels–Alder become two pulls (C1–C6 and C4–C5) that ramp over 0.5 ps and let go once each bond forms. Cyclohexene formed in 5 of 5 test runs, at about 0.4 ps, but it is forced: the pull does the work (peak restraint about 14 kcal/mol from this s-cis start at 3.6 Å; 48–50 in the earlier benchmark from farther away). The real barrier is about 26 kcal/mol; GFN2-xTB puts it near 5. A match under restraint does not show the mechanism is right.',
+  },
+  {
     id: 'sn2-water', title: 'OH⁻ + CH₃Cl (water vs gas)', smiles: '[OH-].CCl', pair: [0, 1], distance: 3.2,
     mode: 'collide', energy: 3, solvent: 'water', etemp: 300,
     note: 'In implicit water nothing happens (0 of 5 test runs here, 0 of 20 in the ensemble), as expected: in water this substitution is slow. Switch the medium to gas phase to see substitution and proton-transfer channels compete.',
@@ -85,10 +96,63 @@ export const PRESETS: Preset[] = [
 import { parseSmiles } from '../chem/smiles';
 import { embed3D } from '../chem/3d/index';
 import { PlaygroundSystem, systemFromMol, placeFacing } from './scene';
+import { Mol } from '../chem/mol';
+import { Steering, plainSmiles } from './steer';
+
+/** Rotates the part of the molecule on c's side of bond b–c so the dihedral a–b–c–d becomes `deg`. */
+export function setDihedral(m: Mol, a: number, b: number, c: number, d: number, deg: number): void {
+  const P = (i: number) => [m.atoms[i].x, m.atoms[i].y, m.atoms[i].z ?? 0];
+  const sub = (u: number[], v: number[]) => u.map((t, k) => t - v[k]);
+  const cross = (u: number[], v: number[]) => [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+  const dot = (u: number[], v: number[]) => u[0] * v[0] + u[1] * v[1] + u[2] * v[2];
+  const dihedral = () => {
+    const b1 = sub(P(b), P(a)), b2 = sub(P(c), P(b)), b3 = sub(P(d), P(c));
+    const n1 = cross(b1, b2), n2 = cross(b2, b3);
+    const m1 = cross(n1, b2.map((t) => t / Math.hypot(...b2)));
+    return Math.atan2(dot(m1, n2), dot(n1, n2));
+  };
+  // atoms on c's side of the b–c bond
+  const side = new Set<number>([c]);
+  const stack = [c];
+  while (stack.length) {
+    const i = stack.pop()!;
+    for (const j of m.neighbors(i)) if (!side.has(j) && !(i === c && j === b)) { side.add(j); stack.push(j); }
+  }
+  if (side.has(b)) return; // b–c is in a ring
+  const o = P(b), axis = sub(P(c), o);
+  const L = Math.hypot(...axis);
+  const k = axis.map((t) => t / L);
+  const rotate = (angle: number) => {
+    const cs = Math.cos(angle), sn = Math.sin(angle);
+    for (const i of side) {
+      const v = sub(P(i), o);
+      const kv = cross(k, v), kd = dot(k, v);
+      const r = v.map((t, q) => t * cs + kv[q] * sn + k[q] * kd * (1 - cs));
+      m.atoms[i].x = r[0] + o[0]; m.atoms[i].y = r[1] + o[1]; m.atoms[i].z = r[2] + o[2];
+    }
+  };
+  const want = (deg * Math.PI) / 180;
+  const wrap = (t: number) => Math.atan2(Math.sin(t), Math.cos(t));
+  const delta = wrap(want - dihedral());
+  rotate(delta);
+  // the rotation sense depends on the dihedral sign convention: undo and turn the other way if it moved away
+  if (Math.abs(wrap(dihedral() - want)) > 1e-3) rotate(-2 * delta);
+}
+
+/** The preset's steering plan (its built-in "arrows"), or null. */
+export function presetSteering(p: Preset): Steering | null {
+  if (!p.steer?.length) return null;
+  return {
+    bonds: p.steer.map(([i, j]) => ({ i, j, kind: 'form' as const })),
+    predicted: p.predicts ? plainSmiles(parseSmiles(p.predicts)) : null,
+    summary: `pulls ${p.steer.length} bond${p.steer.length > 1 ? 's' : ''} together`,
+  };
+}
 
 /** Builds the 3D system for a preset: UFF-embedded fragments, reactive atoms facing at the preset distance. */
 export function buildPreset(p: Preset, seed = 7): PlaygroundSystem & { target: [number, number] } {
   const mol = embed3D(parseSmiles(p.smiles), { seed });
+  if (p.dihedral) setDihedral(mol, ...p.dihedral);
   const sys = systemFromMol(mol);
   const a = p.pair[0];
   let b = p.pair[1];
