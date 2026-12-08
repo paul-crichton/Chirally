@@ -1459,9 +1459,14 @@ details.sub[open] > summary::before {
 .pg-field input[type='range'] { width: 100%; accent-color: var(--accent); }
 .pg-val { color: var(--text); font-variant-numeric: tabular-nums; }
 .pg-num { width: 90px; }
-.pg-result { display: flex; flex-direction: column; gap: 3px; padding: 6px 8px; margin: 4px 0; border: 1px solid var(--border); border-radius: var(--radius); background: var(--panel-2); }
+.pg-result, .pg-path { display: flex; flex-direction: column; gap: 3px; padding: 6px 8px; margin: 4px 0; border: 1px solid var(--border); border-radius: var(--radius); background: var(--panel-2); }
 .pg-result code { overflow-wrap: anywhere; }
+.pg-result[hidden], .pg-path[hidden] { display: none; }
 .pg-result .row-actions { margin-top: 2px; }
+.pg-path-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pg-path .pg-path-plot { height: 112px; margin-top: 2px; }
+.pg-path-controls { align-items: center; }
+.pg-path-controls input[type=range] { flex: 1; min-width: 0; }
 .pg-held { font-variant-numeric: tabular-nums; }
 .pg-match { color: var(--ok); }
 .pg-mismatch { color: var(--warn); }

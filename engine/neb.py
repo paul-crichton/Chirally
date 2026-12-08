@@ -1,0 +1,279 @@
+"""Minimum-energy paths for the Chirally engine: IDPP interpolation plus climbing-image NEB, in plain numpy.
+
+Units: Å and kcal/mol (forces in kcal/mol/Å). `efunc(x)` takes an (n, 3) array and returns (energy, gradient).
+
+- IDPP (Smidstrup et al., J. Chem. Phys. 140, 214106, 2014): the starting path interpolates every
+  interatomic distance linearly between the end points, which avoids atoms passing through each other.
+- NEB with the improved tangent (Henkelman and Jónsson, J. Chem. Phys. 113, 9978, 2000) and a climbing
+  image (Henkelman, Uberuaga and Jónsson, J. Chem. Phys. 113, 9901, 2000), optimised with FIRE
+  (Bitzek et al., Phys. Rev. Lett. 97, 170201, 2006).
+"""
+import numpy as np
+
+
+class Cancelled(Exception):
+    pass
+
+
+def kabsch_align(mobile, ref, weights=None):
+    """Rigidly rotates and translates `mobile` (n, 3) onto `ref` (proper rotation, no reflection)."""
+    w = np.ones(len(ref)) if weights is None else np.asarray(weights, float)
+    w = w / w.sum()
+    cm, cr = (w[:, None] * mobile).sum(0), (w[:, None] * ref).sum(0)
+    A, B = mobile - cm, ref - cr
+    H = (w[:, None] * A).T @ B
+    U, _, Vt = np.linalg.svd(H)
+    d = np.sign(np.linalg.det(Vt.T @ U.T))
+    R = Vt.T @ np.diag([1.0, 1.0, d]) @ U.T
+    return A @ R.T + cr
+
+
+def _dist(x):
+    d = x[:, None, :] - x[None, :, :]
+    r = np.sqrt((d * d).sum(-1))
+    return d, r
+
+
+def idpp_efunc(dR, dP, t):
+    """IDPP objective for an image at fraction t: S = sum_{i<j} (r_ij - r*_ij)^2 / r_ij^4."""
+    target = (1 - t) * dR + t * dP
+    n = len(dR)
+    iu = np.triu_indices(n, 1)
+
+    def f(x):
+        d, r = _dist(x)
+        r = r + np.eye(n)
+        diff = r - target
+        w = r ** -4
+        e = (w * diff * diff)[iu].sum()
+        # dS/dr = 2 w diff - 4 w diff^2 / r
+        g_r = 2 * w * diff - 4 * w * diff * diff / r
+        np.fill_diagonal(g_r, 0.0)
+        g = ((g_r / r)[:, :, None] * d).sum(1)
+        return e, g
+    return f
+
+
+def fire(x0, force_fn, fmax, max_steps, max_move=0.2, dt=0.02, dt_max=0.2, check=None):
+    """
+    FIRE minimiser on a flat coordinate array; `force_fn(x)` returns (forces, max force for convergence).
+    Time steps are for kcal/mol and Å with unit masses: ASE's 0.1/1.0 are for eV, and forces in kcal/mol are
+    23x larger, so the stable step for a C–H stretch is ~sqrt(23) ≈ 5x shorter.
+    """
+    x = x0.copy()
+    v = np.zeros_like(x)
+    a, n_pos = 0.1, 0
+    f, fm = force_fn(x)
+    steps = 0
+    for steps in range(1, max_steps + 1):
+        if fm < fmax:
+            break
+        if check:
+            check(steps)
+        p = (f * v).sum()
+        if p > 0:
+            fn = np.linalg.norm(f)
+            v = (1 - a) * v + a * f * np.linalg.norm(v) / max(fn, 1e-12)
+            n_pos += 1
+            if n_pos > 5:
+                dt, a = min(dt * 1.1, dt_max), a * 0.99
+        else:
+            v[:] = 0
+            dt, a, n_pos = dt * 0.5, 0.1, 0
+        v = v + dt * f
+        dx = dt * v
+        # cap each atom's move
+        d3 = dx.reshape(-1, 3)
+        norm = np.linalg.norm(d3, axis=1).max()
+        if norm > max_move:
+            dx *= max_move / norm
+            v *= max_move / norm
+        x = x + dx
+        f, fm = force_fn(x)
+    return x, fm, steps
+
+
+def interpolate_linear(R, P, n_images):
+    return [R + (P - R) * k / (n_images - 1) for k in range(n_images)]
+
+
+def neb(images, efuncs, k=2.3, climb=True, fmax=1.0, max_iter=400, climb_after=1e9, progress=None, check=None,
+        dt=0.02, dt_max=0.2):
+    """
+    Climbing-image NEB. `images` is a list of (n, 3) arrays whose ends stay fixed; `efuncs[m]` evaluates
+    image m (one per image, so each can keep its own wavefunction). k is the spring constant (kcal/mol/Å²;
+    2.3 = 0.1 eV/Å²). The climbing image switches on once the path's max force falls below `climb_after`
+    or after a third of `max_iter`.
+    Returns dict(images, energies, converged, iterations, fmax, climbing).
+    """
+    M = len(images)
+    n = images[0].shape[0]
+    E = np.zeros(M)
+    G = [None] * M
+    for m in (0, M - 1):
+        E[m], G[m] = efuncs[m](images[m])
+    state = {"climb": None, "iter": 0}
+
+    def forces(flat):
+        X = [images[0]] + list(flat.reshape(M - 2, n, 3)) + [images[-1]]
+        for m in range(1, M - 1):
+            E[m], G[m] = efuncs[m](X[m])
+        F = np.zeros((M - 2, n, 3))
+        imax = int(np.argmax(E[1:-1])) + 1
+        for m in range(1, M - 1):
+            tp, tm = X[m + 1] - X[m], X[m] - X[m - 1]
+            if E[m + 1] > E[m] > E[m - 1]:
+                tau = tp
+            elif E[m + 1] < E[m] < E[m - 1]:
+                tau = tm
+            else:
+                dmax = max(abs(E[m + 1] - E[m]), abs(E[m - 1] - E[m]))
+                dmin = min(abs(E[m + 1] - E[m]), abs(E[m - 1] - E[m]))
+                if E[m + 1] > E[m - 1]:
+                    tau = tp * dmax + tm * dmin
+                else:
+                    tau = tp * dmin + tm * dmax
+            tau = tau / max(np.linalg.norm(tau), 1e-12)
+            fpot = -G[m]
+            if state["climb"] == m:
+                F[m - 1] = fpot - 2 * (fpot * tau).sum() * tau
+            else:
+                fperp = fpot - (fpot * tau).sum() * tau
+                fspring = k * (np.linalg.norm(tp) - np.linalg.norm(tm)) * tau
+                F[m - 1] = fperp + fspring
+        fm = float(np.linalg.norm(F, axis=2).max())
+        state["iter"] += 1
+        if climb and state["climb"] is None and (fm < climb_after or state["iter"] > max_iter // 3):
+            state["climb"] = imax
+            fm = max(fm, fmax + 1e-9)  # take at least one more step with the climbing image on
+        elif state["climb"] is not None:
+            state["climb"] = imax
+        if progress:
+            progress(state["iter"], E.copy(), fm, state["climb"])
+        return F.ravel(), fm
+
+    flat0 = np.concatenate([x.ravel() for x in images[1:-1]])
+    flat, fm, steps = fire(flat0, forces, fmax, max_iter, dt=dt, dt_max=dt_max, check=check)
+    X = [images[0]] + list(flat.reshape(M - 2, n, 3)) + [images[-1]]
+    return {"images": X, "energies": E.copy(), "converged": fm < fmax, "iterations": steps, "fmax": fm,
+            "climbing": state["climb"]}
+
+
+def idpp_path(R, P, n_images, max_iter=300):
+    """Starting path: linear interpolation relaxed on the IDPP surface with NEB springs (no climbing image)."""
+    _, dR = _dist(R)
+    _, dP = _dist(P)
+    images = interpolate_linear(R, P, n_images)
+    efuncs = [idpp_efunc(dR, dP, m / (n_images - 1)) for m in range(n_images)]
+    # the IDPP objective is unitless: ASE-sized time steps
+    out = neb(images, efuncs, k=0.1, climb=False, fmax=0.01, max_iter=max_iter, dt=0.1, dt_max=1.0)
+    return out["images"]
+
+
+def relax(x0, efunc, fmax=0.5, max_steps=300, check=None):
+    """Relaxes one structure (used for the path end points)."""
+    n = x0.shape[0]
+    last = {}
+
+    def forces(flat):
+        e, g = efunc(flat.reshape(n, 3))
+        last["e"] = e
+        f = -g
+        return f.ravel(), float(np.linalg.norm(f, axis=1).max())
+
+    flat, fm, steps = fire(x0.ravel(), forces, fmax, max_steps, check=check)
+    return flat.reshape(n, 3), last["e"], fm, steps
+
+
+def drive_value(x, pairs):
+    """Reaction coordinate: sum of forming-bond lengths minus sum of breaking-bond lengths (pairs: (i, j, +1|-1))."""
+    return sum(s * np.linalg.norm(x[i] - x[j]) for i, j, s in pairs)
+
+
+def driven_scan(R, P, pairs, efunc, step=0.1, k=300.0, fmax=0.3, max_steps=600, max_points=80, check=None, progress=None):
+    """
+    Relaxed scan from R towards P along the driving coordinate (see drive_value), with a stiff harmonic
+    restraint on it and every other degree of freedom relaxed. Each point starts from the previous one, so the
+    scan follows one continuous path; P is appended at the end (any conformer change is left to the band).
+    Returns (points, energies without the restraint, coordinate values).
+    """
+    x0, x1 = drive_value(R, pairs), drive_value(P, pairs)
+    n = max(2, min(max_points, int(np.ceil(abs(x1 - x0) / step))))
+    pts, es, xs = [R], [efunc(R)[0]], [x0]
+    x = R.copy()
+
+    def restrained(target):
+        def f(y):
+            e, g = efunc(y)
+            dev = drive_value(y, pairs) - target
+            gr = np.zeros_like(y)
+            for i, j, s in pairs:
+                d = y[i] - y[j]
+                u = d / np.linalg.norm(d)
+                gr[i] += s * u
+                gr[j] -= s * u
+            return e + k * dev * dev, g + 2 * k * dev * gr
+        return f
+
+    for m in range(1, n):
+        target = x0 + (x1 - x0) * m / n
+        # the restraint alone moves the structure: steering it towards P's exact geometry as well would
+        # squeeze any conformer change (a ring flip) into the last few steps and make a spike
+        x, _, _, _ = relax(x, restrained(target), fmax=fmax, max_steps=max_steps, check=check)
+        pts.append(x)
+        es.append(efunc(x)[0])
+        xs.append(drive_value(x, pairs))
+        if progress:
+            progress(m, n, es)
+    pts.append(P)
+    es.append(efunc(P)[0])
+    xs.append(x1)
+    return pts, es, xs
+
+
+def subsample(points, n):
+    """n points spread evenly by arc length along a list of geometries (ends kept)."""
+    seg = [np.linalg.norm(points[q + 1] - points[q]) for q in range(len(points) - 1)]
+    s = np.concatenate([[0.0], np.cumsum(seg)])
+    picks = sorted({int(np.argmin(np.abs(s - t))) for t in np.linspace(0, s[-1], n)})
+    return picks
+
+
+def drive_gradient(x, pairs):
+    """Gradient of drive_value with respect to the coordinates, (n, 3)."""
+    g = np.zeros_like(x)
+    for i, j, s in pairs:
+        d = x[i] - x[j]
+        u = d / np.linalg.norm(d)
+        g[i] += s * u
+        g[j] -= s * u
+    return g
+
+
+def climb_saddle(x0, direction, efunc, fmax=1.0, max_iter=400, check=None, progress=None):
+    """
+    Refines a saddle point from x0: climbs along `direction(x)` (a unit-free vector field, e.g. the gradient
+    of the driving coordinate) and relaxes every perpendicular direction: the climbing-image force with a
+    tangent we choose. A converged point has all forces ~0, so it is a true stationary point whatever the
+    direction was; the direction only decides which saddle the climb heads for.
+    """
+    n = x0.shape[0]
+    last = {"e": None}
+    it = [0]
+
+    def forces(flat):
+        x = flat.reshape(n, 3)
+        e, g = efunc(x)
+        t = direction(x).ravel()
+        t = t / np.linalg.norm(t)
+        f = -g.ravel()
+        last["e"] = e
+        F = f - 2 * (f @ t) * t
+        it[0] += 1
+        fm = float(np.linalg.norm(f.reshape(n, 3), axis=1).max())   # convergence on the true forces
+        if progress:
+            progress(it[0], e, fm)
+        return F, fm
+
+    flat, fm, steps = fire(x0.ravel(), forces, fmax, max_iter, max_move=0.1, check=check)
+    return flat.reshape(n, 3), last["e"], fm, steps

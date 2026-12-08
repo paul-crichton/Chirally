@@ -130,3 +130,35 @@ test('with a running engine, an arrow-steered run sends the enolate back to the 
   const shots = (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env.PG_SHOT;
   if (shots) await page.screenshot({ path: shots + '/full.png' });
 });
+
+// Engine-backed like the test above (skips without an engine that accepts this origin).
+test('with a running engine, Energy profile computes a path and scrubs through it', async ({ page }) => {
+  test.setTimeout(240000);
+  await page.goto('/');
+  await page.click('button.tab[title="React"]');
+  const panel = page.locator('.panel-playground');
+  await expect(panel.locator('.pg-dot.pg-ok, .pg-dot.pg-off')).toBeVisible({ timeout: 8000 });
+  test.skip(await panel.locator('.pg-dot.pg-off').count() > 0, 'no local engine running');
+  await panel.locator('select[aria-label="Experiment"]').selectOption('diels-alder-steered');
+  await panel.locator('button:has-text("Collide")').click();
+  const profile = panel.locator('button:has-text("Energy profile")');
+  await expect(profile).toBeVisible({ timeout: 90000 });
+  await expect(panel.locator('.pg-match')).toBeVisible({ timeout: 60000 });
+  await profile.click();
+  const box = panel.locator('.pg-path');
+  await expect(box).toBeVisible();
+  await expect(box).toContainText(/Relaxing|Scanning|elastic band|saddle/);
+  await expect(box).toContainText('Converged', { timeout: 180000 });
+  await expect(box).toContainText('Pathway shape only');
+  await expect(box).not.toContainText('kcal/mol vs');
+  const slider = box.locator('input[type=range]');
+  await expect(slider).toBeEnabled();
+  const max = Number(await slider.getAttribute('max'));
+  expect(max).toBeGreaterThanOrEqual(10);
+  await slider.fill('0');
+  await slider.fill(String(max));
+  const shots = (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env.PG_SHOT;
+  if (shots) await page.screenshot({ path: shots + '/path.png' });
+  await box.locator('button:has-text("Close")').click();
+  await expect(box).toBeHidden();
+});

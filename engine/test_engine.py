@@ -98,6 +98,38 @@ async def run():
                                 numbers=[8, 1], positions=[0, 0, 0, 0, 0, 0.97]))
         check("hydroxide in ALPB water keeps charge -1 on O-H", r.get("op") == "result" and abs(sum(r["charges"]) + 1) < 1e-3)
 
+        # path job (NEB) in the background: progress arrives, the session's own computes still answer, and
+        # the result has one structure per image. Cl- + CH3Cl, mirror-image ends.
+        import math
+        h = [[0.36, 1.03 * math.cos(a), 1.03 * math.sin(a)] for a in (0, 2 * math.pi / 3, 4 * math.pi / 3)]
+        R = [0, 0, 0, -1.8, 0, 0, *h[0], *h[1], *h[2], 3.2, 0, 0]
+        P = [-v if k % 3 == 0 else v for k, v in enumerate(R)]
+        P[3:6], P[15:18] = P[15:18], P[3:6]
+        spec = dict(numbers=[6, 17, 1, 1, 1, 17], charge=-1, uhf=0, solvent=None, etemp=1000)
+        await ws.send(json.dumps(dict(op="neb", id=401, reactant=R, product=P, images=7, **spec)))
+        await ws.send(json.dumps(dict(op="compute", id=402, positions=[0, 0, 0, 0, 0, 0.97])))
+        seen, order, final = set(), [], None
+        while final is None:
+            m = json.loads(await ws.recv())
+            order.append(m.get("op"))
+            if m.get("op") == "progress":
+                seen.add(m.get("stage"))
+            elif m.get("id") == 401:
+                final = m
+        ok = final.get("op") == "path" and len(final["images"]) >= 7 and len(final["bonds"]) == len(final["images"])
+        check("path job returns a converged path", ok and final["converged"] and final["scfFailures"] == 0,
+              f"{len(final.get('images', []))} images, stages {sorted(seen)}, {final.get('ms')} ms, drive {final.get('drive')}")
+        check("compute answers while a path job runs", "result" in order and order.index("result") < len(order) - 1)
+        await ws.send(json.dumps(dict(op="neb", id=403, reactant=R, product=P, images=7, **spec)))
+        await ws.send(json.dumps(dict(op="cancel", job=403)))
+        while True:
+            m = json.loads(await ws.recv())
+            if m.get("id") == 403 and m.get("op") != "progress":
+                break
+        check("a cancelled path job says so", m.get("code") == "cancelled", str(m)[:120])
+        r = await call(ws, dict(op="neb", id=404, reactant=R[:-3], product=P, **spec))
+        check("a path with mismatched structures is refused", r.get("code") == "bad_request", str(r)[:120])
+
     # capacity: 3 sessions allowed (set in main), 2 compute slots; the fourth session is refused,
     # and three sessions computing at once all get answers (one waits for a free slot)
     held = [await connect(URL, origin=ORIGIN) for _ in range(3)]

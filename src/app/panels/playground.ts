@@ -4,7 +4,8 @@ import type { App } from '../app';
 import { h, svgEl, toast } from '../dom';
 import { ICONS } from '../icons';
 import { embed3D } from '../../chem/3d/index';
-import { RemoteEngine, EngineError, defaultEngineUrl, Solvent } from '../../sim/engine';
+import { RemoteEngine, EngineError, defaultEngineUrl, Solvent, PathResult, PathProgress } from '../../sim/engine';
+import { pathEndpoints } from '../../sim/path';
 import { Simulation, KB } from '../../sim/core';
 import { BondPerceiver, Perception } from '../../sim/bonds';
 import { PlaygroundSystem, systemFromMol, spinChoices, placeFacing, solvate, cloneSystem, groupOf } from '../../sim/scene';
@@ -54,6 +55,16 @@ type Scene = {
 };
 /** The structure the simulation currently shows, and since when (fs). */
 type Product = { key: string; fp: FrameProduct; since: number; label: string };
+/** An energy profile being computed or shown: the path, the image on screen and its bonds. */
+type PathState = {
+  job: { cancel: () => void } | null;
+  res: PathResult | null;
+  /** Live energies while the NEB runs. */
+  live: number[] | null;
+  k: number;
+  status: string;
+  medium: string;
+};
 
 export class PlaygroundPanel {
   el: HTMLElement;
@@ -81,6 +92,15 @@ export class PlaygroundPanel {
   private steerRow: HTMLElement;
   private resultEl: HTMLElement;
   private product: Product | null = null;
+  /** First structure perceived in this run: a profile is offered once the simulation shows something else. */
+  private startSmiles: string | null = null;
+  private path: PathState | null = null;
+  private pathEl: HTMLElement;
+  private pathPlot: HTMLCanvasElement;
+  private pathSlider: HTMLInputElement;
+  private pathInfo: HTMLElement;
+  private pathPlayBtn: HTMLButtonElement;
+  private pathTimer = 0;
   private runBtn: HTMLButtonElement;
   private scene: Scene | null = null;
   private sim: Simulation | null = null;
@@ -125,6 +145,17 @@ export class PlaygroundPanel {
       h('label', { class: 'check', title: 'Bonds your curved arrows make are pulled together by a weak spring that ramps up over 0.5 ps and lets go as soon as the bond forms. The result is labelled forced if a bond formed while pulled.' }, this.steerCb, 'Steer with my arrows'),
       h('label', { class: 'check', title: 'Off by default: pulling bonds apart forces the outcome even more.' }, this.breakCb, 'Also pull breaking bonds apart'));
     this.resultEl = h('div', { class: 'pg-result small', 'aria-live': 'polite' });
+    this.pathPlot = h('canvas', { class: 'pg-plot pg-path-plot', 'aria-hidden': 'true' }) as HTMLCanvasElement;
+    this.pathSlider = h('input', { type: 'range', min: '0', max: '10', step: '1', value: '0', 'aria-label': 'Position along the path' }) as HTMLInputElement;
+    this.pathSlider.addEventListener('input', () => { this.stopPathPlay(); this.showImage(Number(this.pathSlider.value)); });
+    this.pathInfo = h('div', { class: 'small', 'aria-live': 'polite' });
+    this.pathPlayBtn = h('button', { class: 'btn btn-small', onclick: () => this.togglePathPlay() }, 'Play') as HTMLButtonElement;
+    this.pathEl = h('div', { class: 'pg-path small', hidden: true },
+      h('div', { class: 'pg-path-head' }, h('strong', null, 'Energy profile'),
+        h('button', { class: 'btn btn-small', onclick: () => this.closePath(), title: 'Back to the simulation' }, 'Close')),
+      this.pathPlot,
+      h('div', { class: 'row-actions pg-path-controls' }, this.pathPlayBtn, this.pathSlider),
+      this.pathInfo);
     for (const el of [this.energyIn, this.impactIn]) el.addEventListener('input', () => this.updateLabels());
     for (const el of [this.mediumSel, this.spinSel, this.tempIn]) el.addEventListener('change', () => this.stop());
     for (const el of [this.steerCb, this.breakCb]) el.addEventListener('change', () => this.updateResult());
@@ -151,6 +182,7 @@ export class PlaygroundPanel {
         this.plot,
         this.stripEl,
         this.resultEl,
+        this.pathEl,
         this.steerRow,
         h('div', { class: 'row-actions wrap' },
           h('button', { class: 'btn btn-primary', onclick: () => this.start('collide'), title: 'Fire the second molecule at the first and run dynamics' }, svgEl(ICONS.flask), 'Collide'),
@@ -264,6 +296,7 @@ export class PlaygroundPanel {
 
   private setScene(scene: Scene): void {
     this.stop();
+    this.closePath();
     this.scene = scene;
     this.sim = null;
     this.perception = null;
@@ -433,6 +466,8 @@ export class PlaygroundPanel {
     this.trace = [];
     this.relaxConverged = false;
     this.product = null;
+    this.startSmiles = null;
+    this.closePath();
     if (mode === 'collide') {
       this.launchEnergy = startCollision(this.sim, sys, {
         temperature, energy: Number(this.energyIn.value), impact: Number(this.impactIn.value), target: this.scene.target,
@@ -454,6 +489,7 @@ export class PlaygroundPanel {
     if (this.running) { this.stop(); return; }
     if (!this.sim) { void this.start('collide'); return; }
     if (this.engineLost) { void this.resumeOnNewEngine(); return; }
+    this.closePath();
     this.running = true;
     this.runBtn.textContent = 'Pause';
     void this.loop();
@@ -534,6 +570,7 @@ export class PlaygroundPanel {
 
   private redraw(): void {
     if (!this.view || !this.scene) return;
+    if (this.path?.res) { this.showImage(this.path.k); return; }
     const sim = this.sim;
     if (sim?.result && this.perceiver) this.perception = this.perceiver.update(sim.x, sim.result.bonds, sim.result.charges);
     this.view.draw(sim?.x ?? this.scene.sys.x, sim?.result ? this.perception : null, sim?.result?.charges ?? null);
@@ -559,6 +596,7 @@ export class PlaygroundPanel {
       // a change of bonds that leaves the same structure (a hydrogen bond flickering) keeps its start time
       const since = this.product?.fp.smiles === fp.smiles ? this.product.since : sim.time;
       this.product = { key, fp, since, label };
+      if (this.startSmiles === null) this.startSmiles = fp.smiles;
     } catch {
       this.product = null;
     }
@@ -589,8 +627,12 @@ export class PlaygroundPanel {
           : 'Differs from the arrows (so far).'));
       }
       if (!p.fp.exact) rows.push(h('div', { class: 'muted' }, 'No charge and spin assignment fits exactly; the closest is shown.'));
-      rows.push(h('div', { class: 'row-actions' },
-        h('button', { class: 'btn btn-small', onclick: () => this.sendToCanvas(), title: 'Add this structure to the drawing, after the reactants, with the honesty label on the arrow' }, 'Send to canvas')));
+      const actions: HTMLElement[] = [
+        h('button', { class: 'btn btn-small', onclick: () => this.sendToCanvas(), title: 'Add this structure to the drawing, after the reactants, with the honesty label on the arrow' }, 'Send to canvas')];
+      if (this.mode === 'collide' && this.startSmiles !== null && p.fp.smiles !== this.startSmiles && this.engine?.jobs.includes('neb')) {
+        actions.push(h('button', { class: 'btn btn-small', onclick: () => void this.runPath(), title: 'Find the lowest-energy path from the starting molecules to this structure (nudged elastic band). Runs on the engine in the background, unbiased by your arrows or springs.' }, 'Energy profile'));
+      }
+      rows.push(h('div', { class: 'row-actions' }, ...actions));
     }
     this.resultEl.replaceChildren(...rows);
     this.resultEl.hidden = !rows.length;
@@ -637,6 +679,161 @@ export class PlaygroundPanel {
     const left = scene.reactants ?? '';
     this.app.insertFromText(left ? `${left}>>${p.fp.smiles}` : p.fp.smiles, null, 'Simulated product');
     toast(`Simulated product added (GFN2-xTB, ${below})`, 'success', 4000);
+  }
+
+  // ── energy profile (NEB)
+
+  /**
+   * Minimum-energy path from the starting molecules to the structure on screen: the product keeps the
+   * reactant's atom order, is aligned onto it and has equivalent hydrogens renumbered, then the engine
+   * relaxes both ends, scans along the bonds that change and refines the top to a saddle point.
+   * GFN2-xTB alone gives the pathway shape only.
+   */
+  private async runPath(): Promise<void> {
+    const eng = this.engine, sim = this.sim, scene = this.scene;
+    if (!eng || !sim || !scene) return;
+    this.stop();
+    this.closePath();
+    const reactant = Float64Array.from(scene.sys.x);
+    const { product } = pathEndpoints(scene.sys, reactant, sim.x);
+    const medium = this.mediumSel.value === 'water' ? 'implicit water (ALPB)' : 'gas phase';
+    const st: PathState = { job: null, res: null, live: null, k: 0, status: 'Relaxing the starting molecules…', medium };
+    this.path = st;
+    this.pathEl.hidden = false;
+    this.pathSlider.disabled = true;
+    this.pathPlayBtn.disabled = true;
+    this.renderPath();
+    const job = eng.path(sim.spec, reactant, product, { images: 21 }, (pr: PathProgress) => {
+      if (this.path !== st) return;
+      st.status = {
+        relax: pr.iter ? 'Relaxing the product…' : 'Relaxing the starting molecules…',
+        scan: `Scanning along the bonds that change: point ${pr.iter ?? 0} of ${pr.of ?? '?'}…`,
+        idpp: 'Building a starting path…',
+        neb: `Relaxing the path (elastic band): step ${pr.iter ?? 0}…`,
+        climb: `Refining the top of the path to a saddle point: step ${pr.iter ?? 0}${pr.fmax !== undefined ? `, largest force ${pr.fmax.toFixed(2)} kcal/mol/Å` : ''}…`,
+      }[pr.stage];
+      if (pr.energies) st.live = pr.energies;
+      this.renderPath();
+    });
+    st.job = job;
+    try {
+      st.res = await job.result;
+    } catch (e) {
+      if (this.path !== st) return;
+      st.job = null;
+      st.status = e instanceof EngineError && e.code === 'cancelled' ? 'Cancelled.' : `The path failed: ${e instanceof Error ? e.message : String(e)}`;
+      this.renderPath();
+      return;
+    }
+    if (this.path !== st) return;
+    st.job = null;
+    const E = st.res.energies;
+    st.k = st.res.climbing ?? E.indexOf(Math.max(...E));
+    this.pathSlider.max = String(E.length - 1);
+    this.pathSlider.value = String(st.k);
+    this.pathSlider.disabled = false;
+    this.pathPlayBtn.disabled = false;
+    const r = st.res;
+    st.status = (r.converged ? `Converged in ${r.iterations} steps` : `Not fully converged after ${r.iterations} steps (largest force ${r.fmax.toFixed(1)} kcal/mol/Å): the shape is approximate`)
+      + ` · ${(r.ms / 1000).toFixed(0)} s` + (r.scfFailures ? ` · ${r.scfFailures} SCF retries` : '');
+    this.renderPath();
+    this.showImage(st.k);
+  }
+
+  private closePath(): void {
+    this.stopPathPlay();
+    this.path?.job?.cancel();
+    const had = this.path?.res;
+    this.path = null;
+    this.pathEl.hidden = true;
+    if (had) this.redraw();
+  }
+
+  private showImage(k: number): void {
+    const st = this.path, r = st?.res, scene = this.scene;
+    if (!st || !r || !scene || !this.view) return;
+    st.k = Math.max(0, Math.min(r.images.length - 1, k));
+    this.pathSlider.value = String(st.k);
+    const per = new BondPerceiver(scene.sys.symbols.length, scene.sys.covRadius).update(r.images[st.k], r.bonds[st.k], r.charges[st.k]);
+    this.view.draw(r.images[st.k], per, r.charges[st.k]);
+    this.renderPath();
+  }
+
+  private togglePathPlay(): void {
+    if (this.pathTimer) { this.stopPathPlay(); return; }
+    const r = this.path?.res;
+    if (!r) return;
+    let dir = 1;
+    this.pathPlayBtn.textContent = 'Pause';
+    this.pathTimer = window.setInterval(() => {
+      const st = this.path;
+      if (!st?.res) { this.stopPathPlay(); return; }
+      let k = st.k + dir;
+      if (k >= st.res.images.length || k < 0) { dir = -dir; k = st.k + dir; }
+      this.showImage(k);
+    }, 220);
+  }
+
+  private stopPathPlay(): void {
+    if (this.pathTimer) window.clearInterval(this.pathTimer);
+    this.pathTimer = 0;
+    this.pathPlayBtn.textContent = 'Play';
+  }
+
+  /** Profile plot (shape only: no energy scale for GFN2-xTB) and the honesty text. */
+  private renderPath(): void {
+    const st = this.path;
+    if (!st) return;
+    const E = st.res?.energies ?? st.live;
+    const c = this.pathPlot, w = c.clientWidth, hgt = c.clientHeight;
+    if (w && hgt) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (c.width !== Math.round(w * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(hgt * dpr); }
+      const ctx = c.getContext('2d')!;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, hgt);
+      const cs = getComputedStyle(c);
+      const muted = cs.getPropertyValue('--muted').trim() || '#888';
+      ctx.fillStyle = muted;
+      ctx.font = '11px ui-monospace, Menlo, monospace';
+      ctx.fillText('energy along the path (shape only)', 4, 12);
+      ctx.fillText('reactants', 4, hgt - 4);
+      ctx.textAlign = 'right';
+      ctx.fillText('product', w - 4, hgt - 4);
+      ctx.textAlign = 'left';
+      if (E && E.length > 1) {
+        // x: distance travelled along the path when the images are known, else evenly spaced
+        const imgs = st.res?.images;
+        const s = [0];
+        for (let m = 1; m < E.length; m++) {
+          let d = 1;
+          if (imgs) { d = 0; for (let q = 0; q < imgs[m].length; q++) d += (imgs[m][q] - imgs[m - 1][q]) ** 2; d = Math.sqrt(d); }
+          s.push(s[m - 1] + d);
+        }
+        const lo = Math.min(...E), hi = Math.max(...E), span = Math.max(hi - lo, 1);
+        const X = (m: number) => 8 + (s[m] / s[s.length - 1]) * (w - 16);
+        const Y = (e: number) => hgt - 20 - ((e - lo) / span) * (hgt - 42);
+        ctx.strokeStyle = cs.getPropertyValue('--accent').trim() || '#1971c2';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        E.forEach((e, m) => (m ? ctx.lineTo(X(m), Y(e)) : ctx.moveTo(X(m), Y(e))));
+        ctx.stroke();
+        ctx.fillStyle = ctx.strokeStyle;
+        E.forEach((e, m) => { ctx.beginPath(); ctx.arc(X(m), Y(e), st.res && m === st.k ? 4.5 : 2, 0, 2 * Math.PI); ctx.fill(); });
+        if (st.res?.climbing != null) { ctx.fillStyle = muted; ctx.fillText('‡', X(st.res.climbing) + 5, Y(E[st.res.climbing]) + 4); }
+      }
+    }
+    const lines: (string | HTMLElement)[] = [h('div', null, st.status)];
+    if (st.res) {
+      const how = st.res.kind === 'scan'
+        ? `relaxed scan along the ${st.res.drive.length > 1 ? 'bonds' : 'bond'} that change${st.res.drive.length > 1 ? '' : 's'}`
+        : 'nudged elastic band';
+      lines.push(h('div', { class: 'muted' }, `Minimum-energy path (${how}, ${st.res.images.length} points, top refined to a saddle point ‡) · GFN2-xTB · ${st.medium} · no springs or arrows.`));
+      lines.push(h('div', { class: 'pg-mismatch' }, 'Pathway shape only. GFN2-xTB barriers are often 10–16 kcal/mol too low, so no barrier number is shown. Barrier numbers need refinement with a better method (g-xTB on a server engine), which this engine does not offer.'));
+    } else if (st.job) {
+      lines.push(h('div', { class: 'row-actions' }, h('button', { class: 'btn btn-small', onclick: () => { st.job?.cancel(); } }, 'Cancel')));
+    }
+    this.pathInfo.replaceChildren(...lines);
   }
 
   private updateLabels(): void {
