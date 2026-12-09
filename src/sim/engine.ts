@@ -77,6 +77,62 @@ export interface PathResult {
   ms: number;
 }
 
+export interface RefineProgress {
+  /** relax the ends at the new level → climb to its saddle → energies of the path points at that level. */
+  stage: 'relax' | 'scan' | 'climb' | 'profile';
+  iter?: number;
+  of?: number;
+  fmax?: number;
+}
+
+/** A barrier recomputed at a better level than GFN2-xTB, starting from a GFN2 path. */
+export interface RefineResult {
+  level: string;
+  /** Long label for the level of theory, e.g. "Egret-1t (machine-learned, trained on transition states)". */
+  label: string;
+  /** E(saddle) − E(reactant end), kcal/mol: potential energy, no zero-point or thermal correction. */
+  barrier: number;
+  /** E(product end) − E(reactant end), kcal/mol. */
+  reaction: number;
+  converged: boolean;
+  /** saddle: a converged saddle point; scan: no climb converged, so the barrier is the scan maximum. */
+  method: 'saddle' | 'scan' | 'climb';
+  fmax: number;
+  saddle: Float64Array;
+  reactant: Float64Array;
+  product: Float64Array;
+  /** Energy of each GFN2 path point at the new level, relative to the relaxed reactant (kcal/mol). */
+  profile: number[];
+  ms: number;
+}
+
+export interface BdeProgress {
+  /** relax the molecule → GFN2 screen of each X–H → recompute the weakest at the refinement level. */
+  stage: 'molecule' | 'screen' | 'refine';
+  iter?: number;
+  of?: number;
+}
+
+/** One X–H bond: the heavy atom, the hydrogen removed, and E(radical) + E(H) − E(molecule) in kcal/mol. */
+export interface BdeSite {
+  atom: number;
+  hydrogen: number;
+  /** GFN2-xTB screen: rough, for picking candidates only. */
+  gfn2: number;
+  /** At the refinement level (electronic energy, no zero-point correction); null when not refined. */
+  refined: number | null;
+  /** A hydrogen moved onto the radical centre while it relaxed, so this is not that bond's radical: left out. */
+  rearranged: boolean;
+}
+
+export interface BdeResult {
+  /** Weakest first by the GFN2 screen. */
+  sites: BdeSite[];
+  level: string | null;
+  label: string | null;
+  ms: number;
+}
+
 export class EngineError extends Error {
   constructor(public code: string, message: string) {
     super(message);
@@ -85,7 +141,7 @@ export class EngineError extends Error {
 }
 
 interface WireResult {
-  op: 'result' | 'error' | 'hello' | 'progress' | 'path';
+  op: 'result' | 'error' | 'hello' | 'progress' | 'path' | 'refined' | 'bde';
   id?: number;
   energy?: number;
   gradient?: number[];
@@ -100,7 +156,7 @@ interface WireResult {
   methods?: string[];
   jobs?: string[];
   // path jobs
-  stage?: PathProgress['stage'];
+  stage?: PathProgress['stage'] | RefineProgress['stage'] | BdeProgress['stage'];
   iter?: number;
   energies?: number[];
   fmax?: number;
@@ -112,6 +168,18 @@ interface WireResult {
   of?: number;
   drive?: [number, number, number][];
   kind?: 'scan' | 'neb';
+  refine?: string[];
+  // refinement
+  level?: string;
+  label?: string;
+  barrier?: number;
+  reaction?: number;
+  saddle?: number[];
+  reactant?: number[];
+  product?: number[];
+  profile?: number[];
+  method?: string;
+  sites?: BdeSite[];
 }
 
 function toResult(m: WireResult): EngineResult {
@@ -137,6 +205,8 @@ export class RemoteEngine implements Engine {
   methods: string[] = ['GFN2-xTB'];
   /** Background jobs the engine runs (e.g. "neb"); empty on engines from before Phase 5. */
   jobs: string[] = [];
+  /** Levels the engine can refine a path's barrier at (e.g. "Egret-1t"); empty when none is installed. */
+  refineLevels: string[] = [];
   private id = 0;
   private pending = new Map<number, { resolve: (m: WireResult) => void; reject: (e: Error) => void; progress?: (m: WireResult) => void }>();
   private closed = false;
@@ -195,6 +265,7 @@ export class RemoteEngine implements Engine {
         eng.maxAtoms = m.maxAtoms ?? 200;
         eng.methods = m.methods ?? ['GFN2-xTB'];
         eng.jobs = m.jobs ?? [];
+        eng.refineLevels = m.refine ?? [];
         resolve(eng);
       };
     });
@@ -230,7 +301,7 @@ export class RemoteEngine implements Engine {
   path(spec: SimSpec, reactant: Float64Array, product: Float64Array, opts: PathOptions = {},
     onProgress?: (p: PathProgress) => void): { result: Promise<PathResult>; cancel: () => void } {
     const { id, done } = this.send({ op: 'neb', ...spec, reactant: Array.from(reactant), product: Array.from(product), ...opts },
-      (m) => onProgress?.({ stage: m.stage ?? 'neb', iter: m.iter, of: m.of, energies: m.energies, fmax: m.fmax, climbing: m.climbing }));
+      (m) => onProgress?.({ stage: (m.stage as PathProgress['stage']) ?? 'neb', iter: m.iter, of: m.of, energies: m.energies, fmax: m.fmax, climbing: m.climbing }));
     const result = done.then((m): PathResult => ({
       energies: m.energies ?? [],
       images: (m.images ?? []).map((x) => Float64Array.from(x)),
@@ -245,6 +316,45 @@ export class RemoteEngine implements Engine {
       scfFailures: m.scfFailures ?? 0,
       ms: m.ms ?? 0,
     }));
+    return { result, cancel: () => { if (!this.closed) this.ws.send(JSON.stringify({ op: 'cancel', job: id })); } };
+  }
+
+  /**
+   * Recomputes a path's barrier at `level` (from `refineLevels`): relaxes both ends and climbs from the GFN2
+   * saddle to that level's saddle, on the engine's path queue. Neutral closed-shell molecules only for Egret-1t.
+   */
+  refine(level: string, spec: Pick<SimSpec, 'numbers' | 'charge' | 'uhf'>, path: PathResult,
+    onProgress?: (p: RefineProgress) => void): { result: Promise<RefineResult>; cancel: () => void } {
+    const { id, done } = this.send({
+      op: 'refine', level, numbers: spec.numbers, charge: spec.charge, uhf: spec.uhf,
+      images: path.images.map((x) => Array.from(x)), climbing: path.climbing, drive: path.drive,
+    }, (m) => onProgress?.({ stage: (m.stage as RefineProgress['stage']) ?? 'climb', iter: m.iter, of: m.of, fmax: m.fmax }));
+    const result = done.then((m): RefineResult => ({
+      level: m.level ?? level,
+      label: m.label ?? level,
+      barrier: m.barrier ?? NaN,
+      reaction: m.reaction ?? NaN,
+      converged: !!m.converged,
+      method: (m.method as RefineResult['method']) ?? 'saddle',
+      fmax: m.fmax ?? NaN,
+      saddle: Float64Array.from(m.saddle ?? []),
+      reactant: Float64Array.from(m.reactant ?? []),
+      product: Float64Array.from(m.product ?? []),
+      profile: m.profile ?? [],
+      ms: m.ms ?? 0,
+    }));
+    return { result, cancel: () => { if (!this.closed) this.ws.send(JSON.stringify({ op: 'cancel', job: id })); } };
+  }
+
+  /**
+   * X–H bond strengths of one neutral closed-shell molecule (numbers and 3D positions): a GFN2-xTB screen of
+   * every atom carrying hydrogens, then the `top` weakest recomputed at `level` (e.g. "OrbMol-v2"), if given.
+   */
+  bde(numbers: number[], x: Float64Array, level: string | null, top = 3,
+    onProgress?: (p: BdeProgress) => void): { result: Promise<BdeResult>; cancel: () => void } {
+    const { id, done } = this.send({ op: 'bde', numbers, positions: Array.from(x), charge: 0, uhf: 0, level, top },
+      (m) => onProgress?.({ stage: (m.stage as BdeProgress['stage']) ?? 'screen', iter: m.iter, of: m.of }));
+    const result = done.then((m): BdeResult => ({ sites: m.sites ?? [], level: m.level ?? null, label: m.label ?? null, ms: m.ms ?? 0 }));
     return { result, cancel: () => { if (!this.closed) this.ws.send(JSON.stringify({ op: 'cancel', job: id })); } };
   }
 

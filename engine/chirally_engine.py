@@ -32,6 +32,19 @@ Protocol (JSON text messages; units: Å, kcal/mol, kcal/mol/Å):
       "charges": [[...], ...], "converged": true, "iterations": k, "fmax": f, "climbing": m,
       "kind": "scan" | "neb", "drive": [[i, j, +1 | -1], ...], "scanTop": E, "scfFailures": 0, "ms": t}
       "climbing" is the point refined to a saddle; "converged" says whether that refinement converged.
+  -> {"op": "refine", "id": 4, "level": "Egret-1t" | "OrbMol-v2", "numbers": [...], "charge": 0, "uhf": 0,
+      "images": [...the path's points...], "climbing": m, "drive": [...], "fmax": 0.15, "maxIter": 400}
+  <- {"op": "progress", "id": 4, "stage": "relax" | "scan" | "climb" | "profile", ...}
+  <- {"op": "refined", "id": 4, "level": "Egret-1t", "label": "...", "barrier": kcal/mol, "reaction": kcal/mol,
+      "converged": true, "method": "saddle" | "scan" | "climb", "fmax": f, "saddle": [...], "reactant": [...], "product": [...],
+      "profile": [energy of each path point relative to the relaxed reactant], "calls": k, "ms": t}
+      Levels on offer are in hello's "refine" list (see engine/refine.py; optional, needs torch).
+  -> {"op": "bde", "id": 5, "numbers": [...], "positions": [...], "level": "OrbMol-v2" | null, "top": 3}
+  <- {"op": "progress", "id": 5, "stage": "molecule" | "screen" | "refine", "iter": k, "of": n}
+  <- {"op": "bde", "id": 5, "sites": [{"atom": a, "hydrogen": h, "gfn2": kcal/mol, "refined": kcal/mol | null,
+      "rearranged": true if a hydrogen moved to the radical centre (not that bond's radical)}, ...],
+      "level": ..., "label": ..., "positions": [...relaxed molecule...], "refineMs": t, "ms": t}
+      X–H bond strengths, weakest first by the GFN2 screen; the weakest `top` are recomputed at `level`.
   -> {"op": "cancel", "job": 3}                          stops a running path job (answers error "cancelled")
   A path job runs in the background on its own queue; the session's compute requests keep working.
 
@@ -42,6 +55,7 @@ Capacity (environment variables):
   CHIRALLY_ENGINE_PATH_SLOTS    path (NEB) jobs run at once (default 1); others queue
   CHIRALLY_ENGINE_PATH_CPUS     Linux only: cores for path jobs (e.g. 8,9,10,11 for E-cores)
   CHIRALLY_ENGINE_PATH_SECONDS  wall-time limit per path job (default 900)
+  CHIRALLY_ENGINE_REFINE_SECONDS  wall-time limit per refinement or bond-strength job (default 2400)
   CHIRALLY_ENGINE_HOST          bind address (default 127.0.0.1; keep it behind a reverse proxy)
 
 The electronic temperature is fixed for the whole session: switching it step by step changes the
@@ -77,6 +91,12 @@ PATH_CPUS = [int(c) for c in os.environ.get("CHIRALLY_ENGINE_PATH_CPUS", "").spl
 # convergence threshold; with 2.3 (0.1 eV/Å²) bands "converged" with gaps of 1.3 Å next to 0.4 Å.
 NEB_K = float(os.environ.get("CHIRALLY_NEB_K", 10))
 PATH_SECONDS = float(os.environ.get("CHIRALLY_ENGINE_PATH_SECONDS", 900))
+REFINE_SECONDS = float(os.environ.get("CHIRALLY_ENGINE_REFINE_SECONDS", 2400))
+try:
+    import refine as _refine
+    REFINE_LEVELS = _refine.available()
+except Exception:  # noqa: BLE001 - refinement is optional
+    REFINE_LEVELS = []
 DEFAULT_ORIGINS = ["http://localhost:5173", "http://127.0.0.1:5173", "http://localhost:4173", "http://127.0.0.1:4173"]
 
 
@@ -350,7 +370,244 @@ def path_job(msg, emit, cancelled):
     }
 
 
-async def run_path(ws, msg, rid, cancelled, jobs):
+def refine_job(msg, emit, cancelled):
+    """
+    Barrier at a better level than GFN2-xTB, starting from a GFN2 path (the "path" result's points):
+      1. relax the reactant and product ends at the new level;
+      2. with bonds that change: relaxed scans at the new level over the GFN2 saddle's neighbourhood, from both
+         sides (a one-way scan can stay on the wrong track: Egret-1t's Diels–Alder jumps by 7 kcal/mol), and
+         the lower energy at each point; without: the GFN2 saddle itself;
+      3. climbs to a saddle point from the top of that, along the scan's direction and along the driving
+         coordinate; the lowest that converges is the barrier. If none converges, the scan maximum is
+         reported with converged false;
+      4. single points at the new level on every GFN2 path point (the profile's shape at that level).
+    Machine-learned surfaces do not converge as tightly as GFN2: the default fmax, 1.0 kcal/mol/Å
+    (0.043 eV/Å), is the usual NEB criterion.
+    Answers barrier = E(saddle) - E(reactant) and reaction = E(product) - E(reactant): potential energies,
+    no zero-point or thermal corrections.
+    """
+    import refine
+    from neb import Cancelled, climb_saddle, drive_gradient, driven_scan, lbfgs
+
+    t0 = time.perf_counter()
+    numbers = msg.get("numbers")
+    if not isinstance(numbers, list) or not 2 <= len(numbers) <= MAX_ATOMS or not all(isinstance(z, int) for z in numbers):
+        raise RequestError("bad_request", f"numbers must list 2-{MAX_ATOMS} atomic numbers")
+    n = len(numbers)
+    level = msg.get("level")
+    if level not in refine.available():
+        raise RequestError("unavailable", f"refinement level {level!r} is not installed on this engine")
+    try:
+        refine.check_system(level, numbers, msg.get("charge", 0), msg.get("uhf", 0))
+    except refine.RefineError as e:
+        raise RequestError("unsupported", str(e)) from None
+    raw = msg.get("images")
+    if not isinstance(raw, list) or not 3 <= len(raw) <= 41:
+        raise RequestError("bad_request", "images must list 3-41 path points")
+    X = [_positions(v, n) for v in raw]
+    k_ts = _number(msg, "climbing", 1, 1, len(X) - 2, int)
+    drive = msg.get("drive") or []
+    if not isinstance(drive, list) or not all(isinstance(d, list) and len(d) == 3 and all(isinstance(v, int) for v in d)
+                                              and 0 <= d[0] < n and 0 <= d[1] < n and d[0] != d[1] and d[2] in (1, -1)
+                                              for d in drive):
+        raise RequestError("bad_request", "drive must list [i, j, +1 | -1] atom pairs")
+    fmax = _number(msg, "fmax", 1.0, 0.05, 10.0)
+    max_iter = _number(msg, "maxIter", 400, 10, 3000, int)
+
+    def check(_=None):
+        if cancelled.is_set():
+            raise Cancelled()
+        if time.perf_counter() - t0 > REFINE_SECONDS:
+            raise RequestError("timeout", f"the refinement took longer than {REFINE_SECONDS:.0f} s")
+
+    last = [0.0]
+
+    def throttled(out):
+        now = time.perf_counter()
+        if now - last[0] > 0.5:
+            last[0] = now
+            emit(out)
+
+    try:
+        ml = refine.MLSession(level, numbers, msg.get("charge", 0), msg.get("uhf", 0))
+    except refine.RefineError as e:
+        raise RequestError("unavailable", str(e)) from None
+    ends = []
+    for k, x in enumerate((X[0], X[-1])):
+        emit({"stage": "relax", "iter": k})
+        y, e, fm, _ = lbfgs(x, ml.energy_grad, fmax=min(fmax, 0.3), max_steps=max(max_iter, 600), check=check)
+        ends.append((y, e, fm))
+    climb_progress = lambda i, e, f: throttled({"stage": "climb", "iter": i, "fmax": round(f, 3)})  # noqa: E731
+    starts = []   # (geometry, tangent function)
+    e_scan_top = None
+    if drive:
+        pairs = [tuple(d) for d in drive]
+        lo, hi = max(0, k_ts - 2), min(len(X) - 1, k_ts + 2)
+        pts, es, xs = [], [], []
+        for way, (a, b) in enumerate(((X[lo], X[hi]), (X[hi], X[lo]))):
+            p_, e_, x_ = driven_scan(a, b, pairs, ml.energy_grad, step=0.15, minimiser=lbfgs, check=check,
+                                     progress=lambda m, n_, es_, w=way: throttled({"stage": "scan", "iter": m, "of": n_, "way": w}))
+            pts += p_
+            es += e_
+            xs += x_
+        # lower envelope along the coordinate (points within 0.05 count as the same place)
+        env = []
+        for x_, e_, p_ in sorted(zip(xs, es, pts), key=lambda r: r[0]):
+            if env and abs(env[-1][0] - x_) < 0.05:
+                if e_ < env[-1][1]:
+                    env[-1] = (x_, e_, p_)
+            else:
+                env.append((x_, e_, p_))
+        top = max(range(1, len(env) - 1), key=lambda q: env[q][1])
+        e_scan_top = env[top][1]
+        chord = env[top + 1][2] - env[top - 1][2]
+        starts = [(env[top][2], lambda y: chord), (env[top][2], lambda y: drive_gradient(y, pairs))]
+    else:
+        chord = X[k_ts + 1] - X[k_ts - 1]
+        starts = [(X[k_ts], lambda y: chord)]
+    found = []
+    steps = 0
+    for x_start, direction in starts:
+        emit({"stage": "climb"})
+        ts_, e_, fm_, n_ = climb_saddle(x_start, direction, ml.energy_grad, fmax=fmax, max_iter=max_iter, check=check,
+                                        progress=climb_progress, dt_max=0.05, max_rise=15.0)
+        steps += n_
+        found.append((fm_ >= fmax, e_, ts_, fm_))
+    # converged ones first, then the lowest energy
+    bad, e_ts, ts, fm_ts = min(found, key=lambda r: (r[0], r[1]))
+    if bad and e_scan_top is not None:
+        e_ts = e_scan_top
+    profile = []
+    for m, x in enumerate(X):
+        check()
+        throttled({"stage": "profile", "iter": m, "of": len(X)})
+        profile.append(ml.energy_grad(x)[0])
+    (R, e_r, fm_r), (P, e_p, fm_p) = ends
+    return {
+        "level": level,
+        "label": refine.LEVELS[level]["label"],
+        "barrier": round(e_ts - e_r, 2),
+        "reaction": round(e_p - e_r, 2),
+        "converged": bool(fm_ts < fmax and fm_r < max(fmax, 0.3) and fm_p < max(fmax, 0.3)),
+        "method": "saddle" if fm_ts < fmax else ("scan" if e_scan_top is not None else "climb"),
+        "fmax": round(float(max(fm_ts, fm_r, fm_p)), 3),
+        "iterations": int(steps),
+        "saddle": [round(float(v), 5) for v in ts.ravel()],
+        "reactant": [round(float(v), 5) for v in R.ravel()],
+        "product": [round(float(v), 5) for v in P.ravel()],
+        "profile": [round(float(e - e_r), 3) for e in profile],
+        "calls": ml.calls,
+        "ms": round(1e3 * (time.perf_counter() - t0)),
+    }
+
+
+def hydrogen_moved(numbers, before, after):
+    """True when any hydrogen's nearest heavy atom changed between two geometries (an H transfer)."""
+    heavy = [i for i, z in enumerate(numbers) if z != 1]
+    if not heavy:
+        return False
+    for h in (i for i, z in enumerate(numbers) if z == 1):
+        near = [min(heavy, key=lambda j: np.linalg.norm(x[j] - x[h])) for x in (before, after)]
+        if near[0] != near[1]:
+            return True
+    return False
+
+
+def bde_job(msg, emit, cancelled):
+    """
+    X–H bond strengths of one neutral closed-shell molecule: E(radical) + E(H atom) − E(molecule), each relaxed.
+      1. GFN2-xTB screen: relax the molecule, then for each atom carrying hydrogens remove one and relax the
+         doublet radical. Cheap, but GFN2 radical energies are rough: used to pick candidates only.
+      2. The `top` weakest by the screen are recomputed at `level` (OrbMol-v2: charge and spin aware), from
+         the GFN2 geometries. These are electronic energies (no zero-point or thermal correction).
+    """
+    import refine
+    from neb import Cancelled, lbfgs
+
+    t0 = time.perf_counter()
+    numbers = msg.get("numbers")
+    if not isinstance(numbers, list) or not 2 <= len(numbers) <= MAX_ATOMS or not all(isinstance(z, int) and 1 <= z <= 86 for z in numbers):
+        raise RequestError("bad_request", f"numbers must list 2-{MAX_ATOMS} atomic numbers")
+    if msg.get("charge", 0) != 0 or msg.get("uhf", 0) != 0:
+        raise RequestError("unsupported", "bond strengths are for neutral molecules without unpaired electrons")
+    n = len(numbers)
+    x0 = _positions(msg.get("positions"), n)
+    top = _number(msg, "top", 3, 0, 12, int)
+    level = msg.get("level")
+    if level is not None:
+        if level not in refine.available():
+            raise RequestError("unavailable", f"refinement level {level!r} is not installed on this engine")
+        try:
+            refine.check_system(level, numbers, 0, 1)
+        except refine.RefineError as e:
+            raise RequestError("unsupported", str(e)) from None
+
+    def check(_=None):
+        if cancelled.is_set():
+            raise Cancelled()
+        if time.perf_counter() - t0 > REFINE_SECONDS:
+            raise RequestError("timeout", f"the bond strengths took longer than {REFINE_SECONDS:.0f} s")
+
+    base = {"method": "GFN2-xTB", "solvent": None, "etemp": 300, "charge": 0}
+
+    def gfn2(nums, x, uhf):
+        return Session({**base, "numbers": nums, "uhf": uhf, "positions": [float(v) for v in x.ravel()]})
+
+    emit({"stage": "molecule"})
+    s0 = gfn2(numbers, x0, 0)
+    # a small seeded nudge first: a start on a symmetric saddle (an O–H drawn perpendicular to its ring) has
+    # zero force along the way down and would stay there, making the molecule too high and every bond too weak
+    nudged = x0 + np.random.default_rng(0).normal(scale=0.03, size=x0.shape)
+    X, e_mol, _, _ = lbfgs(nudged, s0.energy_grad, fmax=0.05, max_steps=3000, check=check)
+    e_h = gfn2([1], np.zeros((1, 3)), 1).energy_grad(np.zeros((1, 3)))[0]
+    # one hydrogen per atom that carries hydrogens (they give the same radical once relaxed)
+    heavy = [i for i, z in enumerate(numbers) if z != 1]
+    owner = {}
+    for hdx in (i for i, z in enumerate(numbers) if z == 1):
+        a = min(heavy, key=lambda j: np.linalg.norm(X[j] - X[hdx])) if heavy else None
+        if a is not None and np.linalg.norm(X[a] - X[hdx]) < 1.35 and a not in owner:
+            owner[a] = hdx
+    sites = []
+    for k, (a, hdx) in enumerate(sorted(owner.items())):
+        check()
+        emit({"stage": "screen", "iter": k, "of": len(owner)})
+        keep = [i for i in range(n) if i != hdx]
+        nums = [numbers[i] for i in keep]
+        y, e_rad, _, _ = lbfgs(X[keep], gfn2(nums, X[keep], 1).energy_grad, fmax=0.3, max_steps=800, check=check)
+        sites.append({"atom": a, "hydrogen": hdx, "gfn2": e_rad + e_h - e_mol, "keep": keep, "x": y,
+                      "moved": hydrogen_moved(nums, X[keep], y)})
+    # a radical that pulled a hydrogen over from elsewhere (BHT's tert-butyl radical takes the phenolic H) is
+    # not the radical of that bond: report it, but neither rank nor refine it
+    sites.sort(key=lambda s: (s["moved"], s["gfn2"]))
+    refined_ms = 0
+    if level is not None and top:
+        t1 = time.perf_counter()
+        emit({"stage": "refine", "iter": 0, "of": min(top, len(sites)) + 1})
+        ml = refine.MLSession(level, numbers, 0, 0)
+        _, e_mol_ml, _, _ = lbfgs(X, ml.energy_grad, fmax=0.3, max_steps=600, check=check)
+        e_h_ml = refine.MLSession(level, [1], 0, 1).energy_grad(np.zeros((1, 3)))[0]
+        for k, s in enumerate([s for s in sites if not s["moved"]][:top]):
+            emit({"stage": "refine", "iter": k + 1, "of": min(top, len(sites)) + 1})
+            rad = refine.MLSession(level, [numbers[i] for i in s["keep"]], 0, 1)
+            y, e_rad, _, _ = lbfgs(s["x"], rad.energy_grad, fmax=0.3, max_steps=600, check=check)
+            if hydrogen_moved([numbers[i] for i in s["keep"]], s["x"], y):
+                s["moved"] = True
+            else:
+                s["refined"] = e_rad + e_h_ml - e_mol_ml
+        refined_ms = round(1e3 * (time.perf_counter() - t1))
+    return {
+        "sites": [{"atom": s["atom"], "hydrogen": s["hydrogen"], "gfn2": round(float(s["gfn2"]), 2),
+                   "refined": round(float(s["refined"]), 2) if "refined" in s else None, "rearranged": bool(s["moved"])}
+                  for s in sites],
+        "level": level,
+        "label": refine.LEVELS[level]["label"] if level else None,
+        "positions": [round(float(v), 5) for v in X.ravel()],
+        "refineMs": refined_ms,
+        "ms": round(1e3 * (time.perf_counter() - t0)),
+    }
+
+
+async def run_path(ws, msg, rid, cancelled, jobs, job=None):
     loop = asyncio.get_running_loop()
 
     def emit(d):
@@ -359,8 +616,8 @@ async def run_path(ws, msg, rid, cancelled, jobs):
 
     from neb import Cancelled
     try:
-        out = await loop.run_in_executor(PATH_EXECUTOR, path_job, msg, emit, cancelled)
-        out.update(op="path", id=rid)
+        out = await loop.run_in_executor(PATH_EXECUTOR, job or path_job, msg, emit, cancelled)
+        out.update(op={refine_job: "refined", bde_job: "bde"}.get(job, "path"), id=rid)
         await ws.send(json.dumps(out))
     except RequestError as e:
         await _send_quiet(ws, {"op": "error", "id": rid, "code": e.code, "message": str(e)})
@@ -435,7 +692,8 @@ async def _handle_messages(ws, jobs):
                 from importlib.metadata import version as pkg_version
                 await ws.send(json.dumps({"op": "hello", "engine": "tblite", "engineVersion": pkg_version("tblite"),
                                           "version": VERSION, "methods": list(METHODS), "solvents": ["water"],
-                                          "maxAtoms": MAX_ATOMS, "slots": SLOTS, "jobs": ["neb"],
+                                          "maxAtoms": MAX_ATOMS, "slots": SLOTS, "jobs": ["neb", "bde"] + (["refine"] if REFINE_LEVELS else []),
+                                          "refine": REFINE_LEVELS,
                                           "sessions": len(SESSIONS), "maxSessions": MAX_SESSIONS}))
                 continue
             if not greeted:
@@ -443,13 +701,14 @@ async def _handle_messages(ws, jobs):
             if op == "setup":
                 session = Session(msg)
                 out = await run_compute(session, _positions(msg.get("positions"), session.n))
-            elif op == "neb":
+            elif op in ("neb", "refine", "bde"):
                 if not isinstance(rid, int) or rid in jobs:
                     raise RequestError("bad_request", "a path job needs a new integer id")
                 if len(jobs) >= 2:
                     raise RequestError("busy", "this session already has path jobs running")
                 jobs[rid] = threading.Event()
-                asyncio.create_task(run_path(ws, msg, rid, jobs[rid], jobs))
+                asyncio.create_task(run_path(ws, msg, rid, jobs[rid], jobs,
+                                             {"refine": refine_job, "bde": bde_job}.get(op)))
                 continue
             elif op == "cancel":
                 ev = jobs.get(msg.get("job"))

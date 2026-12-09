@@ -4,7 +4,7 @@ import type { App } from '../app';
 import { h, svgEl, toast } from '../dom';
 import { ICONS } from '../icons';
 import { embed3D } from '../../chem/3d/index';
-import { RemoteEngine, EngineError, defaultEngineUrl, Solvent, PathResult, PathProgress } from '../../sim/engine';
+import { RemoteEngine, EngineError, defaultEngineUrl, Solvent, PathResult, PathProgress, RefineProgress, RefineResult } from '../../sim/engine';
 import { pathEndpoints } from '../../sim/path';
 import { Simulation, KB } from '../../sim/core';
 import { BondPerceiver, Perception } from '../../sim/bonds';
@@ -17,6 +17,7 @@ import { arrowGroups, placeStep, MechanismResult } from '../../doc/mechanism';
 import { insertMol } from '../../doc/document';
 import { Mol } from '../../chem/mol';
 import { PlaygroundView } from '../../sim/view';
+import { BondStrengthsBox } from './bondStrengths';
 
 const ENGINE_COMMAND = 'uv run --python 3.12 --with tblite==0.8.0 --with numpy --with websockets==15.0.1 engine/chirally_engine.py';
 const MAX_SIM_FS = 5000;
@@ -64,6 +65,10 @@ type PathState = {
   k: number;
   status: string;
   medium: string;
+  /** Barrier refinement at a better level, once asked for. */
+  ref: { job: { cancel: () => void } | null; res: RefineResult | null; status: string } | null;
+  /** Measured barrier for this reaction, shown beside a refined one for information. */
+  reference?: Preset['reference'];
 };
 
 export class PlaygroundPanel {
@@ -205,6 +210,7 @@ export class PlaygroundPanel {
           check('Atom charges', false, opt('atomCharges')),
           h('button', { class: 'btn btn-small', onclick: () => this.view?.resetView() }, 'Reset view'),
         ),
+        new BondStrengthsBox(app, () => this.connect()).el,
         h('p', { class: 'small muted' },
           'Live GFN2-xTB (semi-empirical quantum chemistry) from the local engine. It shows how molecules can meet and which bonds can form, but its barriers are often 10–16 kcal/mol too low, so a reaction that happens here instantly may be slow or absent in a real formulation. Not a safety, stability or sensitisation prediction.'),
       ),
@@ -697,7 +703,8 @@ export class PlaygroundPanel {
     const reactant = Float64Array.from(scene.sys.x);
     const { product } = pathEndpoints(scene.sys, reactant, sim.x);
     const medium = this.mediumSel.value === 'water' ? 'implicit water (ALPB)' : 'gas phase';
-    const st: PathState = { job: null, res: null, live: null, k: 0, status: 'Relaxing the starting molecules…', medium };
+    const st: PathState = { job: null, res: null, live: null, k: 0, status: 'Relaxing the starting molecules…', medium, ref: null,
+      reference: this.scene?.preset?.reference };
     this.path = st;
     this.pathEl.hidden = false;
     this.pathSlider.disabled = true;
@@ -740,8 +747,44 @@ export class PlaygroundPanel {
     this.showImage(st.k);
   }
 
+  /** Refinement levels the engine offers that suit this system (Egret-1t: neutral, closed-shell). */
+  private refineLevel(): string | null {
+    const eng = this.engine, spec = this.sim?.spec;
+    if (!eng?.jobs.includes('refine') || !spec || spec.charge !== 0 || spec.uhf !== 0) return null;
+    return eng.refineLevels.includes('Egret-1t') ? 'Egret-1t' : null;
+  }
+
+  /** Recomputes the barrier of the path on screen at a better level than GFN2-xTB (on the engine, ~2 min). */
+  private async runRefine(level: string): Promise<void> {
+    const st = this.path, eng = this.engine, spec = this.sim?.spec;
+    if (!st?.res || !eng || !spec || st.ref?.job) return;
+    const ref: NonNullable<PathState['ref']> = { job: null, res: null, status: `Relaxing the ends at ${level}…` };
+    st.ref = ref;
+    this.renderPath();
+    const job = eng.refine(level, spec, st.res, (pr: RefineProgress) => {
+      if (st.ref !== ref) return;
+      ref.status = {
+        relax: pr.iter ? `Relaxing the product at ${level}…` : `Relaxing the starting molecules at ${level}…`,
+        scan: `Scanning across the top of the path at ${level}: point ${pr.iter ?? 0} of ${pr.of ?? '?'}…`,
+        climb: `Climbing to the ${level} saddle point: step ${pr.iter ?? 0}${pr.fmax !== undefined ? `, largest force ${pr.fmax.toFixed(2)} kcal/mol/Å` : ''}…`,
+        profile: `Energies along the path at ${level}: point ${(pr.iter ?? 0) + 1} of ${pr.of ?? '?'}…`,
+      }[pr.stage];
+      this.renderPath();
+    });
+    ref.job = job;
+    try {
+      ref.res = await job.result;
+    } catch (e) {
+      if (st.ref !== ref) return;
+      ref.status = e instanceof EngineError && e.code === 'cancelled' ? 'Refinement cancelled.' : `The refinement failed: ${e instanceof Error ? e.message : String(e)}`;
+    }
+    ref.job = null;
+    if (this.path === st) this.renderPath();
+  }
+
   private closePath(): void {
     this.stopPathPlay();
+    this.path?.ref?.job?.cancel();
     this.path?.job?.cancel();
     const had = this.path?.res;
     this.path = null;
@@ -829,7 +872,32 @@ export class PlaygroundPanel {
         ? `relaxed scan along the ${st.res.drive.length > 1 ? 'bonds' : 'bond'} that change${st.res.drive.length > 1 ? '' : 's'}`
         : 'nudged elastic band';
       lines.push(h('div', { class: 'muted' }, `Minimum-energy path (${how}, ${st.res.images.length} points, top refined to a saddle point ‡) · GFN2-xTB · ${st.medium} · no springs or arrows.`));
-      lines.push(h('div', { class: 'pg-mismatch' }, 'Pathway shape only. GFN2-xTB barriers are often 10–16 kcal/mol too low, so no barrier number is shown. Barrier numbers need refinement with a better method (g-xTB on a server engine), which this engine does not offer.'));
+      const level = this.refineLevel(), ref = st.ref, rr = ref?.res;
+      if (rr) {
+        lines.push(h('div', { class: 'pg-barrier' },
+          h('strong', null, `Barrier ${rr.method === 'saddle' ? '' : '≈ '}${rr.barrier.toFixed(1)} kcal/mol`), ` · reaction energy ${rr.reaction.toFixed(1)} kcal/mol`,
+          rr.method === 'saddle' ? '' : rr.method === 'scan'
+            ? ' · no saddle point converged: this is the highest point of a relaxed scan, approximate'
+            : ` · not converged (largest force ${rr.fmax.toFixed(1)} kcal/mol/Å): approximate`));
+        lines.push(h('div', { class: 'muted' }, `${rr.label}, gas phase, ${(rr.ms / 1000).toFixed(0)} s. Potential energy of the saddle point above the relaxed starting structure; no zero-point or thermal correction. The plot still shows the GFN2-xTB shape.`));
+        if (st.reference) lines.push(h('div', { class: 'muted' }, `For comparison: ${st.reference.text}.`));
+        if (st.medium !== 'gas phase') lines.push(h('div', { class: 'pg-mismatch' }, `${rr.level} has no solvent model: this barrier is for the gas phase, not ${st.medium}.`));
+      } else {
+        lines.push(h('div', { class: 'pg-mismatch' }, 'Pathway shape only. GFN2-xTB barriers are often 10–16 kcal/mol too low, so no barrier number is shown. '
+          + (level ? `Refine the barrier at ${level} for a number.`
+            : this.engine?.refineLevels.length ? 'Refinement on this engine is for neutral molecules without unpaired electrons only.'
+              : 'Barrier numbers need a better method (Egret-1t or g-xTB), which this engine does not have installed.')));
+        if (ref) {
+          lines.push(h('div', null, ref.status));
+          if (ref.job) lines.push(h('div', { class: 'row-actions' }, h('button', { class: 'btn btn-small', onclick: () => ref.job?.cancel() }, 'Cancel')));
+        }
+        if (level && !ref?.job) {
+          lines.push(h('div', { class: 'row-actions' }, h('button', {
+            class: 'btn btn-small', onclick: () => void this.runRefine(level),
+            title: `Relax both ends, scan across the top of this path and climb to the saddle point at ${level}. A machine-learned potential trained on transition states; neutral molecules without unpaired electrons, gas phase. About 5–10 minutes for 16 atoms on the Mac; longer for bigger molecules.`,
+          }, `Refine barrier (${level})`)));
+        }
+      }
     } else if (st.job) {
       lines.push(h('div', { class: 'row-actions' }, h('button', { class: 'btn btn-small', onclick: () => { st.job?.cancel(); } }, 'Cancel')));
     }

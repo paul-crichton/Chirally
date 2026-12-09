@@ -162,3 +162,25 @@ test('with a running engine, Energy profile computes a path and scrubs through i
   await box.locator('button:has-text("Close")').click();
   await expect(box).toBeHidden();
 });
+
+// Engine-backed, and needs OrbMol-v2 on the engine (engine/refine.py); several minutes on a busy machine.
+test('with a running engine, the bond-strength box ranks the tocopherol head group against phenol', async ({ page }) => {
+  test.setTimeout(900000);
+  await page.goto('/');
+  await page.click('button.tab[title="React"]');
+  const panel = page.locator('.panel-playground');
+  await expect(panel.locator('.pg-dot.pg-ok, .pg-dot.pg-off')).toBeVisible({ timeout: 8000 });
+  test.skip(await panel.locator('.pg-dot.pg-off').count() > 0, 'no local engine running');
+  const box = panel.locator('details.pg-bde');
+  await box.locator('summary').click();
+  await box.locator('select[aria-label="Molecule"]').selectOption('pmc');
+  await box.locator('button:has-text("Compute")').click();
+  await expect(box).toContainText(/Phenol: |GFN2-xTB screen|relaxing/, { timeout: 30000 });
+  await expect(box.locator('table, ol')).toBeVisible({ timeout: 880000 });
+  test.skip(await box.locator('ol').count() > 0, 'engine has no OrbMol-v2: order only');
+  await expect(box).toContainText('O–H (phenolic)');
+  await expect(box).toContainText('Literature, weakest X–H: 77.1');
+  const est = Number((await box.textContent())!.match(/weakest bond: ≈ (\d+)/)![1]);
+  expect(est).toBeGreaterThanOrEqual(74);
+  expect(est).toBeLessThanOrEqual(80);
+});

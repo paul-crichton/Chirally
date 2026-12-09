@@ -9,7 +9,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from neb import idpp_efunc, idpp_path, kabsch_align, neb, relax, interpolate_linear  # noqa: E402
+from neb import idpp_efunc, idpp_path, kabsch_align, lbfgs, neb, relax, interpolate_linear  # noqa: E402
 
 A = [-200, -100, -170, 15]
 a = [-1, -1, -6.5, 0.7]
@@ -86,5 +86,11 @@ path = idpp_path(R2, P2, 7)
 mid = path[3]
 check("IDPP keeps the rotating bond length", abs(np.linalg.norm(mid[1] - mid[0]) - 1.2) < 0.15,
       f"mid-path bond {np.linalg.norm(mid[1] - mid[0]):.2f} Å (linear: ~0.15)")
+
+# 5. L-BFGS reaches the same minimum as FIRE in fewer steps
+mf, _, _, steps_fire = relax(np.array([[-0.1, 0.5, 0.3]]), muller_brown, fmax=1e-3, max_steps=5000)
+ml, _, fm_l, steps_l = lbfgs(np.array([[-0.1, 0.5, 0.3]]), muller_brown, fmax=1e-3, max_steps=5000, maxstep=0.05)
+check("L-BFGS finds minimum C", np.abs(ml[0, :2] - [-0.050, 0.467]).max() < 0.01 and fm_l < 1e-3,
+      f"{ml[0, :2].round(3)} in {steps_l} steps (FIRE {steps_fire})")
 
 sys.exit(1 if check.failed else 0)

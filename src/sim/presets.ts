@@ -27,6 +27,8 @@ export interface Preset {
   viaH?: boolean;
   /** Bonds to pull together, as curved arrows would ([atom, atom] pairs, heavy-atom SMILES order). */
   steer?: [number, number][];
+  /** A measured barrier to show beside a refined one, for information (never as pass/fail). */
+  reference?: { barrier: number; text: string };
   /** What the arrows predict (SMILES), for the "predicted vs simulated" readout. */
   predicts?: string;
   /** Set a dihedral after embedding: [a, b, c, d, degrees] (e.g. an s-cis diene). */
@@ -84,6 +86,7 @@ export const PRESETS: Preset[] = [
   {
     id: 'diels-alder-steered', title: 'Butadiene + ethylene Diels–Alder (arrow-steered)', smiles: 'C=CC=C.C=C', pair: [0, 4], distance: 3.6,
     mode: 'collide', energy: 0, solvent: null, etemp: 300, steer: [[0, 4], [3, 5]], predicts: 'C1=CCCCC1', dihedral: [0, 1, 2, 3, 0],
+    reference: { barrier: 25.8, text: 'experiment, ΔH‡ ≈ 25.8 kcal/mol (gas phase; includes zero-point and thermal energy, which the computed number does not)' },
     note: 'The three arrows of a Diels–Alder become two pulls (C1–C6 and C4–C5) that ramp over 0.5 ps and let go once each bond forms. Cyclohexene formed in 5 of 5 test runs, at about 0.4 ps, but it is forced: the pull does the work (peak restraint about 14 kcal/mol from this s-cis start at 3.6 Å; 48–50 in the earlier benchmark from farther away). The real barrier is about 26 kcal/mol; GFN2-xTB puts it near 5. A match under restraint does not show the mechanism is right.',
   },
   {

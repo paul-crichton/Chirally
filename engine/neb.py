@@ -185,12 +185,67 @@ def relax(x0, efunc, fmax=0.5, max_steps=300, check=None):
     return flat.reshape(n, 3), last["e"], fm, steps
 
 
+def lbfgs(x0, efunc, fmax=0.5, max_steps=300, maxstep=0.2, memory=50, alpha=1600.0, check=None):
+    """
+    L-BFGS minimiser (as in ASE: no line search, each atom's step capped at `maxstep` Å, initial Hessian
+    alpha in kcal/mol/Å², ASE's 70 eV/Å²). Several times fewer evaluations than FIRE near a minimum, which
+    matters for the slow machine-learned levels. Returns (x, energy, max force, steps) like relax.
+    """
+    n = x0.shape[0]
+    x = x0.ravel().copy()
+    e, g = efunc(x.reshape(n, 3))
+    g = g.ravel()
+    S, Y, R = [], [], []
+    steps = 0
+    for steps in range(1, max_steps + 1):
+        fm = float(np.linalg.norm(g.reshape(n, 3), axis=1).max())
+        if fm < fmax:
+            break
+        if check:
+            check(steps)
+        q = g.copy()
+        a = []
+        for s_, y_, r_ in zip(reversed(S), reversed(Y), reversed(R)):
+            ai = r_ * (s_ @ q)
+            q -= ai * y_
+            a.append(ai)
+        z = q / alpha
+        for (s_, y_, r_), ai in zip(zip(S, Y, R), reversed(a)):
+            z += s_ * (ai - r_ * (y_ @ z))
+        p = -z
+        if p @ g >= 0:          # not downhill: forget the history and follow the force
+            S, Y, R = [], [], []
+            p = -g / alpha
+        longest = np.linalg.norm(p.reshape(n, 3), axis=1).max()
+        if longest > maxstep:
+            p *= maxstep / longest
+        e_new, g_new = efunc((x + p).reshape(n, 3))
+        g_new = g_new.ravel()
+        if e_new > e + 1.0:     # a bad step: drop the history and retry from here with a shorter one
+            S, Y, R = [], [], []
+            maxstep = max(0.02, maxstep * 0.5)
+            continue
+        y = g_new - g
+        sy = p @ y
+        if sy > 1e-10:
+            S.append(p)
+            Y.append(y)
+            R.append(1.0 / sy)
+            if len(S) > memory:
+                S.pop(0), Y.pop(0), R.pop(0)
+        x, e, g = x + p, e_new, g_new
+    else:
+        fm = float(np.linalg.norm(g.reshape(n, 3), axis=1).max())
+    return x.reshape(n, 3), e, fm, steps
+
+
 def drive_value(x, pairs):
     """Reaction coordinate: sum of forming-bond lengths minus sum of breaking-bond lengths (pairs: (i, j, +1|-1))."""
     return sum(s * np.linalg.norm(x[i] - x[j]) for i, j, s in pairs)
 
 
-def driven_scan(R, P, pairs, efunc, step=0.1, k=300.0, fmax=0.3, max_steps=600, max_points=80, check=None, progress=None):
+def driven_scan(R, P, pairs, efunc, step=0.1, k=300.0, fmax=0.3, max_steps=600, max_points=80, check=None, progress=None,
+                minimiser=None):
     """
     Relaxed scan from R towards P along the driving coordinate (see drive_value), with a stiff harmonic
     restraint on it and every other degree of freedom relaxed. Each point starts from the previous one, so the
@@ -219,7 +274,7 @@ def driven_scan(R, P, pairs, efunc, step=0.1, k=300.0, fmax=0.3, max_steps=600, 
         target = x0 + (x1 - x0) * m / n
         # the restraint alone moves the structure: steering it towards P's exact geometry as well would
         # squeeze any conformer change (a ring flip) into the last few steps and make a spike
-        x, _, _, _ = relax(x, restrained(target), fmax=fmax, max_steps=max_steps, check=check)
+        x, _, _, _ = (minimiser or relax)(x, restrained(target), fmax=fmax, max_steps=max_steps, check=check)
         pts.append(x)
         es.append(efunc(x)[0])
         xs.append(drive_value(x, pairs))
@@ -250,30 +305,47 @@ def drive_gradient(x, pairs):
     return g
 
 
-def climb_saddle(x0, direction, efunc, fmax=1.0, max_iter=400, check=None, progress=None):
+class _Diverged(Exception):
+    pass
+
+
+def climb_saddle(x0, direction, efunc, fmax=1.0, max_iter=400, check=None, progress=None, dt_max=0.2, max_rise=None):
     """
     Refines a saddle point from x0: climbs along `direction(x)` (a unit-free vector field, e.g. the gradient
     of the driving coordinate) and relaxes every perpendicular direction: the climbing-image force with a
     tangent we choose. A converged point has all forces ~0, so it is a true stationary point whatever the
     direction was; the direction only decides which saddle the climb heads for.
+
+    Returns the point with the smallest force seen (not just the last one). With `max_rise`, the climb stops
+    once the energy is that far above the start: on a machine-learned surface a long step can land where the
+    model is unphysical and the climb runs away (seen with Egret-1t on the Diels–Alder).
     """
     n = x0.shape[0]
-    last = {"e": None}
+    best = {"fm": np.inf, "x": x0.copy(), "e": None}
     it = [0]
+    e_start = [None]
 
     def forces(flat):
         x = flat.reshape(n, 3)
         e, g = efunc(x)
+        if e_start[0] is None:
+            e_start[0] = e
         t = direction(x).ravel()
         t = t / np.linalg.norm(t)
         f = -g.ravel()
-        last["e"] = e
         F = f - 2 * (f @ t) * t
         it[0] += 1
         fm = float(np.linalg.norm(f.reshape(n, 3), axis=1).max())   # convergence on the true forces
+        if fm < best["fm"]:
+            best.update(fm=fm, x=x.copy(), e=e)
         if progress:
             progress(it[0], e, fm)
+        if max_rise is not None and e > e_start[0] + max_rise:
+            raise _Diverged()
         return F, fm
 
-    flat, fm, steps = fire(x0.ravel(), forces, fmax, max_iter, max_move=0.1, check=check)
-    return flat.reshape(n, 3), last["e"], fm, steps
+    try:
+        _, _, steps = fire(x0.ravel(), forces, fmax, max_iter, max_move=0.1, dt_max=dt_max, check=check)
+    except _Diverged:
+        steps = it[0]
+    return best["x"], best["e"], best["fm"], steps

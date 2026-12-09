@@ -129,6 +129,24 @@ async def run():
         check("a cancelled path job says so", m.get("code") == "cancelled", str(m)[:120])
         r = await call(ws, dict(op="neb", id=404, reactant=R[:-3], product=P, **spec))
         check("a path with mismatched structures is refused", r.get("code") == "bad_request", str(r)[:120])
+        # refinement and bond strengths refuse what their levels cannot do (no model call is needed for that)
+        r = await call(ws, dict(op="refine", id=405, level="Egret-1t", numbers=spec["numbers"], charge=-1, uhf=0,
+                                images=final["images"], climbing=final["climbing"], drive=final["drive"]))
+        check("Egret-1t refinement of an anion is refused", r.get("code") in ("unsupported", "unavailable"), str(r)[:120])
+        r = await call(ws, dict(op="refine", id=406, level="no-such-level", numbers=spec["numbers"],
+                                images=final["images"], climbing=1, drive=[]))
+        check("an unknown refinement level is refused", r.get("code") == "unavailable", str(r)[:120])
+        r = await call(ws, dict(op="bde", id=407, numbers=[8, 1], positions=[0, 0, 0, 0, 0, 0.97], charge=-1))
+        check("bond strengths of an ion are refused", r.get("code") == "unsupported", str(r)[:120])
+        # GFN2 screen only (no level): water's O–H, both hydrogens on one atom → one site
+        await ws.send(json.dumps(dict(op="bde", id=408, numbers=[8, 1, 1], positions=[0, 0, 0, 0.96, 0, 0, -0.24, 0.93, 0], level=None)))
+        while True:
+            m = json.loads(await ws.recv())
+            if m.get("id") == 408 and m.get("op") != "progress":
+                break
+        sites = m.get("sites", [])
+        check("GFN2 bond-strength screen of water: one O–H site, not refined",
+              m.get("op") == "bde" and len(sites) == 1 and sites[0]["refined"] is None and 80 < sites[0]["gfn2"] < 160, str(sites))
 
     # capacity: 3 sessions allowed (set in main), 2 compute slots; the fourth session is refused,
     # and three sessions computing at once all get answers (one waits for a free slot)

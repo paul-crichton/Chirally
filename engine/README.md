@@ -44,12 +44,37 @@ The engine listens on `127.0.0.1:8766`, so only this computer can reach it. `npm
 | `CHIRALLY_ENGINE_PATH_CPUS` | – | Linux only: cores for path jobs, e.g. `8,9,10,11` (E-cores) |
 | `CHIRALLY_ENGINE_PATH_SECONDS` | 900 | Time limit per job |
 
+## Better barriers and bond strengths (optional machine-learned levels)
+
+GFN2-xTB gives the path's shape, not its barrier. Two machine-learned levels can recompute the numbers; each
+needs its weights in `~/.cache/chirally/models` (commands in `refine.py`) and runs in a worker process
+(`refine_worker.py`), because torch and tblite each bring an OpenMP runtime and crash in one process. The engine
+starts the worker with `uv`, which downloads torch (about 1 GB) the first time. Weights load only when their
+SHA-256 matches the hash pinned in `refine.py`.
+
+| Level | Licence | Covers | Used for |
+|---|---|---|---|
+| Egret-1t (MACE, trained on transition states) | MIT | Neutral, closed-shell; H C N O F P S Cl Br I | Path barriers (`refine`) |
+| OrbMol-v2 (trained on ωB97M-V/def2-TZVPD) | Apache 2.0 | Any charge and spin; H–Bi | Path barriers for ions and radicals; X–H bond strengths (`bde`) |
+
+- `{"op": "refine", ...}` takes a path result: it relaxes both ends at the new level and climbs from the GFN2 saddle to that level's saddle. About 0.3 s per call for 16 atoms on an idle M4, so a few minutes per barrier.
+- `{"op": "bde", ...}` screens every X–H of a molecule with GFN2-xTB and recomputes the weakest at OrbMol-v2. Phenol, computed the same way, is the reference the app compares with.
+- Both are gas phase and give electronic energies (no zero-point or thermal correction).
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `CHIRALLY_MODEL_DIR` | `~/.cache/chirally/models` | Weights folder |
+| `CHIRALLY_REFINE_PYTHON` | uv with pinned torch, mace-torch, orb-models | Command for the worker's Python |
+| `CHIRALLY_REFINE_THREADS` | 1 | torch threads in the worker |
+
 ## Test it
 
 ```
 uv run --python 3.12 --with tblite==0.8.0 --with numpy --with websockets==15.0.1 engine/test_engine.py
 uv run --python 3.12 --with numpy engine/test_neb.py           # path maths on analytic surfaces
 uv run --python 3.12 --with tblite==0.8.0 --with numpy --with websockets==15.0.1 engine/test_path.py   # SN2 and Diels–Alder paths vs scans (~1 min)
+uv run --python 3.12 --with tblite==0.8.0 --with numpy --with websockets==15.0.1 engine/test_refine.py # Egret-1t Diels–Alder barrier vs its own scan (minutes)
+uv run --python 3.12 --with tblite==0.8.0 --with numpy --with websockets==15.0.1 engine/test_bde.py    # OrbMol-v2 X–H bond strengths vs literature (minutes)
 ```
 
 To test the TypeScript simulation core against a running engine:
