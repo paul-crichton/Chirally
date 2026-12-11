@@ -1471,6 +1471,7 @@ details.sub[open] > summary::before {
 .pg-match { color: var(--ok); }
 .pg-mismatch { color: var(--warn); }
 .pg-barrier { font-size: 13px; }
+.pg-chain { border-top: 1px solid var(--border); padding-top: 6px; display: flex; flex-direction: column; gap: 4px; }
 .pg-bde { border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; display: flex; flex-direction: column; gap: 6px; }
 .pg-bde > summary { cursor: pointer; font-weight: 600; font-size: 13px; }
 .pg-bde-table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }

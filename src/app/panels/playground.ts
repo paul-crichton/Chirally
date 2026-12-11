@@ -56,6 +56,8 @@ type Scene = {
 };
 /** The structure the simulation currently shows, and since when (fs). */
 type Product = { key: string; fp: FrameProduct; since: number; label: string };
+/** One step of a multistep reaction profile. */
+type ChainStep = { from: string; to: string; res: PathResult; refined: RefineResult | null };
 /** An energy profile being computed or shown: the path, the image on screen and its bonds. */
 type PathState = {
   job: { cancel: () => void } | null;
@@ -69,6 +71,8 @@ type PathState = {
   ref: { job: { cancel: () => void } | null; res: RefineResult | null; status: string } | null;
   /** Measured barrier for this reaction, shown beside a refined one for information. */
   reference?: Preset['reference'];
+  /** This profile's entry in the multistep chain, once computed. */
+  step?: ChainStep;
 };
 
 export class PlaygroundPanel {
@@ -99,6 +103,8 @@ export class PlaygroundPanel {
   private product: Product | null = null;
   /** First structure perceived in this run: a profile is offered once the simulation shows something else. */
   private startSmiles: string | null = null;
+  /** Energy profiles joined into a multistep reaction: each step starts where the previous one ended (same SMILES). */
+  private chain: ChainStep[] = [];
   private path: PathState | null = null;
   private pathEl: HTMLElement;
   private pathPlot: HTMLCanvasElement;
@@ -734,6 +740,11 @@ export class PlaygroundPanel {
     }
     if (this.path !== st) return;
     st.job = null;
+    const from = this.startSmiles ?? '', to = this.product?.fp.smiles ?? '';
+    st.step = { from, to, res: st.res, refined: null };
+    const last = this.chain[this.chain.length - 1];
+    if (!last || last.to !== from || this.chain.length >= 8) this.chain = [];
+    this.chain.push(st.step);
     const E = st.res.energies;
     st.k = st.res.climbing ?? E.indexOf(Math.max(...E));
     this.pathSlider.max = String(E.length - 1);
@@ -747,11 +758,12 @@ export class PlaygroundPanel {
     this.showImage(st.k);
   }
 
-  /** Refinement levels the engine offers that suit this system (Egret-1t: neutral, closed-shell). */
+  /** The refinement level for this system: Egret-1t for neutral closed-shell molecules, else OrbMol-v2 (charge and spin aware). */
   private refineLevel(): string | null {
     const eng = this.engine, spec = this.sim?.spec;
-    if (!eng?.jobs.includes('refine') || !spec || spec.charge !== 0 || spec.uhf !== 0) return null;
-    return eng.refineLevels.includes('Egret-1t') ? 'Egret-1t' : null;
+    if (!eng?.jobs.includes('refine') || !spec) return null;
+    if (spec.charge === 0 && spec.uhf === 0 && eng.refineLevels.includes('Egret-1t')) return 'Egret-1t';
+    return eng.refineLevels.includes('OrbMol-v2') ? 'OrbMol-v2' : null;
   }
 
   /** Recomputes the barrier of the path on screen at a better level than GFN2-xTB (on the engine, ~2 min). */
@@ -774,6 +786,7 @@ export class PlaygroundPanel {
     ref.job = job;
     try {
       ref.res = await job.result;
+      if (st.step) st.step.refined = ref.res;
     } catch (e) {
       if (st.ref !== ref) return;
       ref.status = e instanceof EngineError && e.code === 'cancelled' ? 'Refinement cancelled.' : `The refinement failed: ${e instanceof Error ? e.message : String(e)}`;
@@ -885,8 +898,7 @@ export class PlaygroundPanel {
       } else {
         lines.push(h('div', { class: 'pg-mismatch' }, 'Pathway shape only. GFN2-xTB barriers are often 10–16 kcal/mol too low, so no barrier number is shown. '
           + (level ? `Refine the barrier at ${level} for a number.`
-            : this.engine?.refineLevels.length ? 'Refinement on this engine is for neutral molecules without unpaired electrons only.'
-              : 'Barrier numbers need a better method (Egret-1t or g-xTB), which this engine does not have installed.')));
+            : 'Barrier numbers need a better method (Egret-1t, OrbMol-v2 or g-xTB), which this engine does not have installed.')));
         if (ref) {
           lines.push(h('div', null, ref.status));
           if (ref.job) lines.push(h('div', { class: 'row-actions' }, h('button', { class: 'btn btn-small', onclick: () => ref.job?.cancel() }, 'Cancel')));
@@ -894,14 +906,72 @@ export class PlaygroundPanel {
         if (level && !ref?.job) {
           lines.push(h('div', { class: 'row-actions' }, h('button', {
             class: 'btn btn-small', onclick: () => void this.runRefine(level),
-            title: `Relax both ends, scan across the top of this path and climb to the saddle point at ${level}. A machine-learned potential trained on transition states; neutral molecules without unpaired electrons, gas phase. About 5–10 minutes for 16 atoms on the Mac; longer for bigger molecules.`,
+            title: `Relax both ends, scan across the top of this path and find the saddle point at ${level} (a machine-learned potential; gas phase). About 1–2 minutes for 16 atoms on an idle Mac; longer for bigger molecules.`,
           }, `Refine barrier (${level})`)));
         }
       }
     } else if (st.job) {
       lines.push(h('div', { class: 'row-actions' }, h('button', { class: 'btn btn-small', onclick: () => { st.job?.cancel(); } }, 'Cancel')));
     }
+    if (st.res && this.chain.length > 1 && st.step && this.chain.includes(st.step)) lines.push(this.renderChain());
     this.pathInfo.replaceChildren(...lines);
+  }
+
+  /**
+   * The multistep profile: the steps' GFN2-xTB paths joined end to start (shape only), and, when every step has
+   * been refined at the same level, each step's barrier and the highest point relative to the first start.
+   */
+  private renderChain(): HTMLElement {
+    const steps = this.chain;
+    const c = h('canvas', { class: 'pg-plot pg-path-plot', 'aria-hidden': 'true' }) as HTMLCanvasElement;
+    const pts: { x: number; e: number; ts: boolean }[] = [];
+    let offset = 0;
+    steps.forEach((st, k) => {
+      const E = st.res.energies, e0 = E[0];
+      E.forEach((e, m) => {
+        if (k > 0 && m === 0) return;
+        pts.push({ x: k + m / (E.length - 1), e: e - e0 + offset, ts: m === st.res.climbing });
+      });
+      offset += E[E.length - 1] - e0;
+    });
+    requestAnimationFrame(() => {
+      const w = c.clientWidth, hgt = c.clientHeight;
+      if (!w || !hgt) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      c.width = Math.round(w * dpr); c.height = Math.round(hgt * dpr);
+      const ctx = c.getContext('2d')!;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const cs = getComputedStyle(c), muted = cs.getPropertyValue('--muted').trim() || '#888';
+      ctx.fillStyle = muted;
+      ctx.font = '11px ui-monospace, Menlo, monospace';
+      ctx.fillText(`all ${steps.length} steps (shape only)`, 4, 12);
+      const lo = Math.min(...pts.map((p) => p.e)), hi = Math.max(...pts.map((p) => p.e)), span = Math.max(hi - lo, 1);
+      const X = (x: number) => 8 + (x / steps.length) * (w - 16), Y = (e: number) => hgt - 20 - ((e - lo) / span) * (hgt - 42);
+      ctx.strokeStyle = cs.getPropertyValue('--accent').trim() || '#1971c2';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      pts.forEach((p, i) => (i ? ctx.lineTo(X(p.x), Y(p.e)) : ctx.moveTo(X(p.x), Y(p.e))));
+      ctx.stroke();
+      pts.forEach((p) => { if (p.ts) ctx.fillText('‡', X(p.x) + 4, Y(p.e) + 4); });
+      for (let k = 1; k < steps.length; k++) { ctx.fillText(`${k}`, X(k) - 3, hgt - 4); }
+    });
+    const rows: (string | HTMLElement)[] = [h('strong', null, `Multistep profile: ${steps.length} steps`), c];
+    const lv = steps[0].refined?.level;
+    if (lv && steps.every((st) => st.refined?.level === lv)) {
+      let base = 0, top = -Infinity;
+      const items = steps.map((st, k) => {
+        const r = st.refined!;
+        top = Math.max(top, base + r.barrier);
+        base += r.reaction;
+        return h('li', null, `Step ${k + 1}: barrier ${r.method === 'saddle' ? '' : '≈ '}${r.barrier.toFixed(1)}, reaction ${r.reaction.toFixed(1)} kcal/mol`);
+      });
+      rows.push(h('ol', null, ...items));
+      rows.push(h('div', null, `Highest saddle point ${top.toFixed(1)} kcal/mol above the first start; overall ${base.toFixed(1)} (${lv}, gas phase, potential energies). Steps are joined at matching structures; conformer differences between one step's end and the next step's start are not included.`));
+    } else {
+      rows.push(h('div', { class: 'muted' }, 'Refine every step at the same level to see numbers for the whole reaction.'));
+    }
+    rows.push(h('div', { class: 'row-actions' }, h('button', { class: 'btn btn-small', onclick: () => { this.chain = []; this.renderPath(); } }, 'Clear steps')));
+    return h('div', { class: 'pg-chain' }, ...rows);
   }
 
   private updateLabels(): void {

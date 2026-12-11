@@ -349,3 +349,70 @@ def climb_saddle(x0, direction, efunc, fmax=1.0, max_iter=400, check=None, progr
     except _Diverged:
         steps = it[0]
     return best["x"], best["e"], best["fm"], steps
+
+
+def dimer_saddle(x0, efunc, n0, fmax=1.0, max_iter=300, dR=0.01, rot_iters=4, check=None, progress=None,
+                 max_rise=None, dt_max=0.05):
+    """
+    Saddle search by the dimer method (Henkelman and Jónsson, J. Chem. Phys. 111, 7010, 1999), with the
+    rotation of Kästner and Sherwood (J. Chem. Phys. 128, 014106, 2008): before each step the dimer turns to
+    the lowest-curvature direction, found from gradient differences alone, and the step climbs along it while
+    relaxing every other direction. Unlike climb_saddle, the climbing direction follows the surface, so it
+    still converges when the reaction mode at the saddle differs from the guess `n0` (a driving coordinate).
+    Returns (x, energy, max force, steps, curvature) for the point with the smallest force seen.
+    """
+    n = x0.shape[0]
+    N = np.asarray(n0, float).ravel()
+    N = N / np.linalg.norm(N)
+    cache = {}
+
+    def eg(x):
+        key = x.tobytes()
+        if key not in cache:
+            cache.clear()
+            cache[key] = efunc(x.reshape(n, 3))
+        return cache[key]
+
+    state = {"C": 0.0}
+
+    def rotate(x, g):
+        nonlocal N
+        for _ in range(rot_iters):
+            g1 = efunc((x + dR * N).reshape(n, 3))[1].ravel()
+            dg = g1 - g
+            C0 = (dg @ N) / dR
+            perp = dg - (dg @ N) * N
+            pn = np.linalg.norm(perp)
+            state["C"] = C0
+            if pn / dR < 1e-3:
+                break
+            T = -perp / pn
+            dC0 = -2 * pn / dR
+            phi1 = -0.5 * np.arctan(dC0 / (2 * abs(C0)))
+            if abs(phi1) < 1e-3:
+                break
+            N1 = N * np.cos(phi1) + T * np.sin(phi1)
+            g1b = efunc((x + dR * N1).reshape(n, 3))[1].ravel()
+            C1 = ((g1b - g) @ N1) / dR
+            b1 = 0.5 * dC0
+            a1 = (C0 - C1 + b1 * np.sin(2 * phi1)) / (1 - np.cos(2 * phi1))
+            a0 = 2 * (C0 - a1)
+            phi = 0.5 * np.arctan(b1 / a1) if abs(a1) > 1e-12 else phi1
+            Cm = a0 / 2 + a1 * np.cos(2 * phi) + b1 * np.sin(2 * phi)
+            if Cm > a0 / 2 + a1 * np.cos(2 * (phi + np.pi / 2)) + b1 * np.sin(2 * (phi + np.pi / 2)):
+                phi += np.pi / 2
+            N = N * np.cos(phi) + T * np.sin(phi)
+            N = N / np.linalg.norm(N)
+            state["C"] = a0 / 2 + a1 * np.cos(2 * phi) + b1 * np.sin(2 * phi)
+        return N
+
+    def direction(x):
+        flat = x.ravel()
+        return rotate(flat, eg(flat)[1].ravel()).reshape(n, 3)
+
+    def cached(x):
+        return eg(np.ascontiguousarray(x).ravel())
+
+    x, e, fm, steps = climb_saddle(x0, direction, cached, fmax=fmax, max_iter=max_iter, check=check,
+                                   progress=progress, dt_max=dt_max, max_rise=max_rise)
+    return x, e, fm, steps, state["C"]

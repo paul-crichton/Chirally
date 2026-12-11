@@ -9,7 +9,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from neb import idpp_efunc, idpp_path, kabsch_align, lbfgs, neb, relax, interpolate_linear  # noqa: E402
+from neb import dimer_saddle, idpp_efunc, idpp_path, kabsch_align, lbfgs, neb, relax, interpolate_linear  # noqa: E402
 
 A = [-200, -100, -170, 15]
 a = [-1, -1, -6.5, 0.7]
@@ -92,5 +92,11 @@ mf, _, _, steps_fire = relax(np.array([[-0.1, 0.5, 0.3]]), muller_brown, fmax=1e
 ml, _, fm_l, steps_l = lbfgs(np.array([[-0.1, 0.5, 0.3]]), muller_brown, fmax=1e-3, max_steps=5000, maxstep=0.05)
 check("L-BFGS finds minimum C", np.abs(ml[0, :2] - [-0.050, 0.467]).max() < 0.01 and fm_l < 1e-3,
       f"{ml[0, :2].round(3)} in {steps_l} steps (FIRE {steps_fire})")
+
+# 6. the dimer finds the Müller–Brown saddle from a start off the path, with a poor initial direction
+xs, es, fs, ns, cs = dimer_saddle(np.array([[0.1, 0.35, 0.2]]), muller_brown, [1.0, 0.0, 0.0], fmax=0.05, max_iter=2000)
+check("dimer finds the saddle (0.212, 0.293) with negative curvature",
+      np.abs(xs[0, :2] - [0.212, 0.293]).max() < 0.02 and fs < 0.05 and cs < 0,
+      f"{xs[0, :2].round(3)} E {es:.2f}, {ns} steps, curvature {cs:.1f}")
 
 sys.exit(1 if check.failed else 0)

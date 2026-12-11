@@ -33,7 +33,7 @@ Protocol (JSON text messages; units: Å, kcal/mol, kcal/mol/Å):
       "kind": "scan" | "neb", "drive": [[i, j, +1 | -1], ...], "scanTop": E, "scfFailures": 0, "ms": t}
       "climbing" is the point refined to a saddle; "converged" says whether that refinement converged.
   -> {"op": "refine", "id": 4, "level": "Egret-1t" | "OrbMol-v2", "numbers": [...], "charge": 0, "uhf": 0,
-      "images": [...the path's points...], "climbing": m, "drive": [...], "fmax": 0.15, "maxIter": 400}
+      "images": [...the path's points...], "climbing": m, "drive": [...], "fmax": 0.5, "maxIter": 400}
   <- {"op": "progress", "id": 4, "stage": "relax" | "scan" | "climb" | "profile", ...}
   <- {"op": "refined", "id": 4, "level": "Egret-1t", "label": "...", "barrier": kcal/mol, "reaction": kcal/mol,
       "converged": true, "method": "saddle" | "scan" | "climb", "fmax": f, "saddle": [...], "reactant": [...], "product": [...],
@@ -377,17 +377,18 @@ def refine_job(msg, emit, cancelled):
       2. with bonds that change: relaxed scans at the new level over the GFN2 saddle's neighbourhood, from both
          sides (a one-way scan can stay on the wrong track: Egret-1t's Diels–Alder jumps by 7 kcal/mol), and
          the lower energy at each point; without: the GFN2 saddle itself;
-      3. climbs to a saddle point from the top of that, along the scan's direction and along the driving
-         coordinate; the lowest that converges is the barrier. If none converges, the scan maximum is
-         reported with converged false;
+      3. a dimer search from the top of that (it turns to the lowest-curvature direction as it goes, so it
+         converges where a climb along a fixed direction stalled: Egret-1t's Diels–Alder ridge is too steep
+         for a restrained scan to follow); if it fails, climbs along the scan's direction and along the driving
+         coordinate. The lowest converged saddle with negative curvature is the barrier. If none converges,
+         the scan maximum is reported with converged false;
       4. single points at the new level on every GFN2 path point (the profile's shape at that level).
-    Machine-learned surfaces do not converge as tightly as GFN2: the default fmax, 1.0 kcal/mol/Å
-    (0.043 eV/Å), is the usual NEB criterion.
+    The default fmax, 0.5 kcal/mol/Å (0.022 eV/Å), is tighter than the usual NEB criterion of 0.05 eV/Å.
     Answers barrier = E(saddle) - E(reactant) and reaction = E(product) - E(reactant): potential energies,
     no zero-point or thermal corrections.
     """
     import refine
-    from neb import Cancelled, climb_saddle, drive_gradient, driven_scan, lbfgs
+    from neb import Cancelled, climb_saddle, dimer_saddle, drive_gradient, driven_scan, lbfgs
 
     t0 = time.perf_counter()
     numbers = msg.get("numbers")
@@ -411,7 +412,7 @@ def refine_job(msg, emit, cancelled):
                                               and 0 <= d[0] < n and 0 <= d[1] < n and d[0] != d[1] and d[2] in (1, -1)
                                               for d in drive):
         raise RequestError("bad_request", "drive must list [i, j, +1 | -1] atom pairs")
-    fmax = _number(msg, "fmax", 1.0, 0.05, 10.0)
+    fmax = _number(msg, "fmax", 0.5, 0.05, 10.0)
     max_iter = _number(msg, "maxIter", 400, 10, 3000, int)
 
     def check(_=None):
@@ -467,12 +468,19 @@ def refine_job(msg, emit, cancelled):
         starts = [(X[k_ts], lambda y: chord)]
     found = []
     steps = 0
-    for x_start, direction in starts:
-        emit({"stage": "climb"})
-        ts_, e_, fm_, n_ = climb_saddle(x_start, direction, ml.energy_grad, fmax=fmax, max_iter=max_iter, check=check,
-                                        progress=climb_progress, dt_max=0.05, max_rise=15.0)
-        steps += n_
-        found.append((fm_ >= fmax, e_, ts_, fm_))
+    x_top, first = starts[0][0], starts[-1][1]
+    emit({"stage": "climb"})
+    ts_, e_, fm_, n_, curv = dimer_saddle(x_top, ml.energy_grad, first(x_top), fmax=fmax, max_iter=max_iter, check=check,
+                                          progress=climb_progress, max_rise=15.0)
+    steps += n_
+    found.append((fm_ >= fmax or curv >= 0, e_, ts_, fm_))
+    if found[0][0]:
+        for x_start, direction in starts:
+            emit({"stage": "climb"})
+            ts_, e_, fm_, n_ = climb_saddle(x_start, direction, ml.energy_grad, fmax=fmax, max_iter=max_iter, check=check,
+                                            progress=climb_progress, dt_max=0.05, max_rise=15.0)
+            steps += n_
+            found.append((fm_ >= fmax, e_, ts_, fm_))
     # converged ones first, then the lowest energy
     bad, e_ts, ts, fm_ts = min(found, key=lambda r: (r[0], r[1]))
     if bad and e_scan_top is not None:
@@ -488,8 +496,8 @@ def refine_job(msg, emit, cancelled):
         "label": refine.LEVELS[level]["label"],
         "barrier": round(e_ts - e_r, 2),
         "reaction": round(e_p - e_r, 2),
-        "converged": bool(fm_ts < fmax and fm_r < max(fmax, 0.3) and fm_p < max(fmax, 0.3)),
-        "method": "saddle" if fm_ts < fmax else ("scan" if e_scan_top is not None else "climb"),
+        "converged": bool(not bad and fm_r < max(fmax, 0.3) and fm_p < max(fmax, 0.3)),
+        "method": "saddle" if not bad else ("scan" if e_scan_top is not None else "climb"),
         "fmax": round(float(max(fm_ts, fm_r, fm_p)), 3),
         "iterations": int(steps),
         "saddle": [round(float(v), 5) for v in ts.ravel()],
