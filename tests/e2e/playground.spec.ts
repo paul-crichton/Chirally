@@ -184,3 +184,31 @@ test('with a running engine, the bond-strength box ranks the tocopherol head gro
   expect(est).toBeGreaterThanOrEqual(74);
   expect(est).toBeLessThanOrEqual(80);
 });
+
+// Engine-backed, and needs Egret-1t on the engine (engine/refine.py); a few minutes.
+test('with a running engine, Refine barrier gives a Diels–Alder barrier at Egret-1t beside the experiment', async ({ page }) => {
+  test.setTimeout(900000);
+  await page.goto('/');
+  await page.click('button.tab[title="React"]');
+  const panel = page.locator('.panel-playground');
+  await expect(panel.locator('.pg-dot.pg-ok, .pg-dot.pg-off')).toBeVisible({ timeout: 8000 });
+  test.skip(await panel.locator('.pg-dot.pg-off').count() > 0, 'no local engine running');
+  await panel.locator('select[aria-label="Experiment"]').selectOption('diels-alder-steered');
+  await panel.locator('button:has-text("Collide")').click();
+  await expect(panel.locator('.pg-match')).toBeVisible({ timeout: 90000 });
+  await panel.locator('button:has-text("Energy profile")').click();
+  const box = panel.locator('.pg-path');
+  await expect(box).toContainText('Converged', { timeout: 180000 });
+  const refine = box.locator('button:has-text("Refine barrier (Egret-1t)")');
+  test.skip(await refine.count() === 0, 'engine has no Egret-1t');
+  await refine.click();
+  await expect(box).toContainText(/Egret-1t/, { timeout: 30000 });
+  await expect(box.locator('.pg-barrier')).toBeVisible({ timeout: 860000 });
+  const text = (await box.locator('.pg-barrier').textContent())!;
+  const barrier = Number(text.match(/Barrier (?:≈ )?([\d.]+)/)![1]);
+  expect(barrier).toBeGreaterThan(15);
+  expect(barrier).toBeLessThan(32);
+  await expect(box).toContainText('25.8');
+  await expect(box).toContainText('no zero-point or thermal correction');
+  await expect(box).not.toContainText('Pathway shape only');
+});
